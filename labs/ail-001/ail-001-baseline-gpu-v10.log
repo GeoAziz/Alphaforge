@@ -1,0 +1,96 @@
+[{"stream_name":"stderr","time":6.853945657,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.854030419,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.854044641,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.854047234,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.428444774,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.428483005,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.428488411,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.428492356,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":24.730535596,"data":"✓ model_harness.py materialized locally\n"}
+,{"stream_name":"stdout","time":24.807862948,"data":"✅ 300 validation scenarios unpacked to data/val_300.json\n"}
+,{"stream_name":"stdout","time":24.827766468,"data":"✅ Stratified 30 scenarios (10 domains) unpacked to data/stratified_30.json\n"}
+,{"stream_name":"stdout","time":24.876020068,"data":"✅ Evaluation datasets (Dev: 120, Val: 60) unpacked locally.\n"}
+,{"stream_name":"stdout","time":30.612108423,"data":"=== E001: HARDWARE DISCOVERY ===\n"}
+,{"stream_name":"stdout","time":30.612150295,"data":"CUDA Available: True\n"}
+,{"stream_name":"stdout","time":30.612156024,"data":"Device Name:    Tesla T4\n"}
+,{"stream_name":"stdout","time":30.612159882,"data":"VRAM Total:     14911.69 MB\n"}
+,{"stream_name":"stdout","time":30.612164298,"data":"Compute Cap:    7.5\n"}
+,{"stream_name":"stdout","time":30.813265539,"data":"=== E002: LOADING CANDIDATE [Qwen/Qwen2.5-7B-Instruct] ===\n"}
+,{"stream_name":"stderr","time":32.854915051,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":32.854984028,"data":"\n"}
+,{"stream_name":"stderr","time":32.854992022,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":150.832407377,"data":"✅ Model loaded successfully into runtime.\n"}
+,{"stream_name":"stdout","time":151.033614108,"data":"=== RUNNING SMOKE-TEST INFERENCE ===\n"}
+,{"stream_name":"stdout","time":163.27634918,"data":"Generated Text:\n"}
+,{"stream_name":"stdout","time":163.276391805,"data":"```json\n"}
+,{"stream_name":"stdout","time":163.276397868,"data":"{\n"}
+,{"stream_name":"stdout","time":163.276403073,"data":"  \"raroc\": {\n"}
+,{"stream_name":"stdout","time":163.276407267,"data":"    \"value\": 14.38,\n"}
+,{"stream_name":"stdout","time":163.27641152,"data":"    \"unit\": \"%\"\n"}
+,{"stream_name":"stdout","time":163.276415773,"data":"  }\n"}
+,{"stream_name":"stdout","time":163.276419874,"data":"}\n"}
+,{"stream_name":"stdout","time":163.276423673,"data":"```\n"}
+,{"stream_name":"stdout","time":163.276427877,"data":"\n"}
+,{"stream_name":"stdout","time":163.276432512,"data":"Explanation of the calculation:\n"}
+,{"stream_name":"stdout","time":163.276436816,"data":"- Net PnL = Gross PnL - Fees - Financing + Expected Loss = $12,000 - $150 - $200 + $1,000 = $12,650\n"}
+,{"stream_name":"stdout","time":163.276441203,"data":"- RAROC (Risk-Adjusted Return on Capital) = Net PnL / Economic Capital = $12,650 / $80,000 = 0.\n"}
+,{"stream_name":"stdout","time":163.276462168,"data":"\n"}
+,{"stream_name":"stdout","time":163.276465883,"data":"Metrics: Latency=12.0343s | TPS=10.64 | VRAM=2692.7MB\n"}
+,{"stream_name":"stdout","time":163.276469192,"data":"✅ Model unloaded; VRAM released.\n"}
+,{"stream_name":"stdout","time":163.661816209,"data":"✅ Logged in to Hugging Face successfully.\n"}
+,{"stream_name":"stdout","time":163.661866003,"data":"Loaded 300 validation scenarios across all 10 domains.\n"}
+,{"stream_name":"stdout","time":163.661869789,"data":"Evaluating 50 validation scenarios across all 10 domains...\n"}
+,{"stream_name":"stdout","time":163.661872278,"data":"\n"}
+,{"stream_name":"stdout","time":163.661874597,"data":"========================================\n"}
+,{"stream_name":"stdout","time":163.66187693,"data":"BENCHMARKING CANDIDATE: Qwen/Qwen2.5-7B-Instruct (Constrained Mode: False)\n"}
+,{"stream_name":"stdout","time":163.661882883,"data":"========================================\n"}
+,{"stream_name":"stdout","time":169.409879035,"data":"✅ Successfully loaded Qwen/Qwen2.5-7B-Instruct in 4-bit NF4\n"}
+,{"stream_name":"stdout","time":221.431982283,"data":"  [10/50] Latency=4.286s | TPS=12.37 | Schema=True | TrueNumAcc=True\n"}
+,{"stream_name":"stdout","time":287.559569502,"data":"  [20/50] Latency=9.926s | TPS=12.59 | Schema=True | TrueNumAcc=True\n"}
+,{"stream_name":"stdout","time":329.257916251,"data":"  [30/50] Latency=3.7108s | TPS=12.4 | Schema=True | TrueNumAcc=True\n"}
+,{"stream_name":"stdout","time":398.403839295,"data":"  [40/50] Latency=6.7829s | TPS=12.53 | Schema=True | TrueNumAcc=True\n"}
+,{"stream_name":"stdout","time":444.745518004,"data":"  [50/50] Latency=5.9874s | TPS=12.53 | Schema=True | TrueNumAcc=True\n"}
+,{"stream_name":"stdout","time":444.745558724,"data":"\n"}
+,{"stream_name":"stdout","time":444.745564232,"data":"Summary for Qwen/Qwen2.5-7B-Instruct: Schema Compliance: 100.0% | True Num Accuracy: 100.0% | Avg TPS: 12.44\n"}
+,{"stream_name":"stdout","time":444.745571845,"data":"✅ Unloaded Qwen/Qwen2.5-7B-Instruct; VRAM flushed.\n"}
+,{"stream_name":"stdout","time":444.745575892,"data":"\n"}
+,{"stream_name":"stdout","time":444.745578735,"data":"========================================\n"}
+,{"stream_name":"stdout","time":444.745581574,"data":"BENCHMARKING CANDIDATE: meta-llama/Llama-3.1-8B-Instruct (Constrained Mode: True)\n"}
+,{"stream_name":"stdout","time":444.745584692,"data":"========================================\n"}
+,{"stream_name":"stderr","time":526.130228768,"data":"Autosave too slow: 34.33 sec, over 25% limit. Backing off to 60 sec\n"}
+,{"stream_name":"stdout","time":590.84445321,"data":"✅ Successfully loaded meta-llama/Llama-3.1-8B-Instruct in 4-bit NF4\n"}
+,{"stream_name":"stderr","time":593.536628858,"data":"[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.\n"}
+,{"stream_name":"stderr","time":593.53668105,"data":"\n"}
+,{"stream_name":"stderr","time":593.536686536,"data":"[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.\n"}
+,{"stream_name":"stdout","time":611.135978332,"data":"  [10/50] Latency=1.4054s | TPS=9.96 | Schema=False | TrueNumAcc=False\n"}
+,{"stream_name":"stdout","time":638.523450028,"data":"  [20/50] Latency=2.7114s | TPS=10.7 | Schema=False | TrueNumAcc=False\n"}
+,{"stream_name":"stdout","time":675.30963801,"data":"  [30/50] Latency=1.8689s | TPS=10.7 | Schema=False | TrueNumAcc=False\n"}
+,{"stream_name":"stdout","time":696.935870793,"data":"  [40/50] Latency=1.0127s | TPS=9.87 | Schema=False | TrueNumAcc=False\n"}
+,{"stream_name":"stdout","time":715.141510096,"data":"  [50/50] Latency=2.5147s | TPS=10.34 | Schema=False | TrueNumAcc=False\n"}
+,{"stream_name":"stdout","time":715.141581533,"data":"\n"}
+,{"stream_name":"stdout","time":715.141590535,"data":"Summary for meta-llama/Llama-3.1-8B-Instruct: Schema Compliance: 4.0% | True Num Accuracy: 4.0% | Avg TPS: 10.32\n"}
+,{"stream_name":"stdout","time":715.141595556,"data":"✅ Unloaded meta-llama/Llama-3.1-8B-Instruct; VRAM flushed.\n"}
+,{"stream_name":"stdout","time":715.14160122,"data":"\n"}
+,{"stream_name":"stdout","time":715.141606209,"data":"========================================\n"}
+,{"stream_name":"stdout","time":715.141610546,"data":"BENCHMARKING CANDIDATE: deepseek-ai/DeepSeek-R1-Distill-Qwen-7B (Constrained Mode: False)\n"}
+,{"stream_name":"stdout","time":715.141615219,"data":"========================================\n"}
+,{"stream_name":"stdout","time":847.922630318,"data":"✅ Successfully loaded deepseek-ai/DeepSeek-R1-Distill-Qwen-7B in 4-bit NF4\n"}
+,{"stream_name":"stdout","time":950.422870963,"data":"  [10/50] Latency=10.2469s | TPS=12.49 | Schema=False | TrueNumAcc=False\n"}
+,{"stream_name":"stdout","time":1051.648436029,"data":"  [20/50] Latency=10.1222s | TPS=12.65 | Schema=False | TrueNumAcc=False\n"}
+,{"stream_name":"stdout","time":1154.148616311,"data":"  [30/50] Latency=10.3207s | TPS=12.4 | Schema=False | TrueNumAcc=False\n"}
+,{"stream_name":"stdout","time":1256.812227019,"data":"  [40/50] Latency=10.2472s | TPS=12.49 | Schema=False | TrueNumAcc=False\n"}
+,{"stream_name":"stdout","time":1359.646127994,"data":"  [50/50] Latency=10.2284s | TPS=12.51 | Schema=False | TrueNumAcc=False\n"}
+,{"stream_name":"stdout","time":1359.646172446,"data":"\n"}
+,{"stream_name":"stdout","time":1359.646179499,"data":"Summary for deepseek-ai/DeepSeek-R1-Distill-Qwen-7B: Schema Compliance: 0.0% | True Num Accuracy: 0.0% | Avg TPS: 12.52\n"}
+,{"stream_name":"stdout","time":1359.646184976,"data":"✅ Unloaded deepseek-ai/DeepSeek-R1-Distill-Qwen-7B; VRAM flushed.\n"}
+,{"stream_name":"stdout","time":1359.646190757,"data":"\n"}
+,{"stream_name":"stdout","time":1359.646195071,"data":"🎯 AIL-001 VALIDATION EVALUATION COMPLETE: benchmark_results_validation_300.json generated.\n"}
+,{"stream_name":"stderr","time":1366.433744368,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1366.433785419,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1366.65504892,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1366.655094286,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1367.833138927,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1367.973292748,"data":"[NbConvertApp] Writing 674884 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1370.582819873,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1371.522430335,"data":"[NbConvertApp] Writing 1929093 bytes to __results__.html\n"}
+]

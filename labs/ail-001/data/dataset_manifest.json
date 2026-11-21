@@ -1,0 +1,23 @@
+{
+  "dataset_name": "AIL-001-Pilot-Corpus",
+  "version": "1.2.1",
+  "total_records": 300,
+  "partitions": {
+    "Dev": {
+      "filename": "ail_001_dev_v1.jsonl",
+      "record_count": 120,
+      "file_sha256": "e029a3e2f160ebe27579c80c2a9bd92739f8accdb5ea2fba48d1297d51f08b8d"
+    },
+    "Val": {
+      "filename": "ail_001_val_v1.jsonl",
+      "record_count": 60,
+      "file_sha256": "4ba2ceba6266e97d659769301431bb1464a4549a2a8361726e727d7633f2800a"
+    },
+    "Cert": {
+      "filename": "ail_001_cert_v1.jsonl",
+      "record_count": 120,
+      "file_sha256": "cc5cc13249f47adb359f89454fbf21bfc68592438f89c3867073000ab4f793bb"
+    }
+  },
+  "created_at_utc": "2026-11-20T12:00:00Z"
+}

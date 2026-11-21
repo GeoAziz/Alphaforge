@@ -1,0 +1,28 @@
+{
+  "dataset_name": "AF-FinCorpus-1500-Expanded",
+  "version": "2.0.0",
+  "total_records": 1500,
+  "domain_count": 10,
+  "partitions": {
+    "development": {
+      "record_count": 600,
+      "file_sha256": "0f128d4364862b90e179ae2f3845d640b22e8d0ab2a9c638c5cc38bb2ecd3b41"
+    },
+    "validation": {
+      "record_count": 300,
+      "file_sha256": "c690a2abfc826794cd533ac9c9e54f7078ab1208d46457ca33d99daa8e6770a4"
+    },
+    "restricted_certification": {
+      "record_count": 600,
+      "file_sha256": "39306b1eeb1a57b1f5fbdf24990b18cf165fac7bbfa8bb0e7ba3b26d0bdab85b",
+      "physical_plaintext_sha256": "39306b1eeb1a57b1f5fbdf24990b18cf165fac7bbfa8bb0e7ba3b26d0bdab85b",
+      "encrypted_artifact_sha256": "acf52e1686d9e403deb061c810990954a100274ed4ebf9959356f3b3994ed4d0",
+      "logical_canonical_dataset_sha256": "d1928870f7307b25ee5e52a52c62bca321a33cb687c9af97dd86bb17b34b6607",
+      "logical_formula": "SHA256(concat(sorted([SHA256(to_canonical_json(r)) for r in records])))"
+    }
+  },
+  "leakage_audit": {
+    "cross_partition_family_intersections": 0,
+    "status": "VERIFIED_ZERO_LEAKAGE"
+  }
+}
