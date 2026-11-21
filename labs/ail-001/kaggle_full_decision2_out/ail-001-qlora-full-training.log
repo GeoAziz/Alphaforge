@@ -1,0 +1,90 @@
+[{"stream_name":"stderr","time":7.9910652540000005,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.99110412,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.991109713,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.991113323,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.573379612,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.573407628,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.573412306,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.573416113,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.765703661,"data":"Python Version: 3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]\n"}
+,{"stream_name":"stderr","time":51.874861614,"data":"Note: Environment variable`HF_TOKEN` is set and is the current active token independently from the token you've just configured.\n"}
+,{"stream_name":"stderr","time":51.874896004,"data":"\n"}
+,{"stream_name":"stderr","time":51.874901794,"data":"Note: Environment variable`HF_TOKEN` is set and is the current active token independently from the token you've just configured.\n"}
+,{"stream_name":"stdout","time":51.8758142,"data":"CUDA Available: True\n"}
+,{"stream_name":"stdout","time":51.875841762,"data":"Device: Tesla T4\n"}
+,{"stream_name":"stdout","time":52.039835942,"data":"Materialized labs/ail-001/data_expanded/af_fincorpus_expanded_dev.jsonl (282179 bytes)\n"}
+,{"stream_name":"stdout","time":52.039866557,"data":"Materialized labs/ail-001/data_expanded/af_fincorpus_expanded_val.jsonl (141269 bytes)\n"}
+,{"stream_name":"stdout","time":158.751164932,"data":"Model loaded. VRAM allocated: 5559.97 MB\n"}
+,{"stream_name":"stdout","time":159.550678206,"data":"Attached Fresh LoRA Adapter. Trainable Parameters: 40,370,176\n"}
+,{"stream_name":"stdout","time":159.857854994,"data":"Prepared 600 training samples (10800 total supervised target tokens).\n"}
+,{"stream_name":"stdout","time":159.857957329,"data":"Prepared 50 selection val samples, 250 untouched val samples.\n"}
+,{"stream_name":"stdout","time":160.059017151,"data":"=== Epoch 1/3 ===\n"}
+,{"stream_name":"stdout","time":216.703038087,"data":"  Step 10/112 | Train Loss: 0.5096 | LR: 1.82e-04\n"}
+,{"stream_name":"stdout","time":276.665950907,"data":"  Step 20/112 | Train Loss: 0.0790 | LR: 1.96e-04\n"}
+,{"stream_name":"stdout","time":341.63779008,"data":"  [Eval @ Step 28] Selection Val Loss: 0.0002 (Best: inf)\n"}
+,{"stream_name":"stdout","time":341.637844069,"data":"  ⭐ New best checkpoint! Saving to /tmp/qwen_qlora_decision2_final...\n"}
+,{"stream_name":"stdout","time":354.436218553,"data":"  Step 30/112 | Train Loss: 0.0001 | LR: 1.83e-04\n"}
+,{"stream_name":"stdout","time":416.529328522,"data":"  Step 40/112 | Train Loss: 0.0001 | LR: 1.62e-04\n"}
+,{"stream_name":"stdout","time":478.596677215,"data":"  Step 50/112 | Train Loss: 0.0000 | LR: 1.35e-04\n"}
+,{"stream_name":"stdout","time":530.057825355,"data":"  [Eval @ Step 56] Selection Val Loss: 0.0000 (Best: 0.0002)\n"}
+,{"stream_name":"stdout","time":530.057881711,"data":"  ⭐ New best checkpoint! Saving to /tmp/qwen_qlora_decision2_final...\n"}
+,{"stream_name":"stdout","time":555.161678309,"data":"  Step 60/112 | Train Loss: 0.0000 | LR: 1.05e-04\n"}
+,{"stream_name":"stdout","time":617.001822512,"data":"  Step 70/112 | Train Loss: 0.0000 | LR: 7.39e-05\n"}
+,{"stream_name":"stdout","time":647.931177892,"data":"=== Epoch 2/3 ===\n"}
+,{"stream_name":"stdout","time":678.682363296,"data":"  Step 80/112 | Train Loss: 0.0000 | LR: 4.56e-05\n"}
+,{"stream_name":"stdout","time":717.848544221,"data":"  [Eval @ Step 84] Selection Val Loss: 0.0000 (Best: 0.0000)\n"}
+,{"stream_name":"stdout","time":717.848582736,"data":"  ⭐ New best checkpoint! Saving to /tmp/qwen_qlora_decision2_final...\n"}
+,{"stream_name":"stdout","time":755.187381761,"data":"  Step 90/112 | Train Loss: 0.0000 | LR: 2.25e-05\n"}
+,{"stream_name":"stdout","time":816.752425868,"data":"  Step 100/112 | Train Loss: 0.0000 | LR: 6.89e-06\n"}
+,{"stream_name":"stdout","time":878.343859167,"data":"  Step 110/112 | Train Loss: 0.0000 | LR: 1.93e-07\n"}
+,{"stream_name":"stdout","time":890.640219477,"data":"  Step 112/112 | Train Loss: 0.0000 | LR: 0.00e+00\n"}
+,{"stream_name":"stdout","time":905.322791575,"data":"  [Eval @ Step 112] Selection Val Loss: 0.0000 (Best: 0.0000)\n"}
+,{"stream_name":"stdout","time":905.322850098,"data":"  ⭐ New best checkpoint! Saving to /tmp/qwen_qlora_decision2_final...\n"}
+,{"stream_name":"stdout","time":955.181976619,"data":"  Step 120/112 | Train Loss: 0.0000 | LR: 3.08e-06\n"}
+,{"stream_name":"stdout","time":1016.864655682,"data":"  Step 130/112 | Train Loss: 0.0000 | LR: 1.53e-05\n"}
+,{"stream_name":"stdout","time":1078.481930061,"data":"  Step 140/112 | Train Loss: 0.0000 | LR: 3.56e-05\n"}
+,{"stream_name":"stdout","time":1093.198066216,"data":"  [Eval @ Step 140] Selection Val Loss: 0.0000 (Best: 0.0000)\n"}
+,{"stream_name":"stdout","time":1154.968056868,"data":"  Step 150/112 | Train Loss: 0.0000 | LR: 6.21e-05\n"}
+,{"stream_name":"stdout","time":1154.968088944,"data":"=== Epoch 3/3 ===\n"}
+,{"stream_name":"stdout","time":1216.638347749,"data":"  Step 160/112 | Train Loss: 0.0000 | LR: 9.22e-05\n"}
+,{"stream_name":"stdout","time":1280.753565952,"data":"  [Eval @ Step 168] Selection Val Loss: 0.0000 (Best: 0.0000)\n"}
+,{"stream_name":"stdout","time":1280.753626696,"data":"  ⭐ New best checkpoint! Saving to /tmp/qwen_qlora_decision2_final...\n"}
+,{"stream_name":"stdout","time":1293.756795489,"data":"  Step 170/112 | Train Loss: 0.0000 | LR: 1.23e-04\n"}
+,{"stream_name":"stdout","time":1355.441129065,"data":"  Step 180/112 | Train Loss: 0.0000 | LR: 1.52e-04\n"}
+,{"stream_name":"stdout","time":1417.046148953,"data":"  Step 190/112 | Train Loss: 0.0000 | LR: 1.75e-04\n"}
+,{"stream_name":"stdout","time":1468.809317043,"data":"  [Eval @ Step 196] Selection Val Loss: 0.0000 (Best: 0.0000)\n"}
+,{"stream_name":"stdout","time":1468.809365868,"data":"  ⭐ New best checkpoint! Saving to /tmp/qwen_qlora_decision2_final...\n"}
+,{"stream_name":"stdout","time":1494.062634656,"data":"  Step 200/112 | Train Loss: 0.0000 | LR: 1.92e-04\n"}
+,{"stream_name":"stdout","time":1555.837936835,"data":"  Step 210/112 | Train Loss: 0.0000 | LR: 2.00e-04\n"}
+,{"stream_name":"stdout","time":1617.633451726,"data":"  Step 220/112 | Train Loss: 0.0000 | LR: 1.98e-04\n"}
+,{"stream_name":"stdout","time":1657.078493863,"data":"  [Eval @ Step 224] Selection Val Loss: 0.0000 (Best: 0.0000)\n"}
+,{"stream_name":"stdout","time":1657.078551685,"data":"  ⭐ New best checkpoint! Saving to /tmp/qwen_qlora_decision2_final...\n"}
+,{"stream_name":"stdout","time":1663.602276297,"data":"Full optimization complete.\n"}
+,{"stream_name":"stdout","time":1664.126405106,"data":"Exported Adapter Safetensors SHA-256: db7a37ab2b2adad26079b37ae6dcfd1f426274507b97d2db662d1b9dfd66ddc6\n"}
+,{"stream_name":"stdout","time":1743.270886596,"data":"Untouched 250 Validation Loss: 0.0000\n"}
+,{"stream_name":"stdout","time":1743.291181029,"data":"DECISION 2 FULL TRAINING RECEIPT:\n"}
+,{"stream_name":"stdout","time":1743.291208394,"data":"{\n"}
+,{"stream_name":"stdout","time":1743.29121348,"data":"  \"experiment_id\": \"EXP-AIL001-QLORA-DECISION2-RERUN\",\n"}
+,{"stream_name":"stdout","time":1743.29121796,"data":"  \"execution_mode\": \"FULL_TRAINING_RERUN\",\n"}
+,{"stream_name":"stdout","time":1743.291221657,"data":"  \"base_model\": \"Qwen/Qwen2.5-7B-Instruct\",\n"}
+,{"stream_name":"stdout","time":1743.291225304,"data":"  \"model_revision\": \"main\",\n"}
+,{"stream_name":"stdout","time":1743.291229929,"data":"  \"train_samples\": 600,\n"}
+,{"stream_name":"stdout","time":1743.291233833,"data":"  \"val_selection_samples\": 50,\n"}
+,{"stream_name":"stdout","time":1743.2912373,"data":"  \"val_untouched_samples\": 250,\n"}
+,{"stream_name":"stdout","time":1743.291240622,"data":"  \"total_supervised_tokens\": 10800,\n"}
+,{"stream_name":"stdout","time":1743.29124411,"data":"  \"epochs\": 3,\n"}
+,{"stream_name":"stdout","time":1743.291247364,"data":"  \"total_steps\": 112,\n"}
+,{"stream_name":"stdout","time":1743.2912507,"data":"  \"best_selection_val_loss\": 2.2172315839270594e-05,\n"}
+,{"stream_name":"stdout","time":1743.291254151,"data":"  \"untouched_validation_loss\": 1.806861000295612e-05,\n"}
+,{"stream_name":"stdout","time":1743.291257634,"data":"  \"adapter_sha256\": \"db7a37ab2b2adad26079b37ae6dcfd1f426274507b97d2db662d1b9dfd66ddc6\",\n"}
+,{"stream_name":"stdout","time":1743.29126105,"data":"  \"status\": \"COMPLETED_VERIFIED\"\n"}
+,{"stream_name":"stdout","time":1743.29126623,"data":"}\n"}
+,{"stream_name":"stderr","time":1749.322574402,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1749.322611752,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1749.492413152,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1749.492444194,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1750.273961706,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1750.384015394,"data":"[NbConvertApp] Writing 664213 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1752.920255982,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1753.731353687,"data":"[NbConvertApp] Writing 1346223 bytes to __results__.html\n"}
+]

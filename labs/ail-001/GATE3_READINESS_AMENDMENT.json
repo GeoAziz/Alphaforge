@@ -3,6 +3,8 @@
   "status": "AMENDMENT_PENDING_INDEPENDENT_APPROVAL",
   "execution_authorized": false,
   "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "approved_model_revision": "132e499cfc126038166946e38711463991206cbf",
+  "deprecated_model_revision": "132e499c80875225d309074df0a990ec3423b0df",
   "model_revision_claim": "132e499cfc126038166946e38711463991206cbf",
   "model_revision_verified": false,
   "tokenizer_revision": null,

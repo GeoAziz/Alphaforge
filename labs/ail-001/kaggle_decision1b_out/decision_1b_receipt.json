@@ -1,0 +1,15 @@
+{
+  "experiment_id": "EXP-AIL001-SMOKE-DECISION1B",
+  "execution_mode": "SMOKE_TEST_DECISION1B",
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "model_revision": "main",
+  "domains_covered_count": 10,
+  "records_count": 10,
+  "total_supervised_tokens": 477,
+  "initial_loss": 3.4267060279846193,
+  "final_loss": 1.0336465686559677,
+  "param_delta_norm": 0.16732560098171234,
+  "adapter_sha256": "efaae356058789a3fa5ce973d4330e296b4b5b9ae0d29e93b6744c08204bebb9",
+  "eval_valid_json_count": 9,
+  "status": "COMPLETED_VERIFIED"
+}

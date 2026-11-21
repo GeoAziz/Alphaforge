@@ -1,0 +1,16 @@
+{
+  "experiment_id": "EXP-AIL001-QLORA-DECISION2-RERUN",
+  "execution_mode": "FULL_TRAINING_RERUN",
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "model_revision": "main",
+  "train_samples": 600,
+  "val_selection_samples": 50,
+  "val_untouched_samples": 250,
+  "total_supervised_tokens": 10800,
+  "epochs": 3,
+  "total_steps": 112,
+  "best_selection_val_loss": 2.2172315839270594e-05,
+  "untouched_validation_loss": 1.806861000295612e-05,
+  "adapter_sha256": "db7a37ab2b2adad26079b37ae6dcfd1f426274507b97d2db662d1b9dfd66ddc6",
+  "status": "COMPLETED_VERIFIED"
+}

@@ -132,3 +132,30 @@ def test_gate3_readiness_package_is_hard_blocked_by_unverified_assets():
     assert amendment["model_revision_verified"] is False
     assert amendment["tokenizer_sha256"] is None
     assert amendment["vault_status"] == "SEALED"
+
+def test_certification_plaintext_custody_is_untracked_and_ignored():
+    import sys
+    sys.path.insert(0, "labs/ail-001")
+    from certification_custody_audit import audit
+
+    report = audit()
+    assert report["custody_status"] == "PASS"
+    assert report["plaintext_tracked_by_git"] == []
+    assert report["plaintext_not_ignored"] == []
+    assert report["remote_gpu_source_allowed"] is False
+
+def test_decision_1b_reconciliation_preserves_raw_and_distinguishes_contracts():
+    import sys
+    sys.path.insert(0, "labs/ail-001")
+    from decision_1b_reconciliation import audit
+
+    report = audit()
+    assert report["valid_json_count"] == 9
+    assert report["exact_contract_match_count"] == 0
+    assert report["model_provenance"]["logged_receipt_revision"] == "main"
+    assert report["model_provenance"]["corroborated_loaded_commit"] is None
+    assert report["optimizer_accounting"]["optimizer_passes_logged"] == 5
+    assert report["optimizer_accounting"]["record_update_exposure"] == "NOT_DERIVABLE_FROM_PRESERVED_TRACE"
+
+    tool_record = next(r for r in report["record_audit"] if r["domain"] == "af-tools")
+    assert "BLOCKED_UNKNOWN_OR_INVALID_TOOL" in tool_record["tool_gateway_audit"]

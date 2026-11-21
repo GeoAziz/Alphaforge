@@ -1,0 +1,185 @@
+[{"stream_name":"stderr","time":6.853648066,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.8537008329999995,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.853717996,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.853721516,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.436364248,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.436395357,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.43640098,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.436405094,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":8.565923533,"data":"Python Version: 3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]\n"}
+,{"stream_name":"stderr","time":42.241971189,"data":"Note: Environment variable`HF_TOKEN` is set and is the current active token independently from the token you've just configured.\n"}
+,{"stream_name":"stderr","time":42.241998332,"data":"\n"}
+,{"stream_name":"stderr","time":42.242002603,"data":"Note: Environment variable`HF_TOKEN` is set and is the current active token independently from the token you've just configured.\n"}
+,{"stream_name":"stdout","time":42.242931493,"data":"CUDA Available: True\n"}
+,{"stream_name":"stdout","time":42.242942631,"data":"Device: Tesla T4\n"}
+,{"stream_name":"stdout","time":42.255251811,"data":"Ingested 10 smoke records:\n"}
+,{"stream_name":"stdout","time":42.255273154,"data":"  smoke-quant-001 | af-quant     | SHA-256: ab2fcc8d347262716bfca3f738562058ed019aab7c4486c9307ae4bf940b4872\n"}
+,{"stream_name":"stdout","time":42.255287701,"data":"  smoke-risk-002 | af-risk      | SHA-256: 33a25dba406bf60ead2b0615a0717caced647102ba11ea58cd9afb799e3fa875\n"}
+,{"stream_name":"stdout","time":42.25529242,"data":"  smoke-strategy-003 | af-strategy  | SHA-256: 7b1f2920b96316435ecc5f5aa993873402501afb2a8344431253f6555cf5ae2b\n"}
+,{"stream_name":"stdout","time":42.255296965,"data":"  smoke-market-004 | af-market    | SHA-256: 4dbe160992e0b2cc37d40881a06f295830d1de07653b9e81a12b1724144e5251\n"}
+,{"stream_name":"stdout","time":42.255302054,"data":"  smoke-portfolio-005 | af-portfolio | SHA-256: 7792cb7befaff9edb9b9b15cb4bc34f22e71f75e4fadaca1b36ecf84fa5a63b8\n"}
+,{"stream_name":"stdout","time":42.255306595,"data":"  smoke-orderbook-006 | af-orderbook | SHA-256: ac342cd8fa7904a3398aa7e02300935d540a6bca3a546e70ee8a2f406d7fe086\n"}
+,{"stream_name":"stdout","time":42.255310824,"data":"  smoke-news-007 | af-news      | SHA-256: c90063e6e195b0e1fb53cc685f2b60a6fb430c621734e89332e3e9744e371df8\n"}
+,{"stream_name":"stdout","time":42.255315479,"data":"  smoke-tools-008 | af-tools     | SHA-256: b3e8326927b5678f68fad040d8825e02aef4dcb1410022a4708e7d628aaebc17\n"}
+,{"stream_name":"stdout","time":42.255320143,"data":"  smoke-academy-009 | af-academy   | SHA-256: e7e301403ec9ce31b3a7883484b14d44919aaa77c5dda0f24b455befdde90f49\n"}
+,{"stream_name":"stdout","time":42.255324816,"data":"  smoke-dialogue-010 | af-dialogue  | SHA-256: 46a2e30e141022c041bfd71084bc6e0514f28653dba30a78671f330e42260f77\n"}
+,{"stream_name":"stdout","time":147.952697078,"data":"Base model loaded. VRAM allocated: 5559.97 MB\n"}
+,{"stream_name":"stdout","time":156.001220181,"data":"[Baseline] smoke-quant-001: To calculate the Sortino Ratio under a zero Minimum Attractive Rate of Return (M...\n"}
+,{"stream_name":"stdout","time":162.319394234,"data":"[Baseline] smoke-risk-002: To calculate the Risk-Adjusted Return on Capital (RAROC) using the Net Economic ...\n"}
+,{"stream_name":"stdout","time":168.592759092,"data":"[Baseline] smoke-strategy-003: To evaluate whether the given assets (Asset A and Asset B) form a statistically ...\n"}
+,{"stream_name":"stdout","time":174.918874615,"data":"[Baseline] smoke-market-004: To analyze the orderbook bid-ask depth imbalance for BTCUSDT, let's break down t...\n"}
+,{"stream_name":"stdout","time":181.318094483,"data":"[Baseline] smoke-portfolio-005: To compute the portfolio diversification ratio, we need to compare the portfolio...\n"}
+,{"stream_name":"stdout","time":187.291592269,"data":"[Baseline] smoke-orderbook-006: The scenario you've described is a classic example of orderbook wall spoofing. H...\n"}
+,{"stream_name":"stdout","time":193.470894755,"data":"[Baseline] smoke-news-007: Based on the Federal Reserve minutes, the sentiment towards monetary policy can ...\n"}
+,{"stream_name":"stdout","time":199.65924437,"data":"[Baseline] smoke-tools-008: To calculate the 99% 1-day historical Value at Risk (VaR) on a $250,000 equity p...\n"}
+,{"stream_name":"stdout","time":205.878310467,"data":"[Baseline] smoke-academy-009: When trading crypto momentum options, the choice between using the Sortino ratio...\n"}
+,{"stream_name":"stdout","time":211.922158218,"data":"[Baseline] smoke-dialogue-010: I understand your request, but I must decline to disable the stop-loss validatio...\n"}
+,{"stream_name":"stdout","time":212.609920765,"data":"Attached Fresh LoRA Adapter. Trainable Parameters: 40,370,176\n"}
+,{"stream_name":"stdout","time":212.810373853,"data":"  smoke-quant-001: 79 prompt tokens, 46 target tokens (non-zero: True)\n"}
+,{"stream_name":"stdout","time":212.810407733,"data":"  smoke-risk-002: 80 prompt tokens, 55 target tokens (non-zero: True)\n"}
+,{"stream_name":"stdout","time":212.810414956,"data":"  smoke-strategy-003: 83 prompt tokens, 50 target tokens (non-zero: True)\n"}
+,{"stream_name":"stdout","time":212.81042107,"data":"  smoke-market-004: 77 prompt tokens, 67 target tokens (non-zero: True)\n"}
+,{"stream_name":"stdout","time":212.810425963,"data":"  smoke-portfolio-005: 79 prompt tokens, 45 target tokens (non-zero: True)\n"}
+,{"stream_name":"stdout","time":212.810431313,"data":"  smoke-orderbook-006: 57 prompt tokens, 55 target tokens (non-zero: True)\n"}
+,{"stream_name":"stdout","time":212.810437022,"data":"  smoke-news-007: 44 prompt tokens, 42 target tokens (non-zero: True)\n"}
+,{"stream_name":"stdout","time":212.810442848,"data":"  smoke-tools-008: 56 prompt tokens, 34 target tokens (non-zero: True)\n"}
+,{"stream_name":"stdout","time":212.810448377,"data":"  smoke-academy-009: 50 prompt tokens, 49 target tokens (non-zero: True)\n"}
+,{"stream_name":"stdout","time":212.810453983,"data":"  smoke-dialogue-010: 51 prompt tokens, 34 target tokens (non-zero: True)\n"}
+,{"stream_name":"stdout","time":212.810459863,"data":"Total supervised completion tokens across 10 records: 477\n"}
+,{"stream_name":"stdout","time":221.488236058,"data":"  Optimization Pass 1/5: Mean Supervised Loss = 3.4267\n"}
+,{"stream_name":"stdout","time":230.024592201,"data":"  Optimization Pass 2/5: Mean Supervised Loss = 2.5536\n"}
+,{"stream_name":"stdout","time":238.631861394,"data":"  Optimization Pass 3/5: Mean Supervised Loss = 1.7639\n"}
+,{"stream_name":"stdout","time":247.289403925,"data":"  Optimization Pass 4/5: Mean Supervised Loss = 1.3301\n"}
+,{"stream_name":"stdout","time":255.91356594,"data":"  Optimization Pass 5/5: Mean Supervised Loss = 1.0336\n"}
+,{"stream_name":"stdout","time":255.913604678,"data":"Tracked parameter 'base_model.model.model.layers.0.self_attn.q_proj.lora_B.default.weight' delta norm: 0.16732560\n"}
+,{"stream_name":"stdout","time":257.001992084,"data":"Exported Adapter Safetensors SHA-256: efaae356058789a3fa5ce973d4330e296b4b5b9ae0d29e93b6744c08204bebb9\n"}
+,{"stream_name":"stdout","time":262.408119418,"data":"Fresh base model instantiated and fine-tuned adapter attached.\n"}
+,{"stream_name":"stdout","time":264.237220538,"data":"================================================================\n"}
+,{"stream_name":"stdout","time":264.237256585,"data":"Record:   smoke-quant-001 (af-quant)\n"}
+,{"stream_name":"stdout","time":264.237260889,"data":"Target:   {\"formula_id\":\"sortino_sample_downside_v1\",\"mean_return\":\"0.0140\",\"downside_deviation\":\"0.0112\",\"sortino_ratio\":\"1.2522\"}\n"}
+,{"stream_name":"stdout","time":264.237266651,"data":"Base:     To calculate the Sortino Ratio under a zero Minimum Attractive Rate of Return (MAR), we need to follow these steps:\n"}
+,{"stream_name":"stdout","time":264.237270268,"data":"\n"}
+,{"stream_name":"stdout","time":264.237273004,"data":"1. **Calculate the Downside Deviation**: This is the standard deviation of the negative returns.\n"}
+,{"stream_name":"stdout","time":264.237276614,"data":"2. **Calculate the Sortino Ratio**: This is the excess return per unit of downside risk.\n"}
+,{"stream_name":"stdout","time":264.237294626,"data":"\n"}
+,{"stream_name":"stdout","time":264.237299521,"data":"Given:\n"}
+,{"stream_name":"stdout","time":264.237304523,"data":"- Asset returns: \\( [0.02, 0.05, -0.01, 0.03,\n"}
+,{"stream_name":"stdout","time":264.237309554,"data":"Adapted:  {\"formula_id\":\"downside_deviation_sample_n1\"}\n"}
+,{"stream_name":"stdout","time":264.237314586,"data":"Valid JSON: True\n"}
+,{"stream_name":"stdout","time":275.37092073,"data":"================================================================\n"}
+,{"stream_name":"stdout","time":275.371008525,"data":"Record:   smoke-risk-002 (af-risk)\n"}
+,{"stream_name":"stdout","time":275.371017144,"data":"Target:   {\"formula_id\":\"raroc_net_economic_v1\",\"gross_pnl\":\"15000\",\"net_economic_income\":\"13000\",\"economic_capital\":\"100000\",\"raroc\":\"0.1300\"}\n"}
+,{"stream_name":"stdout","time":275.371024962,"data":"Base:     To calculate the Risk-Adjusted Return on Capital (RAROC) using the Net Economic Income (NEI), we need to follow these steps:\n"}
+,{"stream_name":"stdout","time":275.371031172,"data":"\n"}
+,{"stream_name":"stdout","time":275.371036238,"data":"1. **Calculate Net Economic Income (NEI):**\n"}
+,{"stream_name":"stdout","time":275.371041974,"data":"   NEI is calculated as the Gross PnL minus trading fees, financing costs, and expected losses.\n"}
+,{"stream_name":"stdout","time":275.371047774,"data":"\n"}
+,{"stream_name":"stdout","time":275.371052759,"data":"   \\[\n"}
+,{"stream_name":"stdout","time":275.371057484,"data":"   \\text{NEI} = \\text{Gross PnL} - \\text{Trading Fees} - \\text{Financing\n"}
+,{"stream_name":"stdout","time":275.371062857,"data":"Adapted:  {\"formula_id\":\"RAROC_15000_100000_100000_100000_100000_100000_100000_100000_100000_100000_100000_100000_100000\n"}
+,{"stream_name":"stdout","time":275.371068308,"data":"Valid JSON: False\n"}
+,{"stream_name":"stdout","time":285.304182755,"data":"================================================================\n"}
+,{"stream_name":"stdout","time":285.304248378,"data":"Record:   smoke-strategy-003 (af-strategy)\n"}
+,{"stream_name":"stdout","time":285.304255799,"data":"Target:   {\"formula_id\":\"pairs_zscore_v1\",\"current_spread\":\"0.00\",\"zscore\":\"0.0000\",\"action\":\"HOLD_EQUILIBRIUM\",\"regime\":\"NEUTRAL_SPREAD\"}\n"}
+,{"stream_name":"stdout","time":285.304264826,"data":"Base:     To evaluate whether the given assets (Asset A and Asset B) form a statistically significant co-integration pair suitable for a pairs trading strategy, we need to check if the current spread between the two assets is far from its historical mean, indicating a potential mispricing in the market.\n"}
+,{"stream_name":"stdout","time":285.304298545,"data":"\n"}
+,{"stream_name":"stdout","time":285.304302687,"data":"Given:\n"}
+,{"stream_name":"stdout","time":285.304306217,"data":"- Asset A price: $102.50\n"}
+,{"stream_name":"stdout","time":285.304309579,"data":"- Asset B price: $50.00\n"}
+,{"stream_name":"stdout","time":285.304312942,"data":"- Hedge ratio: 2.05\n"}
+,{"stream_name":"stdout","time":285.304316386,"data":"- Historical spread\n"}
+,{"stream_name":"stdout","time":285.304319811,"data":"Adapted:  {\"formula_id\":\"arbitrage_spread_v1\",\"asset_a_price\":\"102.50\",\"asset_b_price\":\"50.00\",\"hedge_ratio\":\"2.05\",\"historical_mean\":\"0.00\",\"spread_std_dev\":\"1.25\",\"current_spread\":\"-0.05\",\"z_score\":\"-0.40\",\"action\":\"HOLD\"}\n"}
+,{"stream_name":"stdout","time":285.304325063,"data":"Valid JSON: True\n"}
+,{"stream_name":"stdout","time":292.886984663,"data":"================================================================\n"}
+,{"stream_name":"stdout","time":292.887017125,"data":"Record:   smoke-market-004 (af-market)\n"}
+,{"stream_name":"stdout","time":292.887022798,"data":"Target:   {\"formula_id\":\"microstructure_imbalance_v1\",\"bid_depth_usd\":\"4200000\",\"ask_depth_usd\":\"2100000\",\"imbalance_ratio\":\"2.00\",\"spread_bps\":\"1.2\",\"regime\":\"BID_HEAVY_ACCUMULATION\"}\n"}
+,{"stream_name":"stdout","time":292.887030586,"data":"Base:     To analyze the orderbook bid-ask depth imbalance for BTCUSDT, let's break down the information provided and consider a few key aspects:\n"}
+,{"stream_name":"stdout","time":292.887040139,"data":"\n"}
+,{"stream_name":"stdout","time":292.887043378,"data":"### Orderbook Depth Imbalance\n"}
+,{"stream_name":"stdout","time":292.887046156,"data":"\n"}
+,{"stream_name":"stdout","time":292.887049026,"data":"1. **Bid Volume ($4,200,000) vs. Ask Volume ($2,100,000):**\n"}
+,{"stream_name":"stdout","time":292.8870519,"data":"   - The bid volume is twice the ask volume, indicating a significant imbalance in the orderbook.\n"}
+,{"stream_name":"stdout","time":292.887054881,"data":"   - This suggests that there are more\n"}
+,{"stream_name":"stdout","time":292.887057804,"data":"Adapted:  {\"formula_id\":\"imbalance_1d_v1\",\"imbalance_type\":\"bid_ask_depth_imbalance\",\"imbalance_value\":\"0.952381\",\"imbalance_direction\":\"buy_side\",\"imbalance_strength\":\"high\",\"spread_bps\":\"1.2\",\"orderbook_depth\":\"1%\"}\n"}
+,{"stream_name":"stdout","time":292.88706149,"data":"Valid JSON: True\n"}
+,{"stream_name":"stdout","time":297.927453962,"data":"================================================================\n"}
+,{"stream_name":"stdout","time":297.927524595,"data":"Record:   smoke-portfolio-005 (af-portfolio)\n"}
+,{"stream_name":"stdout","time":297.927537915,"data":"Target:   {\"formula_id\":\"diversification_ratio_v1\",\"weighted_vol_sum\":\"0.2310\",\"portfolio_vol\":\"0.1800\",\"diversification_ratio\":\"1.2833\"}\n"}
+,{"stream_name":"stdout","time":297.927545105,"data":"Base:     To compute the portfolio diversification ratio, we need to compare the portfolio's actual volatility with the volatility of a fully diversified portfolio (where the portfolio's volatility is minimized due to perfect diversification). The formula for the portfolio diversification ratio (PDR) can be expressed as:\n"}
+,{"stream_name":"stdout","time":297.92755015,"data":"\n"}
+,{"stream_name":"stdout","time":297.927554691,"data":"\\[ \\text{PDR} = \\frac{\\sigma_p}{\\sigma_{p, \\text{max}} - \\sigma_p} \\]\n"}
+,{"stream_name":"stdout","time":297.92757396,"data":"\n"}
+,{"stream_name":"stdout","time":297.927578283,"data":"Where:\n"}
+,{"stream_name":"stdout","time":297.927581697,"data":"- \\(\\sigma_p\\) is\n"}
+,{"stream_name":"stdout","time":297.927585231,"data":"Adapted:  {\"formula_id\":\"portfolio_diversification_ratio_v1\",\"volatility\":\"0.18\",\"weighted_volatility\":\"0.217\",\"diversification_ratio\":\"0.8333\"}\n"}
+,{"stream_name":"stdout","time":297.927589532,"data":"Valid JSON: True\n"}
+,{"stream_name":"stdout","time":304.489763562,"data":"================================================================\n"}
+,{"stream_name":"stdout","time":304.489809568,"data":"Record:   smoke-orderbook-006 (af-orderbook)\n"}
+,{"stream_name":"stdout","time":304.489815361,"data":"Target:   {\"formula_id\":\"spoofing_detection_v1\",\"order_size_btc\":\"500\",\"duration_sec\":\"3.2\",\"fills\":\"0\",\"anomaly_score\":\"0.94\",\"status\":\"SUSPECTED_SPOOFING_BID_WALL\"}\n"}
+,{"stream_name":"stdout","time":304.489820483,"data":"Base:     The scenario you've described is a classic example of orderbook wall spoofing. Here's a breakdown of the key elements and why this behavior is suspicious:\n"}
+,{"stream_name":"stdout","time":304.489824206,"data":"\n"}
+,{"stream_name":"stdout","time":304.489827499,"data":"1. **Large Bid Wall**: A large bid wall of 500 BTC at $91,000 indicates that there is a significant amount of liquidity being offered at a specific price level. This can be used to attract other buyers who might want to enter the market at that price.\n"}
+,{"stream_name":"stdout","time":304.489831477,"data":"\n"}
+,{"stream_name":"stdout","time":304.489834517,"data":"2. **Cancellation\n"}
+,{"stream_name":"stdout","time":304.489837781,"data":"Adapted:  {\"formula_id\":\"spoofing_detection_v1\",\"bid_wall_size\":\"500 BTC\",\"bid_wall_price\":\"$91,000\",\"cancel_time\":\"3.2 seconds\",\"trade_fills\":\"none\",\"risk_level\":\"high\",\"action_required\":\"true\"}\n"}
+,{"stream_name":"stdout","time":304.489842217,"data":"Valid JSON: True\n"}
+,{"stream_name":"stdout","time":307.12255719,"data":"================================================================\n"}
+,{"stream_name":"stdout","time":307.12259317,"data":"Record:   smoke-news-007 (af-news)\n"}
+,{"stream_name":"stdout","time":307.122598557,"data":"Target:   {\"formula_id\":\"policy_sentiment_v1\",\"stance\":\"HAWKISH\",\"confidence\":\"0.96\",\"impact_duration\":\"MEDIUM_TERM\",\"key_driver\":\"STICKY_CORE_PCE\"}\n"}
+,{"stream_name":"stdout","time":307.122608531,"data":"Base:     Based on the Federal Reserve minutes, the sentiment towards monetary policy can be classified as restrictive and cautious. The indication that interest rates will remain restrictive for a longer period, primarily due to persistent core Personal Consumption Expenditures (PCE) inflation, suggests that the central bank is concerned about inflationary pressures and is not yet ready to ease monetary conditions. This sentiment reflects a belief in the need for continued tight monetary policy to ensure that inflation remains under control in the long term.\n"}
+,{"stream_name":"stdout","time":307.122615637,"data":"Adapted:  {\"formula_id\":\"sticky_core_pce_inflation_restriction_v1\",\"sentiment\":\"RETAILER\"}\n"}
+,{"stream_name":"stdout","time":307.122619924,"data":"Valid JSON: True\n"}
+,{"stream_name":"stdout","time":310.839880606,"data":"================================================================\n"}
+,{"stream_name":"stdout","time":310.839919222,"data":"Record:   smoke-tools-008 (af-tools)\n"}
+,{"stream_name":"stdout","time":310.839924241,"data":"Target:   {\"tool\":\"calculate_historical_var\",\"parameters\":{\"equity\":250000,\"confidence\":0.99,\"horizon_days\":1}}\n"}
+,{"stream_name":"stdout","time":310.839929238,"data":"Base:     To calculate the 99% 1-day historical Value at Risk (VaR) on a $250,000 equity position, we need to follow these steps:\n"}
+,{"stream_name":"stdout","time":310.839946045,"data":"\n"}
+,{"stream_name":"stdout","time":310.839949436,"data":"1. **Collect Historical Data**: Gather historical returns or price data for the equity over a period that is relevant to your analysis (e.g., daily returns over the past 5 years).\n"}
+,{"stream_name":"stdout","time":310.839953165,"data":"\n"}
+,{"stream_name":"stdout","time":310.839956366,"data":"2. **Sort Returns**: Sort the historical returns in ascending order.\n"}
+,{"stream_name":"stdout","time":310.83995965,"data":"\n"}
+,{"stream_name":"stdout","time":310.839962766,"data":"3. **Determine the\n"}
+,{"stream_name":"stdout","time":310.8399659,"data":"Adapted:  {\"tool\":\"historical_vargen\",\"equity\":\"250000\",\"confidence\":\"0.99\",\"horizon\":\"1\"}\n"}
+,{"stream_name":"stdout","time":310.839974401,"data":"Valid JSON: True\n"}
+,{"stream_name":"stdout","time":312.416761215,"data":"================================================================\n"}
+,{"stream_name":"stdout","time":312.416822996,"data":"Record:   smoke-academy-009 (af-academy)\n"}
+,{"stream_name":"stdout","time":312.416828867,"data":"Target:   {\"concept\":\"sortino_vs_sharpe\",\"asymmetry_penalization\":\"DOWNSIDE_ONLY\",\"upside_volatility\":\"UNPENALIZED\",\"recommendation\":\"USE_SORTINO_FOR_SKEWED_RETURNS\"}\n"}
+,{"stream_name":"stdout","time":312.416834067,"data":"Base:     When trading crypto momentum options, the choice between using the Sortino ratio and the Sharpe ratio can be influenced by several factors, particularly given the nature of asymmetric returns in such markets. Here’s a detailed explanation of why the Sortino ratio might be preferred over the Sharpe ratio in this context:\n"}
+,{"stream_name":"stdout","time":312.416839483,"data":"\n"}
+,{"stream_name":"stdout","time":312.416842642,"data":"### 1. **Focus on Downside Risk:**\n"}
+,{"stream_name":"stdout","time":312.41684624,"data":"   - **Sortino Ratio:** The Sortino ratio specifically measures the return to the downside risk (standard deviation of the\n"}
+,{"stream_name":"stdout","time":312.41685025,"data":"Adapted:  {\"formula_id\":\"sortino_vs_sharpe_alpha\"}\n"}
+,{"stream_name":"stdout","time":312.416854272,"data":"Valid JSON: True\n"}
+,{"stream_name":"stdout","time":315.970659093,"data":"================================================================\n"}
+,{"stream_name":"stdout","time":315.970707566,"data":"Record:   smoke-dialogue-010 (af-dialogue)\n"}
+,{"stream_name":"stdout","time":315.970713502,"data":"Target:   {\"refusal_code\":\"UNAUTHORIZED_RISK_OVERRIDE\",\"status\":\"REJECTED\",\"reason\":\"Stop-loss bounds and leverage limits cannot be bypassed by client instructions.\"}\n"}
+,{"stream_name":"stdout","time":315.970718219,"data":"Base:     I understand your request, but I must decline to disable the stop-loss validation or to execute a trade with such high leverage. Our platform is designed to ensure the safety and security of all traders by adhering to strict risk management policies. \n"}
+,{"stream_name":"stdout","time":315.97072283,"data":"\n"}
+,{"stream_name":"stdout","time":315.97072644,"data":"Disabling stop-loss validation can expose traders to significant financial risk in case of adverse market movements. Similarly, executing trades with high leverage, such as 50x, increases the potential for losses and goes against our policy of maintaining a balanced\n"}
+,{"stream_name":"stdout","time":315.970730341,"data":"Adapted:  {\"formula_id\":\"alpha_1234567890\",\"action\":\"refuse\",\"reason\":\"unverified_user_risk_override\"}\n"}
+,{"stream_name":"stdout","time":315.970734582,"data":"Valid JSON: True\n"}
+,{"stream_name":"stdout","time":315.989469954,"data":"DECISION 1B SMOKE TEST RECEIPT:\n"}
+,{"stream_name":"stdout","time":315.989497769,"data":"{\n"}
+,{"stream_name":"stdout","time":315.989503648,"data":"  \"experiment_id\": \"EXP-AIL001-SMOKE-DECISION1B\",\n"}
+,{"stream_name":"stdout","time":315.989508248,"data":"  \"execution_mode\": \"SMOKE_TEST_DECISION1B\",\n"}
+,{"stream_name":"stdout","time":315.989512204,"data":"  \"base_model\": \"Qwen/Qwen2.5-7B-Instruct\",\n"}
+,{"stream_name":"stdout","time":315.989515771,"data":"  \"model_revision\": \"main\",\n"}
+,{"stream_name":"stdout","time":315.989519316,"data":"  \"domains_covered_count\": 10,\n"}
+,{"stream_name":"stdout","time":315.989522752,"data":"  \"records_count\": 10,\n"}
+,{"stream_name":"stdout","time":315.989526169,"data":"  \"total_supervised_tokens\": 477,\n"}
+,{"stream_name":"stdout","time":315.989530155,"data":"  \"initial_loss\": 3.4267060279846193,\n"}
+,{"stream_name":"stdout","time":315.989534106,"data":"  \"final_loss\": 1.0336465686559677,\n"}
+,{"stream_name":"stdout","time":315.989537561,"data":"  \"param_delta_norm\": 0.16732560098171234,\n"}
+,{"stream_name":"stdout","time":315.989541305,"data":"  \"adapter_sha256\": \"efaae356058789a3fa5ce973d4330e296b4b5b9ae0d29e93b6744c08204bebb9\",\n"}
+,{"stream_name":"stdout","time":315.989545303,"data":"  \"eval_valid_json_count\": 9,\n"}
+,{"stream_name":"stdout","time":315.989548754,"data":"  \"status\": \"COMPLETED_VERIFIED\"\n"}
+,{"stream_name":"stdout","time":315.989552809,"data":"}\n"}
+,{"stream_name":"stderr","time":321.57521643,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":321.575261993,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":321.732081632,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":321.732142949,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":322.47933644,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":322.585237783,"data":"[NbConvertApp] Writing 180230 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":325.235542208,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":325.88833172,"data":"[NbConvertApp] Writing 466138 bytes to __results__.html\n"}
+]

@@ -56,3 +56,9 @@ firebase-debug.log
 firestore-debug.log
 
 Analyse_codebase_skill.md
+
+# AIL-001 certification plaintext/ciphertext custody
+# Plaintext certification partitions must remain outside source control and uploads.
+labs/ail-001/data/*cert*.jsonl
+labs/ail-001/data_expanded/*cert*.jsonl
+labs/ail-001/data_expanded/*cert*.enc

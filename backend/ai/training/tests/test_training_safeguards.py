@@ -65,3 +65,21 @@ def test_sample_packing_attention_isolation():
     assert mask[0][4] == 0 # Sample 0 token cannot attend to sample 1 token
     assert mask[3][9] == 0 # Sample 0 token cannot attend to sample 2 token
     assert mask[8][10] == 0 # Sample 1 token cannot attend to sample 2 token
+
+def test_full_training_accumulation_arithmetic_and_residual_window():
+    sample_count = 600
+    per_device_batch_size = 2
+    gradient_accumulation_steps = 8
+    epochs = 3
+
+    micro_batches = sample_count // per_device_batch_size
+    full_windows = micro_batches // gradient_accumulation_steps
+    residual = micro_batches % gradient_accumulation_steps
+    updates_per_epoch = full_windows + (1 if residual else 0)
+
+    assert micro_batches == 300
+    assert residual == 4
+    assert residual * per_device_batch_size == 8
+    assert full_windows == 37
+    assert updates_per_epoch == 38
+    assert updates_per_epoch * epochs == 114

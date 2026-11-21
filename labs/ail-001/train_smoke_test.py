@@ -85,6 +85,8 @@ def run_smoke_test_protocol(
         "trainable_param_change_detected": False,
         "param_delta_norm": None,
         "adapter_reload_inference_success": False,
+        "smoke_record_results": [],
+        "deterministic_target_matches": 0,
         "adapter_sha256": None,
         "status": "RUNNING"
     }
@@ -270,12 +272,30 @@ def run_smoke_test_protocol(
     )
     reloaded_peft = PeftModel.from_pretrained(fresh_base, output_dir)
     
-    test_enc = tokenizer(val_pairs[0]["prompt"], return_tensors="pt").to("cuda:0")
-    with torch.no_grad():
-        out_tokens = reloaded_peft.generate(**test_enc, max_new_tokens=64, temperature=0.0)
-    gen_text = tokenizer.decode(out_tokens[0][len(test_enc["input_ids"][0]):], skip_special_tokens=True)
-    print(f"  Fresh Generation from Reloaded Adapter: {gen_text.strip()}")
-    telemetry["adapter_reload_inference_success"] = len(gen_text.strip()) > 0
+    smoke_matches = 0
+    for record in records:
+        prompt = f"<|im_start|>system\n{record['instruction']}<|im_end|>\n<|im_start|>user\n{record['input_context']}<|im_end|>\n<|im_start|>assistant\n"
+        test_enc = tokenizer(prompt, return_tensors="pt").to("cuda:0")
+        with torch.no_grad():
+            out_tokens = reloaded_peft.generate(**test_enc, max_new_tokens=64, temperature=0.0)
+        gen_text = tokenizer.decode(out_tokens[0][len(test_enc["input_ids"][0]):], skip_special_tokens=True).strip()
+        try:
+            generated_obj = json.loads(gen_text)
+            expected_obj = json.loads(record["target_output"])
+            target_match = generated_obj == expected_obj
+        except json.JSONDecodeError:
+            target_match = gen_text == record["target_output"].strip()
+        if target_match:
+            smoke_matches += 1
+        telemetry["smoke_record_results"].append({
+            "id": record["id"],
+            "deterministic_target_match": target_match,
+            "generated_output": gen_text,
+        })
+        print(f"  Record {record['id']}: deterministic target match={target_match}")
+
+    telemetry["deterministic_target_matches"] = smoke_matches
+    telemetry["adapter_reload_inference_success"] = smoke_matches == len(records)
     telemetry["steps_completed"].append("step_9_reload_and_inference")
 
     telemetry["status"] = "COMPLETED"

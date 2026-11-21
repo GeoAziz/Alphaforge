@@ -37,7 +37,7 @@ class QwenModelAdapter:
     def __init__(
         self,
         model_harness=None,
-        adapter_checkpoint_sha256: str = "0c0826001b74239e17a1ccf250459d0c9a76107c9fdee005a03c6228bfb2ade1",
+        adapter_checkpoint_sha256: str = "db7a37ab2b2adad26079b37ae6dcfd1f426274507b97d2db662d1b9dfd66ddc6",
         offline_receipts_path: Optional[str] = None,
         live_inference_only: bool = True
     ):

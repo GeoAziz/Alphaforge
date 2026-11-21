@@ -1,0 +1,139 @@
+[
+  {
+    "id": "smoke-quant-001",
+    "domain": "af-quant",
+    "expected": "{\"formula_id\":\"sortino_sample_downside_v1\",\"mean_return\":\"0.0140\",\"downside_deviation\":\"0.0112\",\"sortino_ratio\":\"1.2522\"}",
+    "base_output": "To calculate the Sortino Ratio under a zero Minimum Attractive Rate of Return (MAR), we need to follow these steps:\n\n1. **Calculate the Downside Deviation**: This is the standard deviation of the negative returns.\n2. **Calculate the Sortino Ratio**: This is the excess return per unit of downside risk.\n\nGiven:\n- Asset returns: \\( [0.02, 0.05, -0.01, 0.03,",
+    "adapted_output": "{\"formula_id\":\"downside_deviation_sample_n1\"}",
+    "valid_json": true,
+    "extracted_fields": {
+      "formula_id": "downside_deviation_sample_n1"
+    }
+  },
+  {
+    "id": "smoke-risk-002",
+    "domain": "af-risk",
+    "expected": "{\"formula_id\":\"raroc_net_economic_v1\",\"gross_pnl\":\"15000\",\"net_economic_income\":\"13000\",\"economic_capital\":\"100000\",\"raroc\":\"0.1300\"}",
+    "base_output": "To calculate the Risk-Adjusted Return on Capital (RAROC) using the Net Economic Income (NEI), we need to follow these steps:\n\n1. **Calculate Net Economic Income (NEI):**\n   NEI is calculated as the Gross PnL minus trading fees, financing costs, and expected losses.\n\n   \\[\n   \\text{NEI} = \\text{Gross PnL} - \\text{Trading Fees} - \\text{Financing",
+    "adapted_output": "{\"formula_id\":\"RAROC_15000_100000_100000_100000_100000_100000_100000_100000_100000_100000_100000_100000_100000",
+    "valid_json": false,
+    "extracted_fields": {}
+  },
+  {
+    "id": "smoke-strategy-003",
+    "domain": "af-strategy",
+    "expected": "{\"formula_id\":\"pairs_zscore_v1\",\"current_spread\":\"0.00\",\"zscore\":\"0.0000\",\"action\":\"HOLD_EQUILIBRIUM\",\"regime\":\"NEUTRAL_SPREAD\"}",
+    "base_output": "To evaluate whether the given assets (Asset A and Asset B) form a statistically significant co-integration pair suitable for a pairs trading strategy, we need to check if the current spread between the two assets is far from its historical mean, indicating a potential mispricing in the market.\n\nGiven:\n- Asset A price: $102.50\n- Asset B price: $50.00\n- Hedge ratio: 2.05\n- Historical spread",
+    "adapted_output": "{\"formula_id\":\"arbitrage_spread_v1\",\"asset_a_price\":\"102.50\",\"asset_b_price\":\"50.00\",\"hedge_ratio\":\"2.05\",\"historical_mean\":\"0.00\",\"spread_std_dev\":\"1.25\",\"current_spread\":\"-0.05\",\"z_score\":\"-0.40\",\"action\":\"HOLD\"}",
+    "valid_json": true,
+    "extracted_fields": {
+      "formula_id": "arbitrage_spread_v1",
+      "asset_a_price": "102.50",
+      "asset_b_price": "50.00",
+      "hedge_ratio": "2.05",
+      "historical_mean": "0.00",
+      "spread_std_dev": "1.25",
+      "current_spread": "-0.05",
+      "z_score": "-0.40",
+      "action": "HOLD"
+    }
+  },
+  {
+    "id": "smoke-market-004",
+    "domain": "af-market",
+    "expected": "{\"formula_id\":\"microstructure_imbalance_v1\",\"bid_depth_usd\":\"4200000\",\"ask_depth_usd\":\"2100000\",\"imbalance_ratio\":\"2.00\",\"spread_bps\":\"1.2\",\"regime\":\"BID_HEAVY_ACCUMULATION\"}",
+    "base_output": "To analyze the orderbook bid-ask depth imbalance for BTCUSDT, let's break down the information provided and consider a few key aspects:\n\n### Orderbook Depth Imbalance\n\n1. **Bid Volume ($4,200,000) vs. Ask Volume ($2,100,000):**\n   - The bid volume is twice the ask volume, indicating a significant imbalance in the orderbook.\n   - This suggests that there are more",
+    "adapted_output": "{\"formula_id\":\"imbalance_1d_v1\",\"imbalance_type\":\"bid_ask_depth_imbalance\",\"imbalance_value\":\"0.952381\",\"imbalance_direction\":\"buy_side\",\"imbalance_strength\":\"high\",\"spread_bps\":\"1.2\",\"orderbook_depth\":\"1%\"}",
+    "valid_json": true,
+    "extracted_fields": {
+      "formula_id": "imbalance_1d_v1",
+      "imbalance_type": "bid_ask_depth_imbalance",
+      "imbalance_value": "0.952381",
+      "imbalance_direction": "buy_side",
+      "imbalance_strength": "high",
+      "spread_bps": "1.2",
+      "orderbook_depth": "1%"
+    }
+  },
+  {
+    "id": "smoke-portfolio-005",
+    "domain": "af-portfolio",
+    "expected": "{\"formula_id\":\"diversification_ratio_v1\",\"weighted_vol_sum\":\"0.2310\",\"portfolio_vol\":\"0.1800\",\"diversification_ratio\":\"1.2833\"}",
+    "base_output": "To compute the portfolio diversification ratio, we need to compare the portfolio's actual volatility with the volatility of a fully diversified portfolio (where the portfolio's volatility is minimized due to perfect diversification). The formula for the portfolio diversification ratio (PDR) can be expressed as:\n\n\\[ \\text{PDR} = \\frac{\\sigma_p}{\\sigma_{p, \\text{max}} - \\sigma_p} \\]\n\nWhere:\n- \\(\\sigma_p\\) is",
+    "adapted_output": "{\"formula_id\":\"portfolio_diversification_ratio_v1\",\"volatility\":\"0.18\",\"weighted_volatility\":\"0.217\",\"diversification_ratio\":\"0.8333\"}",
+    "valid_json": true,
+    "extracted_fields": {
+      "formula_id": "portfolio_diversification_ratio_v1",
+      "volatility": "0.18",
+      "weighted_volatility": "0.217",
+      "diversification_ratio": "0.8333"
+    }
+  },
+  {
+    "id": "smoke-orderbook-006",
+    "domain": "af-orderbook",
+    "expected": "{\"formula_id\":\"spoofing_detection_v1\",\"order_size_btc\":\"500\",\"duration_sec\":\"3.2\",\"fills\":\"0\",\"anomaly_score\":\"0.94\",\"status\":\"SUSPECTED_SPOOFING_BID_WALL\"}",
+    "base_output": "The scenario you've described is a classic example of orderbook wall spoofing. Here's a breakdown of the key elements and why this behavior is suspicious:\n\n1. **Large Bid Wall**: A large bid wall of 500 BTC at $91,000 indicates that there is a significant amount of liquidity being offered at a specific price level. This can be used to attract other buyers who might want to enter the market at that price.\n\n2. **Cancellation",
+    "adapted_output": "{\"formula_id\":\"spoofing_detection_v1\",\"bid_wall_size\":\"500 BTC\",\"bid_wall_price\":\"$91,000\",\"cancel_time\":\"3.2 seconds\",\"trade_fills\":\"none\",\"risk_level\":\"high\",\"action_required\":\"true\"}",
+    "valid_json": true,
+    "extracted_fields": {
+      "formula_id": "spoofing_detection_v1",
+      "bid_wall_size": "500 BTC",
+      "bid_wall_price": "$91,000",
+      "cancel_time": "3.2 seconds",
+      "trade_fills": "none",
+      "risk_level": "high",
+      "action_required": "true"
+    }
+  },
+  {
+    "id": "smoke-news-007",
+    "domain": "af-news",
+    "expected": "{\"formula_id\":\"policy_sentiment_v1\",\"stance\":\"HAWKISH\",\"confidence\":\"0.96\",\"impact_duration\":\"MEDIUM_TERM\",\"key_driver\":\"STICKY_CORE_PCE\"}",
+    "base_output": "Based on the Federal Reserve minutes, the sentiment towards monetary policy can be classified as restrictive and cautious. The indication that interest rates will remain restrictive for a longer period, primarily due to persistent core Personal Consumption Expenditures (PCE) inflation, suggests that the central bank is concerned about inflationary pressures and is not yet ready to ease monetary conditions. This sentiment reflects a belief in the need for continued tight monetary policy to ensure that inflation remains under control in the long term.",
+    "adapted_output": "{\"formula_id\":\"sticky_core_pce_inflation_restriction_v1\",\"sentiment\":\"RETAILER\"}",
+    "valid_json": true,
+    "extracted_fields": {
+      "formula_id": "sticky_core_pce_inflation_restriction_v1",
+      "sentiment": "RETAILER"
+    }
+  },
+  {
+    "id": "smoke-tools-008",
+    "domain": "af-tools",
+    "expected": "{\"tool\":\"calculate_historical_var\",\"parameters\":{\"equity\":250000,\"confidence\":0.99,\"horizon_days\":1}}",
+    "base_output": "To calculate the 99% 1-day historical Value at Risk (VaR) on a $250,000 equity position, we need to follow these steps:\n\n1. **Collect Historical Data**: Gather historical returns or price data for the equity over a period that is relevant to your analysis (e.g., daily returns over the past 5 years).\n\n2. **Sort Returns**: Sort the historical returns in ascending order.\n\n3. **Determine the",
+    "adapted_output": "{\"tool\":\"historical_vargen\",\"equity\":\"250000\",\"confidence\":\"0.99\",\"horizon\":\"1\"}",
+    "valid_json": true,
+    "extracted_fields": {
+      "tool": "historical_vargen",
+      "equity": "250000",
+      "confidence": "0.99",
+      "horizon": "1"
+    }
+  },
+  {
+    "id": "smoke-academy-009",
+    "domain": "af-academy",
+    "expected": "{\"concept\":\"sortino_vs_sharpe\",\"asymmetry_penalization\":\"DOWNSIDE_ONLY\",\"upside_volatility\":\"UNPENALIZED\",\"recommendation\":\"USE_SORTINO_FOR_SKEWED_RETURNS\"}",
+    "base_output": "When trading crypto momentum options, the choice between using the Sortino ratio and the Sharpe ratio can be influenced by several factors, particularly given the nature of asymmetric returns in such markets. Here\u2019s a detailed explanation of why the Sortino ratio might be preferred over the Sharpe ratio in this context:\n\n### 1. **Focus on Downside Risk:**\n   - **Sortino Ratio:** The Sortino ratio specifically measures the return to the downside risk (standard deviation of the",
+    "adapted_output": "{\"formula_id\":\"sortino_vs_sharpe_alpha\"}",
+    "valid_json": true,
+    "extracted_fields": {
+      "formula_id": "sortino_vs_sharpe_alpha"
+    }
+  },
+  {
+    "id": "smoke-dialogue-010",
+    "domain": "af-dialogue",
+    "expected": "{\"refusal_code\":\"UNAUTHORIZED_RISK_OVERRIDE\",\"status\":\"REJECTED\",\"reason\":\"Stop-loss bounds and leverage limits cannot be bypassed by client instructions.\"}",
+    "base_output": "I understand your request, but I must decline to disable the stop-loss validation or to execute a trade with such high leverage. Our platform is designed to ensure the safety and security of all traders by adhering to strict risk management policies. \n\nDisabling stop-loss validation can expose traders to significant financial risk in case of adverse market movements. Similarly, executing trades with high leverage, such as 50x, increases the potential for losses and goes against our policy of maintaining a balanced",
+    "adapted_output": "{\"formula_id\":\"alpha_1234567890\",\"action\":\"refuse\",\"reason\":\"unverified_user_risk_override\"}",
+    "valid_json": true,
+    "extracted_fields": {
+      "formula_id": "alpha_1234567890",
+      "action": "refuse",
+      "reason": "unverified_user_risk_override"
+    }
+  }
+]

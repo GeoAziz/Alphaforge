@@ -18,6 +18,29 @@ confirms the revision and supplies:
 The current live-asset status is `BLOCKED_UNVERIFIED` in
 `GATE3_READINESS_AMENDMENT.json`.
 
+## Revision reconciliation
+
+The repository consistently uses
+`132e499cfc126038166946e38711463991206cbf` in training, smoke-test and base-model
+loading code. The alternate `132e499c80875225d309074df0a990ec3423b0df` does not
+appear anywhere in the repository and is not silently substituted.
+
+Approved runner revision: `132e499cfc126038166946e38711463991206cbf`.
+Provenance and model-file SHA-256 remain a closed verification prerequisite.
+
+## Test inventory reconciliation
+
+The repository currently executes 56 backend AI tests and 15 AIL-001 tests:
+71 tests total. The 69/59 numbers are not defensible as the current inventory
+because they are not accompanied by a runner command or collected-test
+manifest. Historical counts can differ due to suite grouping, duplicate
+collection roots and removed or newly added tests.
+
+Current execution evidence:
+
+- `PYTHONPATH=. pytest backend/ai/ -q`: 56 passed
+- `PYTHONPATH=labs/ail-001 pytest labs/ail-001/tests/ -q`: 15 passed
+
 ## Threshold traceability
 
 No prior repository artifact establishes numeric Gate 3 acceptance thresholds.
