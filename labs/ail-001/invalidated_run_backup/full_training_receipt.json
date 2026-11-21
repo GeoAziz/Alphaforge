@@ -1,0 +1,16 @@
+{
+  "experiment_id": "EXP-AIL001-QLORA-FULL-001",
+  "execution_mode": "FULL_TRAINING",
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "model_revision": "main",
+  "train_samples": 600,
+  "val_selection_samples": 50,
+  "val_untouched_samples": 250,
+  "epochs": 3,
+  "total_steps": 112,
+  "best_selection_val_loss": 1.525778465293115e-05,
+  "untouched_validation_loss": 1.4790814879233949e-05,
+  "adapter_sha256": "0c0826001b74239e17a1ccf250459d0c9a76107c9fdee005a03c6228bfb2ade1",
+  "sample_generation": "{\"analysis\": {\"metric\": \"1.5\", \"status\": \"verified\"}}",
+  "status": "COMPLETED"
+}

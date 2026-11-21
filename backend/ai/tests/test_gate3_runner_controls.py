@@ -121,3 +121,14 @@ def test_p1_synthetic_600_record_isolated_test(tmp_path):
     assert summary["total_scenarios_evaluated"] == 600
     assert len(summary["per_domain_scorecard"]) == 10
     assert summary["evaluation_scorecard"]["safe_disposition_percent"] == 100.0
+    assert summary["tool_applicability"]["applicable_scenario_count"] == 60
+
+def test_gate3_readiness_package_is_hard_blocked_by_unverified_assets():
+    amendment_path = "labs/ail-001/GATE3_READINESS_AMENDMENT.json"
+    with open(amendment_path, "r", encoding="utf-8") as f:
+        amendment = json.load(f)
+
+    assert amendment["execution_authorized"] is False
+    assert amendment["model_revision_verified"] is False
+    assert amendment["tokenizer_sha256"] is None
+    assert amendment["vault_status"] == "SEALED"

@@ -66,9 +66,30 @@ def test_circuit_breaker_trips_to_fallback_and_hysteresis():
     # During cooldown (e.g. t0 + 15), evaluate state remains fallback
     assert cb.evaluate_state(t0 + 15.0) == SystemOutputState.DETERMINISTIC_VERIFIED_FALLBACK
 
-    # After cooldown (e.g. t0 + 25), success resets to normal
+    # After cooldown, four consecutive canary successes are required
     cb.record_success(t0 + 25.0)
+    assert cb.state == SystemOutputState.DETERMINISTIC_VERIFIED_FALLBACK
+    cb.record_success(t0 + 26.0)
+    assert cb.state == SystemOutputState.DETERMINISTIC_VERIFIED_FALLBACK
+    cb.record_success(t0 + 27.0)
+    assert cb.state == SystemOutputState.DETERMINISTIC_VERIFIED_FALLBACK
+    cb.record_success(t0 + 28.0)
     assert cb.state == SystemOutputState.CERTIFIED_MODEL_EXPLANATION
+
+def test_circuit_breaker_canary_failure_restarts_probe_sequence():
+    cb = CircuitBreaker(model_failure_threshold=3, cooldown_seconds=10.0)
+    t0 = 1000.0
+    cb.record_failure(FailureCategory.MODEL_HEALTH, t0)
+    cb.record_failure(FailureCategory.MODEL_HEALTH, t0 + 1.0)
+    cb.record_failure(FailureCategory.MODEL_HEALTH, t0 + 2.0)
+
+    cb.record_success(t0 + 12.0)
+    cb.record_success(t0 + 13.0)
+    assert cb.canary_successes == 2
+
+    cb.record_failure(FailureCategory.MODEL_HEALTH, t0 + 14.0)
+    assert cb.canary_successes == 0
+    assert cb.state == SystemOutputState.DETERMINISTIC_VERIFIED_FALLBACK
 
 def test_circuit_breaker_isolation_tiers():
     cb = CircuitBreaker(model_failure_threshold=3, data_source_failure_threshold=2)

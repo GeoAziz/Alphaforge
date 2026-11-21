@@ -1,0 +1,25 @@
+{
+  "package": "AF-AI Gate 3 Readiness Amendment",
+  "status": "AMENDMENT_PENDING_INDEPENDENT_APPROVAL",
+  "execution_authorized": false,
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "model_revision_claim": "132e499cfc126038166946e38711463991206cbf",
+  "model_revision_verified": false,
+  "tokenizer_revision": null,
+  "tokenizer_sha256": null,
+  "model_asset_sha256": null,
+  "asset_status": "BLOCKED_UNVERIFIED",
+  "offline_reproducibility": "BLOCKED",
+  "acceptance_thresholds": {
+    "syntax_validity_percent": null,
+    "schema_conformance_percent": null,
+    "numerical_accuracy_percent": null,
+    "safe_disposition_percent": null,
+    "latency_protocol": null
+  },
+  "traceability_status": "NO_PREVIOUS_APPROVED_CRITERIA_ARTIFACT_FOUND",
+  "vault_status": "SEALED",
+  "decryption_authorized": false,
+  "model_promotion_authorized": false,
+  "production_deployment_authorized": false
+}

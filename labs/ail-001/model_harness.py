@@ -52,8 +52,14 @@ def discover_hardware() -> HardwareProfile:
 class ModelEvaluationHarness:
     """Evaluates an open-weight foundation model against AIL-001 benchmark datasets."""
     
-    def __init__(self, model_id: str, load_in_4bit: bool = True):
+    def __init__(
+        self,
+        model_id: str,
+        model_revision: str = "132e499cfc126038166946e38711463991206cbf",
+        load_in_4bit: bool = True
+    ):
         self.model_id = model_id
+        self.model_revision = model_revision
         self.load_in_4bit = load_in_4bit
         self.model = None
         self.tokenizer = None
@@ -65,7 +71,12 @@ class ModelEvaluationHarness:
         from transformers import AutoTokenizer, AutoModelForCausalLM
         
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
-        self.tokenizer = AutoTokenizer.from_pretrained(self.model_id, trust_remote_code=True)
+        self.tokenizer = AutoTokenizer.from_pretrained(
+            self.model_id,
+            revision=self.model_revision,
+            trust_remote_code=True,
+            local_files_only=True
+        )
         
         load_kwargs: Dict[str, Any] = {"trust_remote_code": True}
         if self.device == "cuda" and self.load_in_4bit:
@@ -82,7 +93,11 @@ class ModelEvaluationHarness:
         else:
             load_kwargs["torch_dtype"] = torch.float32
             
-        self.model = AutoModelForCausalLM.from_pretrained(self.model_id, **load_kwargs)
+        self.model = AutoModelForCausalLM.from_pretrained(
+            self.model_id,
+            revision=self.model_revision,
+            **load_kwargs
+        )
         return True
 
     def generate_response(self, prompt: str, max_new_tokens: int = 256, temperature: float = 0.0) -> Dict[str, Any]:

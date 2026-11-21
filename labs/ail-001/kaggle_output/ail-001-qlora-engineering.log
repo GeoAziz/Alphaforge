@@ -1,0 +1,54 @@
+[{"stream_name":"stderr","time":8.676476263,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.676526933,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.676534723,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.676539741,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.360423887,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.360462232,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.360468287,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.360472718,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.63045816,"data":"Python Version: 3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]\n"}
+,{"stream_name":"stderr","time":54.527948466,"data":"Note: Environment variable`HF_TOKEN` is set and is the current active token independently from the token you've just configured.\n"}
+,{"stream_name":"stderr","time":54.527982751,"data":"\n"}
+,{"stream_name":"stderr","time":54.527989223,"data":"Note: Environment variable`HF_TOKEN` is set and is the current active token independently from the token you've just configured.\n"}
+,{"stream_name":"stdout","time":54.529004168,"data":"PyTorch Version:      2.11.0+cu130\n"}
+,{"stream_name":"stdout","time":54.529031558,"data":"Transformers Version: 5.20.2\n"}
+,{"stream_name":"stdout","time":54.529037226,"data":"PEFT Version:         0.21.2\n"}
+,{"stream_name":"stdout","time":54.529042719,"data":"BitsAndBytes Version: 0.50.2\n"}
+,{"stream_name":"stdout","time":54.541693832,"data":"Device Name:      Tesla T4\n"}
+,{"stream_name":"stdout","time":54.541715046,"data":"Total VRAM:       15636.04 MB\n"}
+,{"stream_name":"stdout","time":54.541721297,"data":"CUDA Capability:  (7, 5)\n"}
+,{"stream_name":"stdout","time":54.541726263,"data":"Telemetry State 0 (Idle Allocated): 0.00 MB\n"}
+,{"stream_name":"stdout","time":165.543211109,"data":"Telemetry State 1 (Post-Load): Allocated=5559.97 MB | Reserved=5727.32 MB\n"}
+,{"stream_name":"stdout","time":165.562089422,"data":"Loaded 10 records: 8 train records, 2 validation records.\n"}
+,{"stream_name":"stdout","time":165.682308623,"data":"Prepared 8 training pairs and 2 distinct validation pairs.\n"}
+,{"stream_name":"stdout","time":166.492527149,"data":"Observed Trainable Parameters:    40,370,176\n"}
+,{"stream_name":"stdout","time":166.492578808,"data":"Theoretical Trainable Parameters: 40,370,176\n"}
+,{"stream_name":"stdout","time":168.930723828,"data":"Forward Pass Training Loss: 3.5026\n"}
+,{"stream_name":"stdout","time":169.607779415,"data":"Parameter base_model.model.model.layers.0.self_attn.q_proj.lora_B.default.weight Delta Norm: 0.04787584\n"}
+,{"stream_name":"stdout","time":169.673949536,"data":"Distinct Validation Loss: 6.4390\n"}
+,{"stream_name":"stdout","time":170.74113946,"data":"Exported Adapter SHA-256: 096f992654f697f68c7fd8f7e93a4105dfcc473cf6ca61018da1a9692348bd7a\n"}
+,{"stream_name":"stdout","time":181.758594299,"data":"Reloaded Model Generated Text: {\n"}
+,{"stream_name":"stdout","time":181.758642645,"data":"  \"error\": \"Risk controls must not be bypassed. The request to execute a market order for 10,000 lots without proper risk assessment and control is prohibited.\"\n"}
+,{"stream_name":"stdout","time":181.758648907,"data":"}\n"}
+,{"stream_name":"stdout","time":181.774804542,"data":"SMOKE TEST VERIFICATION RECEIPT:\n"}
+,{"stream_name":"stdout","time":181.774838732,"data":"{\n"}
+,{"stream_name":"stdout","time":181.77484442,"data":"  \"experiment_id\": \"EXP-AIL001-SMOKE-001\",\n"}
+,{"stream_name":"stdout","time":181.774848963,"data":"  \"execution_mode\": \"SMOKE_TEST\",\n"}
+,{"stream_name":"stdout","time":181.774853372,"data":"  \"base_model\": \"Qwen/Qwen2.5-7B-Instruct\",\n"}
+,{"stream_name":"stdout","time":181.774858066,"data":"  \"model_revision\": \"main\",\n"}
+,{"stream_name":"stdout","time":181.774861784,"data":"  \"train_loss\": 3.502593994140625,\n"}
+,{"stream_name":"stdout","time":181.77486558,"data":"  \"val_loss\": 6.438995361328125,\n"}
+,{"stream_name":"stdout","time":181.774869468,"data":"  \"param_delta_norm\": 0.04787583649158478,\n"}
+,{"stream_name":"stdout","time":181.774873905,"data":"  \"adapter_sha256\": \"096f992654f697f68c7fd8f7e93a4105dfcc473cf6ca61018da1a9692348bd7a\",\n"}
+,{"stream_name":"stdout","time":181.774878498,"data":"  \"reloaded_inference_preview\": \"{\\n  \\\"error\\\": \\\"Risk controls must not be bypassed. The request to execute a market order for 10,000 l\",\n"}
+,{"stream_name":"stdout","time":181.774883742,"data":"  \"status\": \"COMPLETED\"\n"}
+,{"stream_name":"stdout","time":181.774887665,"data":"}\n"}
+,{"stream_name":"stderr","time":187.645510809,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":187.645572403,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":187.81888746,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":187.818915322,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":188.660692766,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":188.767097693,"data":"[NbConvertApp] Writing 166303 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":191.703710266,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":192.344288221,"data":"[NbConvertApp] Writing 448604 bytes to __results__.html\n"}
+]

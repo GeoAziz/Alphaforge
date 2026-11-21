@@ -32,17 +32,19 @@ def scan_for_leaks(obj: Any, prohibited_keys: Set[str], path: str = "root"):
             scan_for_leaks(item, prohibited_keys, path=f"{path}[{idx}]")
 
 class QwenModelAdapter:
-    """Inference adapter for Qwen 2.5 7B Instruct."""
+    """Inference adapter for Qwen 2.5 7B Instruct with QLoRA Adapter."""
 
     def __init__(
         self,
         model_harness=None,
+        adapter_checkpoint_sha256: str = "0c0826001b74239e17a1ccf250459d0c9a76107c9fdee005a03c6228bfb2ade1",
         offline_receipts_path: Optional[str] = None,
         live_inference_only: bool = True
     ):
         self.harness = model_harness
         self.live_inference_only = live_inference_only
-        self.model_release_id = "Qwen/Qwen2.5-7B-Instruct@132e499cfc126038166946e38711463991206cbf"
+        self.adapter_checkpoint_sha256 = adapter_checkpoint_sha256
+        self.model_release_id = f"Qwen/Qwen2.5-7B-Instruct@main+qlora:{adapter_checkpoint_sha256[:12]}"
         self.offline_receipts = {}
         
         # When live inference is demanded, offline receipts are completely purged

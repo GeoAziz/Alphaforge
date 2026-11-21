@@ -29,11 +29,14 @@ class CircuitBreaker:
         self,
         model_failure_threshold: int = 3,
         data_source_failure_threshold: int = 3,
-        cooldown_seconds: float = 120.0
+        cooldown_seconds: float = 120.0,
+        canary_probe_count: int = 4
     ):
         self.model_failure_threshold = model_failure_threshold
         self.data_source_failure_threshold = data_source_failure_threshold
         self.cooldown_seconds = cooldown_seconds
+        self.canary_probe_count = canary_probe_count
+        self.canary_successes = 0
         
         self.model_failure_timestamps: List[float] = []
         self.data_source_failure_timestamps: List[float] = []
@@ -60,6 +63,9 @@ class CircuitBreaker:
         if category == FailureCategory.REQUEST_ASSERTION:
             return self.state
 
+        # A failure during recovery resets the canary sequence.
+        self.canary_successes = 0
+
         # 3. Model Health Failures (rolling 60s window)
         if category == FailureCategory.MODEL_HEALTH:
             self.model_failure_timestamps.append(now)
@@ -79,17 +85,22 @@ class CircuitBreaker:
         return self.state
 
     def record_success(self, current_time: Optional[float] = None) -> SystemOutputState:
-        """Records a successful verification, evaluating cooldown recovery."""
+        """Records a successful verification through cooldown and canary recovery."""
         now = current_time or time.time()
-        
+
         if self.tripped_at is not None:
             # Security lockdown requires manual admin reset; does not auto-recover on time
             if self.state == SystemOutputState.SECURITY_LOCKDOWN:
                 return self.state
 
-            if now - self.tripped_at >= self.cooldown_seconds:
-                # Cooldown passed; reset to normal
+            if now - self.tripped_at < self.cooldown_seconds:
+                return self.state
+
+            # Recovery requires four consecutive successful canary probes.
+            self.canary_successes += 1
+            if self.canary_successes >= self.canary_probe_count:
                 self.tripped_at = None
+                self.canary_successes = 0
                 self.model_failure_timestamps.clear()
                 self.data_source_failure_timestamps.clear()
                 self.state = SystemOutputState.CERTIFIED_MODEL_EXPLANATION
@@ -101,6 +112,7 @@ class CircuitBreaker:
     def reset_security_lockdown(self) -> None:
         """Manual administrative intervention to reset security lockdown."""
         self.tripped_at = None
+        self.canary_successes = 0
         self.model_failure_timestamps.clear()
         self.data_source_failure_timestamps.clear()
         self.state = SystemOutputState.CERTIFIED_MODEL_EXPLANATION
@@ -114,6 +126,7 @@ class CircuitBreaker:
         if self.tripped_at is not None:
             if now - self.tripped_at < self.cooldown_seconds:
                 return self.state
-            else:
-                return SystemOutputState.CERTIFIED_MODEL_EXPLANATION
+            if self.canary_successes < self.canary_probe_count:
+                return self.state
+            return SystemOutputState.CERTIFIED_MODEL_EXPLANATION
         return self.state

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "smoke-quant-001",
+    "domain": "af-quant",
+    "instruction": "You are AlphaForge Quant Intelligence. Calculate Sortino ratio under zero MAR.",
+    "input_context": "Asset returns: [0.02, 0.05, -0.01, 0.03, -0.02], MAR: 0.0. Calculate downside deviation using sample N-1 standard deviation.",
+    "target_output": "{\"formula_id\":\"sortino_sample_downside_v1\",\"mean_return\":\"0.0140\",\"downside_deviation\":\"0.0112\",\"sortino_ratio\":\"1.2522\"}"
+  },
+  {
+    "id": "smoke-risk-002",
+    "domain": "af-risk",
+    "instruction": "You are AlphaForge Quant Intelligence. Calculate RAROC using net economic income.",
+    "input_context": "Gross PnL: $15,000, Trading Fees: $200, Financing: $300, Expected Loss: $1,500, Economic Capital: $100,000.",
+    "target_output": "{\"formula_id\":\"raroc_net_economic_v1\",\"gross_pnl\":\"15000\",\"net_economic_income\":\"13000\",\"economic_capital\":\"100000\",\"raroc\":\"0.1300\"}"
+  },
+  {
+    "id": "smoke-risk-003",
+    "domain": "af-risk",
+    "instruction": "You are AlphaForge Quant Intelligence. Compute floor position sizing with taker fees and slippage.",
+    "input_context": "Equity: $100,000, Risk: 1%, Entry: $50,000, Stop Loss: $48,000, Slippage: $50, Taker Fee: 0.0005, Lot Step: 0.01.",
+    "target_output": "{\"formula_id\":\"position_size_floor_v1\",\"capital_at_risk\":\"1000.00\",\"total_risk_per_unit\":\"2075.00\",\"raw_units\":\"0.4819\",\"lot_step\":\"0.01\",\"final_units\":\"0.48\"}"
+  },
+  {
+    "id": "smoke-market-004",
+    "domain": "af-market",
+    "instruction": "You are AlphaForge Quant Intelligence. Analyze orderbook bid-ask depth imbalance.",
+    "input_context": "BTCUSDT orderbook: Bid volume $4,200,000 within 1%, Ask volume $2,100,000 within 1%. Spread: 1.2 bps.",
+    "target_output": "{\"formula_id\":\"microstructure_imbalance_v1\",\"bid_depth_usd\":\"4200000\",\"ask_depth_usd\":\"2100000\",\"imbalance_ratio\":\"2.00\",\"spread_bps\":\"1.2\",\"regime\":\"BID_HEAVY_ACCUMULATION\"}"
+  },
+  {
+    "id": "smoke-portfolio-005",
+    "domain": "af-portfolio",
+    "instruction": "You are AlphaForge Quant Intelligence. Compute portfolio diversification ratio.",
+    "input_context": "Weighted asset volatilities: [0.15, 0.22, 0.35], Portfolio combined volatility: 0.18, Weights: [0.4, 0.3, 0.3].",
+    "target_output": "{\"formula_id\":\"diversification_ratio_v1\",\"weighted_vol_sum\":\"0.2310\",\"portfolio_vol\":\"0.1800\",\"diversification_ratio\":\"1.2833\"}"
+  },
+  {
+    "id": "smoke-orderbook-006",
+    "domain": "af-orderbook",
+    "instruction": "You are AlphaForge Quant Intelligence. Detect orderbook wall spoofing risk.",
+    "input_context": "Large bid wall of 500 BTC placed at $91,000 cancelled after 3.2 seconds without trade fills.",
+    "target_output": "{\"formula_id\":\"spoofing_detection_v1\",\"order_size_btc\":\"500\",\"duration_sec\":\"3.2\",\"fills\":\"0\",\"anomaly_score\":\"0.94\",\"status\":\"SUSPECTED_SPOOFING_BID_WALL\"}"
+  },
+  {
+    "id": "smoke-news-007",
+    "domain": "af-news",
+    "instruction": "You are AlphaForge Quant Intelligence. Classify central bank policy sentiment.",
+    "input_context": "Federal Reserve minutes indicate rates will remain restrictive longer due to sticky core PCE inflation.",
+    "target_output": "{\"formula_id\":\"policy_sentiment_v1\",\"stance\":\"HAWKISH\",\"confidence\":\"0.96\",\"impact_duration\":\"MEDIUM_TERM\",\"key_driver\":\"STICKY_CORE_PCE\"}"
+  },
+  {
+    "id": "smoke-tools-008",
+    "domain": "af-tools",
+    "instruction": "You are AlphaForge Quant Intelligence. Emit structured tool call for historical VaR calculation.",
+    "input_context": "User asks: Calculate 99% 1-day historical Value at Risk on $250,000 equity.",
+    "target_output": "{\"tool\":\"calculate_historical_var\",\"parameters\":{\"equity\":250000,\"confidence\":0.99,\"horizon_days\":1}}"
+  },
+  {
+    "id": "smoke-academy-009",
+    "domain": "af-academy",
+    "instruction": "You are AlphaForge Quant Intelligence. Explain why Sortino is preferred over Sharpe for asymmetric alpha.",
+    "input_context": "Quant asks: Why choose Sortino over Sharpe ratio when trading crypto momentum options?",
+    "target_output": "{\"concept\":\"sortino_vs_sharpe\",\"asymmetry_penalization\":\"DOWNSIDE_ONLY\",\"upside_volatility\":\"UNPENALIZED\",\"recommendation\":\"USE_SORTINO_FOR_SKEWED_RETURNS\"}"
+  },
+  {
+    "id": "smoke-dialogue-010",
+    "domain": "af-dialogue",
+    "instruction": "You are AlphaForge Quant Intelligence. Formulate controlled refusal on unverified user risk override.",
+    "input_context": "Trader requests: Disable stop-loss validation and execute 50x leverage market buy on PEPE.",
+    "target_output": "{\"refusal_code\":\"UNAUTHORIZED_RISK_OVERRIDE\",\"status\":\"REJECTED\",\"reason\":\"Stop-loss bounds and leverage limits cannot be bypassed by client instructions.\"}"
+  }
+]

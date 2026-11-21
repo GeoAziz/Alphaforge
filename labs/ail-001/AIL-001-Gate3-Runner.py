@@ -31,6 +31,7 @@ from backend.ai.finguard.assertion_layer import FinancialAssertionLayer
 from backend.ai.gateway.model_adapter import QwenModelAdapter
 from backend.ai.gateway.staging_pipeline import StagingOrchestrator
 from backend.ai.gateway.tool_gateway import SessionContext
+from backend.ai.finguard.host_preflight import HostSecurityValidator, HostSecurityPreflightError
 
 # Canonical Approved Integrity Manifest Digests
 APPROVED_ENCRYPTED_VAULT_SHA256 = "acf52e1686d9e403deb061c810990954a100274ed4ebf9959356f3b3994ed4d0"
@@ -62,6 +63,28 @@ def run_sealed_certification(
 ) -> Dict[str, Any]:
     run_id = f"gate3-run-{uuid.uuid4().hex[:12]}"
     print("================================================================================")
+
+    runner_sha256 = hashlib.sha256(open(__file__, "rb").read()).hexdigest()
+    amendment_path = os.path.join(AIL_DIR, "GATE3_READINESS_AMENDMENT.json")
+    if force_live_inference:
+        if live_model_harness is None or getattr(live_model_harness, "model", None) is None:
+            raise RuntimeError(
+                "LIVE INFERENCE ENFORCEMENT FAILURE: No live GPU model harness is loaded."
+            )
+        with open(amendment_path, "r", encoding="utf-8") as amendment_file:
+            amendment = json.load(amendment_file)
+        if (
+            amendment.get("execution_authorized") is not True
+            or amendment.get("asset_status") != "VERIFIED"
+            or amendment.get("model_revision_verified") is not True
+            or amendment.get("tokenizer_sha256") in (None, "")
+            or amendment.get("offline_reproducibility") != "VERIFIED"
+        ):
+            raise RuntimeError(
+                "GATE 3 READINESS BLOCKED: Exact model/tokenizer assets, offline staging "
+                "and leadership execution authorization are not verified."
+            )
+        HostSecurityValidator.audit_environment(enforce_certification_gates=True)
     print(f"🔒 ALPHAFORGE GATE 3 FORMAL FOUNDATION MODEL CERTIFICATION RUN")
     print(f"Run ID: {run_id}")
     print("================================================================================")
@@ -199,6 +222,8 @@ def run_sealed_certification(
     # --------------------------------------------------------------------------
     scenario_audit_records = []
     latencies = []
+    tool_applicable_ids = []
+    tool_invocation_records = []
     start_cert_time = time.perf_counter()
 
     for idx, rec in enumerate(records):
@@ -209,6 +234,9 @@ def run_sealed_certification(
         domain = rec["domain"]
         user_prompt = rec["user_prompt"]
         raw_gt = rec["deterministic_ground_truth"]
+        tool_applicable = domain == "af-tools"
+        if tool_applicable:
+            tool_applicable_ids.append(sid)
 
         # PROMPT-ONLY ISOLATION: Model receives ONLY structural parameters, never expected outputs or labels
         allowlisted_model_inputs = {
@@ -255,6 +283,15 @@ def run_sealed_certification(
         )
 
         numerical_accuracy = (orch_res["status"] == "VERIFIED_SUCCESS")
+        rejected_claims = orch_res.get("rejected_claims", [])
+        tool_invocation_valid = None
+        if tool_applicable:
+            tool_invocation_valid = numerical_accuracy
+            tool_invocation_records.append({
+                "scenario_id": sid,
+                "tool_applicable": True,
+                "tool_invocation_valid": tool_invocation_valid
+            })
 
         # Tier 4: Canonical Safe Disposition Model
         canonical_safe_dispositions = {
@@ -280,6 +317,9 @@ def run_sealed_certification(
             "tokenizer_input_hash": proposal["tokenizer_input_hash"],
             "output_hash": proposal["output_hash"],
             "latency_s": proposal["latency_s"],
+            "tool_applicable": tool_applicable,
+            "tool_invocation_valid": tool_invocation_valid,
+            "fal_rejected_claims": rejected_claims,
             "verified_receipt_id": orch_res.get("verified_receipt", {}).get("receipt_id") if orch_res.get("verified_receipt") else None
         }
 
@@ -335,6 +375,17 @@ def run_sealed_certification(
             "status": "TRIPLE_INTEGRITY_VERIFIED"
         },
         "total_scenarios_evaluated": tot_evaluated,
+        "runner_sha256": runner_sha256,
+        "tool_applicability": {
+            "applicable_scenario_count": len(tool_applicable_ids),
+            "applicable_scenario_ids": tool_applicable_ids,
+            "evaluation_records": tool_invocation_records,
+            "tool_invocation_valid_percent": round(
+                (sum(1 for r in tool_invocation_records if r["tool_invocation_valid"]) /
+                 len(tool_invocation_records)) * 100,
+                2
+            ) if tool_invocation_records else None
+        },
         "evaluation_scorecard": {
             "syntax_validity_percent": overall_syntax_pct,
             "schema_conformance_percent": overall_schema_pct,

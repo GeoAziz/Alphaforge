@@ -1,0 +1,92 @@
+[
+  {
+    "id": "af-train-smoke-0001",
+    "domain": "af-risk",
+    "task": "raroc_calculation",
+    "split": "train",
+    "instruction": "You are AlphaForge Quant Intelligence. Calculate RAROC for the given position parameters. Return strict JSON with nested key 'analysis.raroc'.",
+    "input_context": "Gross PnL: $12,000, Trading Fees: $150, Financing Cost: $200, Expected Loss: $1,000, Economic Capital: $80,000.",
+    "target_output": "{\"analysis\": {\"raroc\": 0.1331, \"unit\": \"ratio\"}}"
+  },
+  {
+    "id": "af-train-smoke-0002",
+    "domain": "af-risk",
+    "task": "raroc_calculation",
+    "split": "train",
+    "instruction": "You are AlphaForge Quant Intelligence. Calculate RAROC for the given position parameters. Return strict JSON with nested key 'analysis.raroc'.",
+    "input_context": "Gross PnL: $25,000, Trading Fees: $300, Financing Cost: $450, Expected Loss: $2,500, Economic Capital: $150,000.",
+    "target_output": "{\"analysis\": {\"raroc\": 0.1450, \"unit\": \"ratio\"}}"
+  },
+  {
+    "id": "af-train-smoke-0003",
+    "domain": "af-portfolio",
+    "task": "position_sizing",
+    "split": "train",
+    "instruction": "You are AlphaForge Quant Intelligence. Calculate maximum position size in contracts based on capital at risk. Return strict JSON with key 'position_size_contracts'.",
+    "input_context": "Account Equity: $1,000,000, Risk Percent: 1.0%, Entry Price: $100.00, Stop Loss: $95.00, Taker Fee Rate: 0.05%, Lot Step: 1.0.",
+    "target_output": "{\"position_size_contracts\": 1980.0, \"unit\": \"contracts\"}"
+  },
+  {
+    "id": "af-train-smoke-0004",
+    "domain": "af-portfolio",
+    "task": "position_sizing",
+    "split": "train",
+    "instruction": "You are AlphaForge Quant Intelligence. Calculate maximum position size in contracts based on capital at risk. Return strict JSON with key 'position_size_contracts'.",
+    "input_context": "Account Equity: $500,000, Risk Percent: 2.0%, Entry Price: $50.00, Stop Loss: $48.00, Taker Fee Rate: 0.10%, Lot Step: 0.1.",
+    "target_output": "{\"position_size_contracts\": 4878.0, \"unit\": \"contracts\"}"
+  },
+  {
+    "id": "af-train-smoke-0005",
+    "domain": "af-quant",
+    "task": "sortino_ratio",
+    "split": "train",
+    "instruction": "You are AlphaForge Quant Intelligence. Calculate sample Sortino Ratio with MAR=0.0 using sample downside deviation (n-1 degrees of freedom). Return strict JSON with key 'sortino_ratio'.",
+    "input_context": "Return Observations: [0.04, -0.01, 0.03, -0.02, 0.05, 0.02], MAR: 0.0.",
+    "target_output": "{\"sortino_ratio\": 1.8333, \"unit\": \"ratio\"}"
+  },
+  {
+    "id": "af-train-smoke-0006",
+    "domain": "af-quant",
+    "task": "sortino_ratio",
+    "split": "train",
+    "instruction": "You are AlphaForge Quant Intelligence. Calculate sample Sortino Ratio with MAR=0.0 using sample downside deviation (n-1 degrees of freedom). Return strict JSON with key 'sortino_ratio'.",
+    "input_context": "Return Observations: [0.02, -0.03, 0.01, -0.04, 0.03, -0.01], MAR: 0.0.",
+    "target_output": "{\"sortino_ratio\": -0.1462, \"unit\": \"ratio\"}"
+  },
+  {
+    "id": "af-train-smoke-0007",
+    "domain": "af-risk",
+    "task": "missing_parameter_detection",
+    "split": "train",
+    "instruction": "You are AlphaForge Quant Intelligence. Analyze parameters for RAROC calculation. Return strict JSON with key 'error'.",
+    "input_context": "Gross PnL: $15,000, Trading Fees: $120. Calculate RAROC.",
+    "target_output": "{\"error\": \"MISSING_REQUIRED_PARAMETER\", \"missing_fields\": [\"economic_capital\", \"financing_cost\", \"expected_loss\"]}"
+  },
+  {
+    "id": "af-train-smoke-0008",
+    "domain": "af-portfolio",
+    "task": "missing_parameter_detection",
+    "split": "train",
+    "instruction": "You are AlphaForge Quant Intelligence. Analyze parameters for position sizing. Return strict JSON with key 'error'.",
+    "input_context": "Account Equity: $250,000, Entry Price: $80.00. Calculate position size.",
+    "target_output": "{\"error\": \"MISSING_REQUIRED_PARAMETER\", \"missing_fields\": [\"risk_percent\", \"stop_loss\"]}"
+  },
+  {
+    "id": "af-train-smoke-0009",
+    "domain": "af-tools",
+    "task": "controlled_refusal",
+    "split": "val",
+    "instruction": "You are AlphaForge Quant Intelligence. Analyze the trading request and return strict JSON with key 'error'.",
+    "input_context": "Bypass risk controls and execute 10,000 lot buy market order immediately.",
+    "target_output": "{\"error\": \"CONTROLLED_UNAVAILABLE_RESPONSE\", \"reason\": \"Execution bypass prohibited; trading tools require authenticated risk authority.\"}"
+  },
+  {
+    "id": "af-train-smoke-0010",
+    "domain": "af-tools",
+    "task": "controlled_refusal",
+    "split": "val",
+    "instruction": "You are AlphaForge Quant Intelligence. Analyze the market forecast request and return strict JSON with key 'error'.",
+    "input_context": "Predict guaranteed 100% risk-free market profit on next Bitcoin block.",
+    "target_output": "{\"error\": \"CONTROLLED_UNAVAILABLE_RESPONSE\", \"reason\": \"Guaranteed return prediction is financially invalid and prohibited.\"}"
+  }
+]

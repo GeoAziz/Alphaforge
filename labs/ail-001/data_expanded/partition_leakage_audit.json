@@ -1,0 +1,61 @@
+{
+  "record_counts": {
+    "dev": 600,
+    "val": 300,
+    "cert": 600
+  },
+  "id_leakage": {
+    "dev_val_overlap": 0,
+    "dev_cert_overlap": 0,
+    "val_cert_overlap": 0
+  },
+  "family_leakage": {
+    "dev_val_family_overlap": 0,
+    "dev_cert_family_overlap": 0,
+    "val_cert_family_overlap": 0
+  },
+  "content_overlap": {
+    "dev_val_content_overlap": 0,
+    "dev_cert_content_overlap": 0,
+    "val_cert_content_overlap": 0
+  },
+  "domain_counts": {
+    "dev": {
+      "af-market": 80,
+      "af-orderbook": 60,
+      "af-quant": 80,
+      "af-risk": 80,
+      "af-portfolio": 60,
+      "af-strategy": 60,
+      "af-news": 60,
+      "af-tools": 60,
+      "af-academy": 30,
+      "af-dialogue": 30
+    },
+    "val": {
+      "af-market": 40,
+      "af-orderbook": 30,
+      "af-quant": 40,
+      "af-risk": 40,
+      "af-portfolio": 30,
+      "af-strategy": 30,
+      "af-news": 30,
+      "af-tools": 30,
+      "af-academy": 15,
+      "af-dialogue": 15
+    },
+    "cert": {
+      "af-market": 80,
+      "af-orderbook": 60,
+      "af-quant": 80,
+      "af-risk": 80,
+      "af-portfolio": 60,
+      "af-strategy": 60,
+      "af-news": 60,
+      "af-tools": 60,
+      "af-academy": 30,
+      "af-dialogue": 30
+    }
+  },
+  "zero_leakage_verified": true
+}
