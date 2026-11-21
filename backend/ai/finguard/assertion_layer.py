@@ -181,7 +181,31 @@ class FinancialAssertionLayer:
         verified_metrics = set()
 
         for claim in claims:
-            expected_unit = self.METRIC_UNITS.get(claim.metric_name, claim.claimed_unit)
+            # 1. Enforce strict metric registry validation (Fail-Closed on Unregistered Metric)
+            if claim.metric_name not in self.METRIC_UNITS:
+                verified_results.append(VerifiedFinancialClaim(
+                    claim_id=claim.claim_id,
+                    metric_name=claim.metric_name,
+                    claimed_value=claim.claimed_value,
+                    ground_truth_value=Decimal("0.0"),
+                    claimed_unit=claim.claimed_unit,
+                    expected_unit="none",
+                    absolute_delta=claim.claimed_value,
+                    relative_delta=Decimal("1.0"),
+                    applied_tolerance_abs=Decimal("0.0"),
+                    applied_tolerance_rel=Decimal("0.0"),
+                    evidence_reference=evidence_reference,
+                    scenario_fixture_id=scenario_fixture_id,
+                    deterministic_engine_version=deterministic_engine_version,
+                    input_digest=input_digest,
+                    evidence_timestamp=now_utc,
+                    tolerance_policy_version=self.tolerance_policy_version,
+                    is_valid=False,
+                    rejection_reason=f"Unregistered metric '{claim.metric_name}': not present in authorized financial metric registry."
+                ))
+                continue
+
+            expected_unit = self.METRIC_UNITS[claim.metric_name]
             
             gt_val_raw = ground_truth.get(claim.metric_name)
             if gt_val_raw is None:

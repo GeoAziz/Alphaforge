@@ -132,8 +132,8 @@ def test_sqlite_persistence_concurrency_stress_testing(test_db, auth_session):
     orchestrator = StagingOrchestrator(fal=fal, circuit_breaker=cb)
 
     def run_worker(worker_idx):
-        model_proposal = f'{{"analysis": {{"metric": 1.5, "worker": {worker_idx}}}}}'
-        gt = {"metric": "1.5", "worker": str(worker_idx)}
+        model_proposal = f'{{"analysis": {{"metric": 1.5, "worker_tag": "worker_{worker_idx}"}}}}'
+        gt = {"metric": "1.5"}
         return orchestrator.execute_financial_request(
             request_id=f"req-concurrent-{worker_idx:03d}",
             session=auth_session,
