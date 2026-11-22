@@ -99,3 +99,79 @@ class GatewayTestResponse(BaseModel):
     rejection_reason: Optional[str] = None
     fal_triggered: bool = False
     fal_disposition: Optional[str] = None
+
+
+# Multi-Metric Orchestration Schemas (AF-AIL001-EXTRACTION-ORCHESTRATION-001-FINAL)
+class DocumentMetadata(BaseModel):
+    source_id: Optional[str] = None
+    document_sha256: Optional[str] = None
+
+class OrchestrationRequest(BaseModel):
+    orchestration_id: str
+    document_text: str = Field(..., min_length=1)
+    document_metadata: Optional[DocumentMetadata] = None
+    requested_metrics: Optional[List[str]] = None
+    allow_derived_metrics: bool = True
+
+class DocumentProvenanceResponse(BaseModel):
+    source_id: Optional[str] = None
+    document_sha256: str
+    character_count: int
+    total_facts_segmented: int
+
+class ProvenanceSpanResponse(BaseModel):
+    span_text: str
+    start_char: int
+    end_char: int
+    start_byte: int
+    end_byte: int
+
+class ExtractionMetadataResponse(BaseModel):
+    producer: str
+    model_disposition: str
+    validator: str
+    validation_disposition: str
+    worker_trace_id: str
+    latency_ms: Optional[float] = None
+
+class ExtractedRecordResponse(BaseModel):
+    metric_id: str
+    currency: Optional[str] = None
+    raw_scalar: Optional[str] = None
+    scale_multiplier: str
+    normalized_amount: str
+    unit_classification: str
+    reporting_period: Optional[str] = None
+    source_provenance: ProvenanceSpanResponse
+    extraction_metadata: ExtractionMetadataResponse
+
+class DerivationContractResponse(BaseModel):
+    formula: str
+    input_metrics: List[str]
+    classification: str
+    disclaimer: str
+
+class DerivedMetricResponse(BaseModel):
+    metric_id: str
+    currency: Optional[str] = None
+    normalized_amount: str
+    unit_classification: str
+    reporting_period: Optional[str] = None
+    derivation_contract: DerivationContractResponse
+    validation_disposition: str
+
+class FALAssertionsResponse(BaseModel):
+    currencies_consistent: bool
+    periods_aligned: bool
+    conflicts_detected: bool
+    missing_dependencies: List[str] = []
+    details: List[str] = []
+
+class OrchestrationResponse(BaseModel):
+    orchestration_id: str
+    trace_id: str
+    document_provenance: DocumentProvenanceResponse
+    extracted_records: List[ExtractedRecordResponse] = []
+    derived_metrics: List[DerivedMetricResponse] = []
+    fal_assertions: FALAssertionsResponse
+    disposition: Literal["ORCHESTRATION_ACCEPTED", "ORCHESTRATION_PARTIAL", "ORCHESTRATION_REJECTED"]

@@ -23,7 +23,10 @@ from server.schemas import (
     ExtractionRequest, ExtractionResponse, ModelMetadata,
     InferenceMetrics, RawGeneration, ValidationResult,
     ValidationCandidateRequest, ValidationCandidateResponse,
-    GatewayTestRequest, GatewayTestResponse
+    GatewayTestRequest, GatewayTestResponse,
+    OrchestrationRequest, OrchestrationResponse,
+    DocumentProvenanceResponse, ExtractedRecordResponse,
+    DerivedMetricResponse, FALAssertionsResponse
 )
 from server.authentication import verify_bearer_token
 from server.request_tracing import RequestTracer, generate_trace_id
@@ -34,6 +37,9 @@ from server.model_loader import (
 from validation.extraction_validator import validate_extraction_output
 from validation.financial_assertions import validate_candidate_assertion
 from validation.gateway_test_harness import evaluate_gateway_request
+from orchestration.segmenter import segment_document, compute_document_sha256
+from orchestration.dispatcher import BoundedConcurrentDispatcher
+from orchestration.derivation_engine import derive_financial_metrics
 
 app = FastAPI(
     title="AlphaForge AIL-001 Inference Service",
@@ -229,6 +235,103 @@ def gateway_test(req: GatewayTestRequest, token: str = Depends(verify_bearer_tok
         rejection_reason=reason,
         fal_triggered=fal_trig,
         fal_disposition=fal_disp
+    )
+
+# 7. /v1/orchestrate (Authenticated)
+@app.post("/v1/orchestrate", response_model=OrchestrationResponse)
+async def orchestrate_extraction(
+    req: OrchestrationRequest,
+    token: str = Depends(verify_bearer_token)
+):
+    trace_id = generate_trace_id().replace("trc-", "trc-orch-")
+    doc_text = req.document_text
+    doc_sha = compute_document_sha256(doc_text)
+
+    # 1. Deterministic segmentation
+    facts = segment_document(doc_text)
+
+    # Filter to requested metrics if specified
+    if req.requested_metrics:
+        facts = [f for f in facts if f.metric_id in req.requested_metrics]
+
+    doc_prov = DocumentProvenanceResponse(
+        source_id=req.document_metadata.source_id if req.document_metadata else None,
+        document_sha256=doc_sha,
+        character_count=len(doc_text),
+        total_facts_segmented=len(facts)
+    )
+
+    if not facts:
+        return OrchestrationResponse(
+            orchestration_id=req.orchestration_id,
+            trace_id=trace_id,
+            document_provenance=doc_prov,
+            extracted_records=[],
+            derived_metrics=[],
+            fal_assertions=FALAssertionsResponse(
+                currencies_consistent=True,
+                periods_aligned=True,
+                conflicts_detected=False,
+                missing_dependencies=[],
+                details=["No financial facts identified in document text."]
+            ),
+            disposition="ORCHESTRATION_REJECTED"
+        )
+
+    # 2. Dispatch facts through bounded concurrency pool (<= 4 workers)
+    dispatcher = BoundedConcurrentDispatcher(max_concurrency=4, worker_timeout_seconds=15.0)
+    eng = get_engine()
+
+    all_successful, extracted_records, failure_reasons = await dispatcher.dispatch_document_facts(
+        parent_trace_id=trace_id,
+        facts=facts,
+        engine_or_client=eng
+    )
+
+    # 3. Deterministic derivations and strict FAL assertions
+    if not all_successful:
+        # Strict fail-closed: If any slice worker failed, abort derivations and mark PARTIAL or REJECTED
+        return OrchestrationResponse(
+            orchestration_id=req.orchestration_id,
+            trace_id=trace_id,
+            document_provenance=doc_prov,
+            extracted_records=extracted_records,
+            derived_metrics=[],
+            fal_assertions=FALAssertionsResponse(
+                currencies_consistent=False,
+                periods_aligned=False,
+                conflicts_detected=True,
+                missing_dependencies=failure_reasons,
+                details=["One or more atomic extraction workers failed or timed out."]
+            ),
+            disposition="ORCHESTRATION_PARTIAL" if extracted_records else "ORCHESTRATION_REJECTED"
+        )
+
+    derived_metrics, fal_check = derive_financial_metrics(
+        extracted_records=extracted_records,
+        allow_derived=req.allow_derived_metrics
+    )
+
+    fal_resp = FALAssertionsResponse(
+        currencies_consistent=fal_check.currencies_consistent,
+        periods_aligned=fal_check.periods_aligned,
+        conflicts_detected=fal_check.conflicts_detected,
+        missing_dependencies=fal_check.missing_dependencies,
+        details=fal_check.details
+    )
+
+    disposition = "ORCHESTRATION_ACCEPTED"
+    if fal_check.conflicts_detected or not fal_check.currencies_consistent:
+        disposition = "ORCHESTRATION_REJECTED"
+
+    return OrchestrationResponse(
+        orchestration_id=req.orchestration_id,
+        trace_id=trace_id,
+        document_provenance=doc_prov,
+        extracted_records=extracted_records,
+        derived_metrics=[d.model_dump() for d in derived_metrics],
+        fal_assertions=fal_resp,
+        disposition=disposition
     )
 
 if __name__ == "__main__":
