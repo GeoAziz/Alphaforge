@@ -1,0 +1,33 @@
+{
+  "verification_timestamp": "2026-11-22T05:39:30Z",
+  "environment": "Google Colab Tesla T4 GPU (CUDA 13.0)",
+  "base_model": {
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "required_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "verified_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "quantization": "NF4 4-bit (BitsAndBytes)",
+    "status": "VERIFIED_MATCH"
+  },
+  "adapter": {
+    "name": "Decision 3 LoRA",
+    "path": "/content/adapter_decision3_final",
+    "adapter_model_safetensors": {
+      "expected_sha256": "b62b9b55487d99fda21ccad9d8bf7136695a4266ef1c4106d8f4e40989072186",
+      "calculated_physical_sha256": "b62b9b55487d99fda21ccad9d8bf7136695a4266ef1c4106d8f4e40989072186",
+      "status": "VERIFIED_MATCH"
+    },
+    "adapter_config_json": {
+      "expected_sha256": "338100d18745d42eca9b3e42f75d0873edbe11730a03c2ea005ebcb9da7ff043",
+      "calculated_physical_sha256": "338100d18745d42eca9b3e42f75d0873edbe11730a03c2ea005ebcb9da7ff043",
+      "status": "VERIFIED_MATCH"
+    }
+  },
+  "runtime_libraries": {
+    "python": "3.13.5",
+    "torch": "2.14.1+cu130",
+    "transformers": "4.49.0",
+    "peft": "0.14.0",
+    "bitsandbytes": "0.45.3"
+  },
+  "overall_artifact_disposition": "VERIFIED_INTACT_FROZEN"
+}

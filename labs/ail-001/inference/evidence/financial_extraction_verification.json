@@ -1,0 +1,17 @@
+{
+  "investigation_target": "Financial Extraction Correctness and Domain Schema Reality",
+  "synthetic_kes_fixture": {
+    "source_text": "The company reported revenue of KES 12 million in FY2026, compared with KES 9 million in FY2025.",
+    "raw_adapter_output": "{\"metric\":\"12.0\",\"status\":\"verified\"}{\"metric\":\"9.0\",\"status\":\"verified\"}...",
+    "extraction_assessment": "The Decision 3 LoRA adapter captures the primary numerical values ('12.0' and '9.0') but outputs multiple concatenated JSON objects formatted strictly as {'metric': ..., 'status': 'verified'}, which is the exact and only ground truth format in the frozen Decision 3 fincorpus training dataset.",
+    "disposition": "REJECTED (Fails strict full-document JSON integrity due to concatenation)"
+  },
+  "usd_expenses_fixture": {
+    "test_id": "AF-CURL-005",
+    "source_text": "Operating expenses declined from USD 850000 in 2025 to USD 720000 in 2026.",
+    "raw_adapter_output": "{\"metric\":\"720000.0\",\"status\":\"verified\"}",
+    "extraction_assessment": "Successfully extracted single clean JSON object matching ground truth metric 720000.0 without concatenation.",
+    "disposition": "ACCEPTED"
+  },
+  "general_financial_reasoning_finding": "The Decision 3 adapter was trained on af_fincorpus_expanded with a 2-field target format ({'metric': ..., 'status': 'verified'}). It does not possess open financial field decomposition (revenue vs expenses vs net income) beyond mapping scalar indicators to the single 'metric' field."
+}

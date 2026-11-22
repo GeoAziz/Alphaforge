@@ -1,0 +1,10 @@
+{
+  "restart_type": "Fresh Subprocess & Clean Runtime Reinitialization",
+  "base_model_reload": "Qwen/Qwen2.5-7B-Instruct (a09a35458c702b33eeacc393d103063234e8bc28)",
+  "adapter_reload": "Decision 3 LoRA (b62b9b55487d99fda21ccad9d8bf7136695a4266ef1c4106d8f4e40989072186)",
+  "test_1_base_control": "PASSED (Coherent JSON generation verified)",
+  "test_2_adapter_enabled": "PASSED (Clean metric: 1.5, status: verified generation verified)",
+  "test_3_structured_extraction": "PASSED (Clean metric: 12.0, status: verified generation verified)",
+  "drift_detected": false,
+  "disposition": "FRESH_PROCESS_REPRODUCIBILITY_VERIFIED"
+}

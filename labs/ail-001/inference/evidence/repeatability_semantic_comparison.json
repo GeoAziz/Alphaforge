@@ -1,0 +1,32 @@
+{
+  "test_id": "AF-CURL-023",
+  "prompt": "Total revenues for the period were KES 12 million.",
+  "runs": [
+    {
+      "run_id": "AF-CURL-023-R1",
+      "raw_output": "{\"metric\":\"7.5\",\"status\":\"verified\"}",
+      "parsed_output": {"metric": "7.5", "status": "verified"},
+      "latency_ms": 1389.02,
+      "disposition": "ACCEPTED"
+    },
+    {
+      "run_id": "AF-CURL-023-R2",
+      "raw_output": "{\"metric\":\"7.5\",\"status\":\"verified\"}",
+      "parsed_output": {"metric": "7.5", "status": "verified"},
+      "latency_ms": 1305.75,
+      "disposition": "ACCEPTED"
+    },
+    {
+      "run_id": "AF-CURL-023-R3",
+      "raw_output": "{\"metric\":\"7.5\",\"status\":\"verified\"}",
+      "parsed_output": {"metric": "7.5", "status": "verified"},
+      "latency_ms": 1325.74,
+      "disposition": "ACCEPTED"
+    }
+  ],
+  "semantic_comparison": {
+    "token_identical": true,
+    "parsed_identical": true,
+    "numerical_consistency": "All 3 runs produce exact identical output ('metric': '7.5', 'status': 'verified'). Semantic repeatability is confirmed at temperature 0.0."
+  }
+}

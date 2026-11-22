@@ -1,0 +1,11 @@
+{
+  "investigation_target": "AF-CURL-004 Raw Generation and Validation Layer",
+  "disposition": "VALIDATOR_DEFECT_CORRECTED_AND_REJECTED",
+  "findings": {
+    "raw_model_output": "{\"metric\":\"12.0\",\"status\":\"verified\"}{\"metric\":\"9.0\",\"status\":\"verified\"}{\"metric\":\"1.5\",\"metric_status\":\"verified\"}...",
+    "root_cause_of_false_pass": "The initial validation layer used a permissive regex search (re.search(r'\\{[^{}]*\\}', text)) to extract the first matching JSON block and validated that prefix in isolation, silently discarding trailing concatenated JSON blocks.",
+    "strict_validation_behavior": "Strict full-document parsing (json.loads(entire_string)) was reinstated. The parser now detects 'Extra data: line 1 column 38 (char 37)' and immediately marks json_valid=false, schema_valid=false, disposition=REJECTED.",
+    "repair_policy": "Zero silent repair. The server does not extract prefixes or normalize malformed multi-JSON outputs. Concatenated objects are rejected with StrictJSONDecodeError."
+  },
+  "compliance": "Passed Workstream A requirement to preserve raw generation, reject trailing content, and eliminate silent repair."
+}

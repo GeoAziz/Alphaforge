@@ -1,0 +1,13 @@
+{
+  "generation_parameters": {
+    "max_new_tokens": 128,
+    "do_sample": false,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "top_k": 50,
+    "eos_token_id": 151645,
+    "pad_token_id": 151645,
+    "use_cache": true
+  },
+  "investigation_notes": "Earlier failure was caused by lack of EOS stopping alignment and ChatML delimiter repetition in prompt format. Corrected to exact training ChatML convention and explicit EOS token passing."
+}

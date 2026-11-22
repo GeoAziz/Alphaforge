@@ -1,0 +1,16 @@
+{
+  "tokenizer_identity": "Qwen/Qwen2.5-7B-Instruct",
+  "base_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "properties": {
+    "eos_token": "<|im_end|>",
+    "eos_token_id": 151645,
+    "pad_token": "<|endoftext|>",
+    "pad_token_id": 151643,
+    "im_start_token_id": 151644,
+    "im_end_token_id": 151645,
+    "padding_side": "right"
+  },
+  "chat_template": "ChatML standard: <|im_start|>system\\n{system}<|im_end|>\\n<|im_start|>user\\n{user}<|im_end|>\\n<|im_start|>assistant\\n",
+  "add_generation_prompt": true,
+  "special_tokens_integrity": "VERIFIED_MATCHES_TRAINING"
+}
