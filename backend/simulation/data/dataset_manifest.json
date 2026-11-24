@@ -1,0 +1,19 @@
+{
+  "dataset_name": "AF-TS002-HISTORICAL-REPLAY-UNIVERSE-V1",
+  "description": "Deterministic 3-asset 400-bar multi-regime hourly OHLCV replay universe",
+  "instruments": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT"
+  ],
+  "total_bars_per_instrument": 400,
+  "in_sample_bars": "0-239 (60%)",
+  "out_of_sample_bars": "240-399 (40%) [FROZEN]",
+  "regimes": [
+    "BULL_TREND",
+    "BEAR_TREND",
+    "SIDEWAYS_CHOP",
+    "FLASH_CRASH_RECOVERY"
+  ],
+  "sha256": "7d7a85737c7973ce5a22b82814b9a007c60d3e39390767faf349fa2643336c6a"
+}

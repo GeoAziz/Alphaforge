@@ -38,10 +38,66 @@ service cloud.firestore {
       allow update: if isExistingOwner(userId);
       allow delete: if isExistingOwner(userId);
 
-      // Recursive match for all subcollections under a user
+      // --- SCREENER PRESETS ---
+      match /screener_presets/{presetId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId)
+                      && request.resource.data.userId == userId
+                      && request.resource.data.keys().hasOnly(['id', 'userId', 'title', 'assetClass', 'filterTree', 'sort', 'visibleColumns', 'createdAt', 'updatedAt'])
+                      && request.resource.data.title is string
+                      && request.resource.data.title.size() >= 1
+                      && request.resource.data.title.size() <= 60
+                      && request.resource.data.filterTree is map;
+        allow update: if isOwner(userId)
+                      && request.resource.data.userId == userId
+                      && resource.data.userId == userId
+                      && request.resource.data.createdAt == resource.data.createdAt
+                      && request.resource.data.keys().hasOnly(['id', 'userId', 'title', 'assetClass', 'filterTree', 'sort', 'visibleColumns', 'createdAt', 'updatedAt']);
+        allow delete: if isOwner(userId);
+      }
+
+      // --- USER WATCHLISTS ---
+      match /watchlists/{watchlistId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId)
+                      && request.resource.data.userId == userId
+                      && request.resource.data.name is string
+                      && request.resource.data.name.size() >= 1
+                      && request.resource.data.name.size() <= 50
+                      && request.resource.data.symbols is list
+                      && request.resource.data.symbols.size() <= 500;
+        allow update: if isOwner(userId)
+                      && request.resource.data.userId == userId
+                      && resource.data.userId == userId
+                      && request.resource.data.symbols.size() <= 500;
+        allow delete: if isOwner(userId);
+      }
+
+      // --- SCREENER PREFERENCES ---
+      match /screener_preferences/{viewMode} {
+        allow read: if isOwner(userId);
+        allow write: if isOwner(userId)
+                     && request.resource.data.userId == userId
+                     && request.resource.data.visibleColumns is list
+                     && request.resource.data.visibleColumns.size() <= 50;
+      }
+
+      // Recursive match for remaining user subcollections
       match /{allSubcollections=**} {
         allow get, list, create, update, delete: if isOwner(userId);
       }
+    }
+
+    // Public Presets / Permalinks
+    match /public_presets/{presetId} {
+      allow read: if true;
+      allow create: if isSignedIn()
+                    && request.resource.data.creatorUid == request.auth.uid
+                    && request.resource.data.title is string
+                    && request.resource.data.title.size() <= 60;
+      allow update, delete: if isSignedIn()
+                            && resource.data.creatorUid == request.auth.uid
+                            && request.resource.data.creatorUid == resource.data.creatorUid;
     }
 
     match /marketplaceStrategies/{id} {

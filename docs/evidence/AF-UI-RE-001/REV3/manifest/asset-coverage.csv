@@ -1,0 +1,8 @@
+Asset Class,Reference Title,Status,Default Preset,Total Visible Columns,Heatmap Supported,Evidence Screenshot
+STOCKS,Stock Screener,VERIFIED COMPLETE,Most capitalized,11,YES (Auth required),screenshots/stocks/AF-UI-RE-001_STOCKS_DEFAULT_VIEW.png
+ETFS,ETF Screener,VERIFIED COMPLETE,All ETFs,8,YES (Auth required),screenshots/etfs/AF-UI-RE-001_ETFS_DEFAULT_VIEW.png
+CRYPTO_COINS,Crypto Coins Screener,VERIFIED COMPLETE,Layer 1 coins,8,YES (Auth required),screenshots/crypto-coins/AF-UI-RE-001_CRYPTO_COINS_DEFAULT_VIEW.png
+DEX_PAIRS,DEX Screener,VERIFIED COMPLETE,Active DEX pools,8,NO (Table only),screenshots/dex/AF-UI-RE-001_DEX_DEFAULT_VIEW.png
+CEX_PAIRS,CEX Screener,VERIFIED COMPLETE,Every pair ranked by volume,7,NO (Table only),screenshots/cex/AF-UI-RE-001_CEX_DEFAULT_VIEW.png
+BONDS,Bond Screener,VERIFIED COMPLETE,US Treasury bonds,8,NO (Table only),screenshots/bonds/AF-UI-RE-001_BONDS_DEFAULT_VIEW.png
+FOREX,Forex Screener,VERIFIED COMPLETE,Major Pairs,8,YES (Heatmap separate),screenshots/forex/AF-UI-RE-001_FOREX_DEFAULT_VIEW.png

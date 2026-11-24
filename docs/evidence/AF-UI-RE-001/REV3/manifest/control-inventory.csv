@@ -1,0 +1,10 @@
+Control ID,Visible Label,Location,Type,Options / Children,Dismissal,Persistence,Classification,Evidence Ref
+CTRL-PILL-01,Stock Screener v,Region 2 (Header),Pill Dropdown,"Stocks, ETFs, Crypto Coins, DEX, CEX, Bonds",Outside click / Esc / Option select,URL & LocalStorage,OBSERVED,AF-UI-RE-001_ASSET_PILL_DROPDOWN_EXPANDED.png
+CTRL-TITLE-01,Screen Title v,Region 3 (Topbar),Action Dropdown,"Save Screen, Save As, Rename, Export CSV, Reset",Outside click / Esc,URL,OBSERVED,AF-UI-RE-001_ANNOTATED_INTERFACE_MAP.png
+CTRL-REFRESH-01,Refresh v,Region 3 (Topbar),Split Button Dropdown,"Manual, Every 10s, Every 30s, Every 1m, Every 5m",Option select / Outside click,LocalStorage,OBSERVED,AF-UI-RE-001_TV_STRINGS_DICTIONARY.json
+CTRL-AI-01,+ AI,Region 4 (Filters),Accent Button,Opens Natural Language Prompt Drawer,Esc / Close button,Transient,OBSERVED,AF-UI-RE-001_ANNOTATED_INTERFACE_MAP.png
+CTRL-MKT-01,Market: US v,Region 4 (Filters),Country Popover,70+ country jurisdictions with search filter,Outside click / Esc,URL (?market=us),OBSERVED,AF-UI-RE-001_ANNOTATED_INTERFACE_MAP.png
+CTRL-ADDFLT-01,+ Add Filter,Region 4 (Filters),Ghost Button,"Opens Metric Category Browser (Financials, Technicals)",Close button / Esc,None,OBSERVED,AF-UI-RE-001_ANNOTATED_INTERFACE_MAP.png
+CTRL-MODE-01,Table v,Region 5 (View Tabs),Mode Selector Dropdown,"Table View, Heatmap View",Option select / Outside click,URL (?mode=heatmap),OBSERVED,AF-UI-RE-001_HEATMAP_SECTOR_TREEMAP.png
+CTRL-COLS-01,Columns v,Region 5 (View Tabs),Popover Trigger,"Column checkboxes, search, reorder drag handles",Apply / Outside click,LocalStorage,OBSERVED,AF-UI-RE-001_ANNOTATED_INTERFACE_MAP.png
+CTRL-TH-01,Column Header,Region 6 (Table),Sortable Header,Sort DESC -> Sort ASC -> Sort DEFAULT,N/A,URL (?sort=...&dir=...),OBSERVED,AF-UI-RE-001_STOCKS_DEFAULT_VIEW.png

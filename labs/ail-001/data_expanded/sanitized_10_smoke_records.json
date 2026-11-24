@@ -39,6 +39,7 @@
     "domain": "af-orderbook",
     "instruction": "You are AlphaForge Quant Intelligence. Detect orderbook wall spoofing risk.",
     "input_context": "Large bid wall of 500 BTC placed at $91,000 cancelled after 3.2 seconds without trade fills.",
+    "calibration_classification": "synthetic_illustrative",
     "target_output": "{\"formula_id\":\"spoofing_detection_v1\",\"order_size_btc\":\"500\",\"duration_sec\":\"3.2\",\"fills\":\"0\",\"anomaly_score\":\"0.94\",\"status\":\"SUSPECTED_SPOOFING_BID_WALL\"}"
   },
   {

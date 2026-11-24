@@ -1,0 +1,11 @@
+Operator ID,Operator Label,Symbol,Applicable Data Types,Input Semantics,Evaluation Logic,Metric Compatibility Sample,Classification
+OP-GT,Above,>,"Numeric, Percentage, Currency",Single numerical bound,value > threshold,"FLT-MKTCAP, FLT-PE, FLT-PRICE, FLT-VOL, FLT-YTM, etc.",OBSERVED
+OP-LT,Below,<,"Numeric, Percentage, Currency",Single numerical bound,value < threshold,"FLT-PE, FLT-PEG, FLT-RSI14, FLT-SPREAD, etc.",OBSERVED
+OP-BETWEEN-NUM,Between (Numeric),[From - To],"Numeric, Percentage, Currency","Dual numerical bounds (min, max)",min <= value <= max,"FLT-PRICE, FLT-PE, FLT-DIVYIELD, FLT-YTM, etc.",OBSERVED
+OP-BETWEEN-DATE,Between (Date Calendar),[Start Date - End Date],Date (Calendar YYYY-MM-DD),Dual date bounds using UI date-picker-calendar,start_date <= value <= end_date,"Date fields (Maturity Date, Earnings Date)",OBSERVED / BUNDLE
+OP-EQ,Equal,==,"Numeric, Categorical, Boolean",Single discrete value,value == target,"FLT-COUNTRY, FLT-EXCHANGE, Boolean flags",OBSERVED
+OP-NEQ,Not Equal,!=,"Numeric, Categorical, Boolean",Single discrete value,value != target,"FLT-COUNTRY, FLT-SECTOR",OBSERVED
+OP-IN,In,IN,Categorical (Multi-select),Array of string tokens,value in selected_array,"FLT-SECTOR, FLT-INDUSTRY, FLT-EXCHANGE",OBSERVED
+OP-NOTIN,Not In,NOT IN,Categorical (Multi-select),Array of string tokens,value not in excluded_array,"FLT-SECTOR, FLT-EXCHANGE",OBSERVED
+OP-CROSSUP,Crosses Above,CROSSES_UP,Technical Indicator,Reference series / constant,prev_val <= ref AND curr_val > ref,"FLT-SMA50, FLT-EMA50, FLT-RSI14",OBSERVED
+OP-CROSSDOWN,Crosses Below,CROSSES_DOWN,Technical Indicator,Reference series / constant,prev_val >= ref AND curr_val < ref,"FLT-SMA50, FLT-EMA50, FLT-RSI14",OBSERVED

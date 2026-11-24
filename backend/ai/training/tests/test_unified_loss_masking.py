@@ -21,7 +21,7 @@ def test_unified_tokenization_basic_right_padding():
     labels = mask_labels_from_unified_tokenization(
         input_ids=input_ids,
         attention_mask=attention_mask,
-        assistant_marker_token_ids=MARKER,
+        completion_start_idx=len(prompt) + len(MARKER),
         pad_token_id=PAD,
         eos_token_id=EOS
     )
@@ -48,7 +48,7 @@ def test_unified_tokenization_left_padding():
     labels = mask_labels_from_unified_tokenization(
         input_ids=input_ids,
         attention_mask=attention_mask,
-        assistant_marker_token_ids=MARKER,
+        completion_start_idx=len(padding) + len(prompt) + len(MARKER),
         pad_token_id=PAD,
         eos_token_id=EOS
     )
@@ -65,7 +65,7 @@ def test_multi_turn_and_embedded_marker_in_prompt():
     turn1_user = [60, 61]
     turn1_assistant = [70, 71, EOS]
     turn2_user_with_embedded_marker = [80, 81] + MARKER + [82, 83]  # embedded marker in context!
-    turn2_completion = [90, 91, 92, EOS]
+    turn2_completion = [90] + MARKER + [91, 92, EOS]
 
     input_ids = (
         turn1_system + turn1_user + MARKER + turn1_assistant +
@@ -76,7 +76,7 @@ def test_multi_turn_and_embedded_marker_in_prompt():
     labels = mask_labels_from_unified_tokenization(
         input_ids=input_ids,
         attention_mask=attention_mask,
-        assistant_marker_token_ids=MARKER,
+        completion_start_idx=len(turn1_system + turn1_user + MARKER + turn1_assistant + turn2_user_with_embedded_marker) + len(MARKER),
         pad_token_id=PAD,
         eos_token_id=EOS
     )
@@ -87,14 +87,13 @@ def test_multi_turn_and_embedded_marker_in_prompt():
     # The length of labels matches input_ids
     assert len(labels) == len(input_ids)
 
-def test_missing_marker_raises():
+def test_missing_explicit_boundary_raises():
     input_ids = [1, 2, 3, 4]
     attention_mask = [1, 1, 1, 1]
-    with pytest.raises(ValueError, match="Assistant marker not found"):
+    with pytest.raises(ValueError, match="completion_start_idx is required"):
         mask_labels_from_unified_tokenization(
             input_ids=input_ids,
             attention_mask=attention_mask,
-            assistant_marker_token_ids=MARKER,
             pad_token_id=PAD
         )
 
@@ -107,7 +106,7 @@ def test_missing_eos_raises():
         mask_labels_from_unified_tokenization(
             input_ids=input_ids,
             attention_mask=attention_mask,
-            assistant_marker_token_ids=MARKER,
+            completion_start_idx=len(prompt) + len(MARKER),
             pad_token_id=PAD,
             eos_token_id=EOS
         )
@@ -127,7 +126,7 @@ def test_pad_equals_eos_conflict_resolved_by_attention_mask():
     labels = mask_labels_from_unified_tokenization(
         input_ids=input_ids,
         attention_mask=attention_mask,
-        assistant_marker_token_ids=MARKER,
+        completion_start_idx=len(prompt) + len(MARKER),
         pad_token_id=EOS,  # pad_token_id == eos_token_id
         eos_token_id=EOS
     )

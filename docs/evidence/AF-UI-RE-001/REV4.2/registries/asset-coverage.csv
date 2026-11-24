@@ -1,0 +1,8 @@
+Asset Class ID,Reference Title,Selector Grouping,Entrypoint / Navigation Route,Total Presets Observed,Default Preset,Total Views,Default Columns Count,Heatmap Supported?,Inspection Status,Evidence Reference
+STOCKS,Stock Screener,Standalone Pill Option,/screener/,10,Most capitalized,12,11,YES (Auth required),OBSERVED,docs/evidence/AF-UI-RE-001/REV4.2/screenshots/stocks/AF-UI-RE-001_STOCKS_DEFAULT_VIEW.png
+ETFS,ETF Screener,Standalone Pill Option,/screener/ (Pill -> ETF),5,All ETFs,6,8,YES (Auth required),OBSERVED,docs/evidence/AF-UI-RE-001/REV4.2/screenshots/etfs/AF-UI-RE-001_ETFS_DEFAULT_VIEW.png
+CRYPTO_COINS,Crypto Coins Screener,Standalone Pill Option,/screener/ (Pill -> Crypto Coins),5,Layer 1 coins,6,8,YES (Auth required),OBSERVED,docs/evidence/AF-UI-RE-001/REV4.2/screenshots/crypto-coins/AF-UI-RE-001_CRYPTO_COINS_DEFAULT_VIEW.png
+DEX_PAIRS,DEX Screener,Standalone Pill Option,/screener/ (Pill -> DEX),4,Active DEX pools,4,8,NO (Table Only),OBSERVED,docs/evidence/AF-UI-RE-001/REV4.2/screenshots/dex/AF-UI-RE-001_DEX_DEFAULT_VIEW.png
+CEX_PAIRS,CEX Screener,Standalone Pill Option,/screener/ (Pill -> CEX),4,Every pair ranked by volume,3,7,NO (Table Only),OBSERVED,docs/evidence/AF-UI-RE-001/REV4.2/screenshots/cex/AF-UI-RE-001_CEX_DEFAULT_VIEW.png
+BONDS,Bond Screener,Standalone Pill Option,/screener/ (Pill -> Bonds),4,US Treasury bonds,3,8,NO (Table Only),OBSERVED,docs/evidence/AF-UI-RE-001/REV4.2/screenshots/bonds/AF-UI-RE-001_BONDS_DEFAULT_VIEW.png
+FOREX,Forex Screener,Separate Navigation Route,/forex-screener/ (Global Nav Link),4,Major Pairs,4,8,Separate (/forex-screener/),OBSERVED,docs/evidence/AF-UI-RE-001/REV4.2/screenshots/forex/AF-UI-RE-001_FOREX_DEFAULT_VIEW.png

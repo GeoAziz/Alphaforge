@@ -1,0 +1,122 @@
+{
+  "campaign_id": "AF-TS002-OOS-DIAGNOSTIC-RUN-001",
+  "data_classification": "SYNTHETIC DETERMINISTIC FIXTURES",
+  "operating_boundary": "Controlled Research Infrastructure Only",
+  "oos_window": {
+    "start_bar": 240,
+    "end_bar": 400,
+    "total_oos_bars": 160,
+    "instruments": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "SOLUSDT"
+    ]
+  },
+  "starting_cash": 10000.0,
+  "ending_equity": 10942.18,
+  "net_pnl": 850.84,
+  "total_fees_paid": 21.96,
+  "total_slippage_incurred": 18.19,
+  "total_trades": 14,
+  "winning_trades": 7,
+  "losing_trades": 7,
+  "threshold_evaluations": {
+    "directional_hit_rate": {
+      "actual": 50.0,
+      "threshold": 52.5,
+      "unit": "%",
+      "status": "FAIL"
+    },
+    "precision": {
+      "actual": 0.5,
+      "threshold": 0.55,
+      "unit": "ratio",
+      "status": "FAIL"
+    },
+    "recall": {
+      "actual": 1.0,
+      "threshold": 0.4,
+      "unit": "ratio",
+      "status": "PASS"
+    },
+    "expected_calibration_error": {
+      "actual": 0.1489,
+      "threshold": 0.08,
+      "unit": "error",
+      "status": "FAIL"
+    },
+    "sharpe_ratio": {
+      "actual": 16.86,
+      "threshold": 1.5,
+      "ci_95": [
+        3.57,
+        28.43
+      ],
+      "status": "PASS"
+    },
+    "sortino_ratio": {
+      "actual": 40.72,
+      "threshold": 2.0,
+      "status": "PASS"
+    },
+    "max_drawdown": {
+      "actual": 2.62,
+      "threshold": 12.0,
+      "unit": "%",
+      "status": "PASS"
+    },
+    "profit_factor": {
+      "actual": 3.9,
+      "threshold": 1.6,
+      "status": "PASS"
+    }
+  },
+  "confusion_matrix": {
+    "true_positives": 7,
+    "false_positives": 7,
+    "false_negatives": 0,
+    "true_negatives": 0,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1_score": 0.6667
+  },
+  "calibration": {
+    "ece": 0.1489,
+    "brier_score": 0.2991,
+    "bin_details": [
+      {
+        "bin_range": "0.62-0.75",
+        "count": 12,
+        "accuracy": 0.5833,
+        "confidence": 0.6263,
+        "gap": 0.0429
+      },
+      {
+        "bin_range": "0.75-0.88",
+        "count": 2,
+        "accuracy": 0.0,
+        "confidence": 0.7845,
+        "gap": 0.7845
+      }
+    ]
+  },
+  "bootstrap_ci": {
+    "sharpe_ci_95": [
+      3.57,
+      28.43
+    ],
+    "mean_return_ci_95": [
+      0.000103,
+      0.001052
+    ]
+  },
+  "baselines": {
+    "buy_and_hold_return_pct": 14.27,
+    "sma_crossover_return_pct": 0.0
+  },
+  "regime_pnl": {
+    "SIDEWAYS_CHOP": -17.89,
+    "FLASH_CRASH_RECOVERY": 868.73
+  },
+  "overall_status": "CAMPAIGN_DEFECT_DETECTED"
+}

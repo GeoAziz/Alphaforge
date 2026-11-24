@@ -1,0 +1,19 @@
+Metric ID,Metric Label,Category,Data Type,Supported Operators,Input Control,Units,Default Value,Compatible Assets,Classification
+FLT-MKTCAP,Market capitalization,Valuation,Numeric,"Above, Below, Between",Numeric Input + Unit (B/M),USD ($),"$10,000,000,000","STOCKS, CRYPTO_COINS",OBSERVED
+FLT-PE,Price to earnings ratio,Valuation,Numeric,"Above, Below, Between",Numeric Input,Multiple (x),25,STOCKS,OBSERVED
+FLT-CHG1D,Price change 1D %,Performance,Percentage,"Above, Below, Between",Percentage Input,%,0.0%,ALL,OBSERVED
+FLT-VOL,Volume,Market,Numeric,"Above, Below, Between",Numeric Input + Unit,Shares / Coins,"1,000,000",ALL,OBSERVED
+FLT-RELVOL,Relative volume,Market,Numeric,"Above, Below, Between",Numeric Input,Ratio,1.0,"STOCKS, ETFS",OBSERVED
+FLT-DIVYIELD,Dividend yield %,Dividends,Percentage,"Above, Below, Between",Percentage Input,%,2.0%,"STOCKS, ETFS",OBSERVED
+FLT-SECTOR,Sector,Descriptive,Categorical,"In, Not In",Multi-Select Checkboxes,Enum,All Sectors,STOCKS,OBSERVED
+FLT-EXCHANGE,Exchange,Descriptive,Categorical,"In, Not In",Multi-Select Checkboxes,Enum,All Exchanges,"STOCKS, ETFS",OBSERVED
+FLT-RSI,Relative Strength Index (14),Technicals,Numeric,"Above, Below, Between",Numeric Input,Index (0-100),30,"STOCKS, ETFS, CRYPTO, FOREX",OBSERVED
+FLT-SMA50,SMA 50 Cross,Technicals,Technical Cross,"Crosses Above, Crosses Below",Dropdown Selector,Price / Indicator,SMA 200,"STOCKS, ETFS, CRYPTO",OBSERVED
+FLT-GROSSMARG,Gross margin %,Profitability,Percentage,"Above, Below, Between",Percentage Input,%,50.0%,STOCKS,OBSERVED
+FLT-OPMARG,Operating margin %,Profitability,Percentage,"Above, Below, Between",Percentage Input,%,15.0%,STOCKS,OBSERVED
+FLT-FCF,Free cash flow,Financials,Numeric,"Above, Below, Between",Numeric Input + Unit,USD ($),$0,STOCKS,OBSERVED
+FLT-AUM,Assets Under Management,Funds,Numeric,"Above, Below, Between",Numeric Input + Unit,USD ($),"$100,000,000",ETFS,OBSERVED
+FLT-EXPRAT,Expense ratio %,Funds,Percentage,"Above, Below, Between",Percentage Input,%,0.5%,ETFS,OBSERVED
+FLT-TVL,Total Value Locked (TVL),Crypto,Numeric,"Above, Below, Between",Numeric Input + Unit,USD ($),"$1,000,000","DEX_PAIRS, CRYPTO_COINS",OBSERVED
+FLT-YTM,Yield to Maturity %,Bonds,Percentage,"Above, Below, Between",Percentage Input,%,4.0%,BONDS,OBSERVED
+FLT-SPREAD,Spread (pips),Forex,Numeric,"Above, Below, Between",Numeric Input,pips,1.0,FOREX,OBSERVED

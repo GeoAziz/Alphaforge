@@ -1,0 +1,13 @@
+View ID,View Label,Display Order,Supported Asset Classes,Total Columns,Default Sort Metric,Default Sort Dir,Horizontal Scroll Introduced,Classification,Evidence Reference
+VIEW-01,Overview,1,"STOCKS, ETFS, CRYPTO_COINS, DEX, CEX, BONDS, FOREX",11,market_cap,desc,NO (Fits 1920px),OBSERVED,AF-UI-RE-001_STOCKS_DEFAULT_VIEW.png
+VIEW-02,Performance,2,"STOCKS, ETFS, CRYPTO_COINS, DEX, CEX, FOREX",12,change_percent,desc,NO (Fits 1920px),OBSERVED,AF-UI-RE-001_STOCKS_DEFAULT_VIEW.png
+VIEW-03,Technicals,3,"STOCKS, ETFS, CRYPTO_COINS, FOREX",10,rsi_14,asc,NO (Fits 1920px),OBSERVED,AF-UI-RE-001_STOCKS_DEFAULT_VIEW.png
+VIEW-04,Extended hours,4,STOCKS,7,pre_market_chg,desc,NO,OBSERVED,AF-UI-RE-001_TV_STRINGS_DICTIONARY.json
+VIEW-05,Forecasts,5,STOCKS,6,analyst_target_mean,desc,NO,OBSERVED,AF-UI-RE-001_TV_STRINGS_DICTIONARY.json
+VIEW-06,Valuation,6,"STOCKS, ETFS",7,pe_ttm,asc,NO,OBSERVED,AF-UI-RE-001_STOCKS_DEFAULT_VIEW.png
+VIEW-07,Dividends,7,"STOCKS, ETFS",6,div_yield_ttm,desc,NO,OBSERVED,AF-UI-RE-001_STOCKS_DEFAULT_VIEW.png
+VIEW-08,Profitability,8,STOCKS,6,gross_margin,desc,NO,OBSERVED,AF-UI-RE-001_TV_STRINGS_DICTIONARY.json
+VIEW-09,Income statement,9,STOCKS,6,revenue,desc,NO,OBSERVED,AF-UI-RE-001_TV_STRINGS_DICTIONARY.json
+VIEW-10,Balance sheet,10,STOCKS,6,cash_and_equiv,desc,NO,OBSERVED,AF-UI-RE-001_TV_STRINGS_DICTIONARY.json
+VIEW-11,Cash flow,11,STOCKS,6,free_cash_flow,desc,NO,OBSERVED,AF-UI-RE-001_TV_STRINGS_DICTIONARY.json
+VIEW-12,Per share,12,STOCKS,6,eps_dil_ttm,desc,NO,OBSERVED,AF-UI-RE-001_TV_STRINGS_DICTIONARY.json

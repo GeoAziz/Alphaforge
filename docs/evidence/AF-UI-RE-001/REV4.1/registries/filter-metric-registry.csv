@@ -1,0 +1,43 @@
+Metric ID,Metric Label,Category,Data Type,Supported Operators,Input Control,Units,Default Value,Compatible Assets,Classification
+FLT-MKTCAP,Market capitalization,Valuation,Numeric,"Above, Below, Between",Numeric Input + Unit (B/M),USD ($),"$10,000,000,000","STOCKS, CRYPTO_COINS",OBSERVED
+FLT-PE,Price to earnings ratio (TTM),Valuation,Numeric,"Above, Below, Between",Numeric Input,Multiple (x),25,STOCKS,OBSERVED
+FLT-PEFWD,Forward Price to earnings ratio,Valuation,Numeric,"Above, Below, Between",Numeric Input,Multiple (x),20,STOCKS,OBSERVED
+FLT-PEG,PEG ratio,Valuation,Numeric,"Above, Below, Between",Numeric Input,Ratio,1.5,STOCKS,OBSERVED
+FLT-PS,Price to sales ratio,Valuation,Numeric,"Above, Below, Between",Numeric Input,Multiple (x),5.0,STOCKS,OBSERVED
+FLT-PB,Price to book ratio,Valuation,Numeric,"Above, Below, Between",Numeric Input,Multiple (x),3.0,STOCKS,OBSERVED
+FLT-PRICE,Last price,Market,Numeric,"Above, Below, Between",Currency Input,USD ($),10.0,ALL,OBSERVED
+FLT-VOL,Volume (session shares/coins),Market,Numeric,"Above, Below, Between",Numeric Input + Unit,Shares/Coins,"1,000,000",ALL,OBSERVED
+FLT-RELVOL,Relative volume,Market,Numeric,"Above, Below, Between",Numeric Input,Ratio,1.0,"STOCKS, ETFS",OBSERVED
+FLT-VOLAT1W,1-Week volatility %,Market,Percentage,"Above, Below, Between",Percentage Input,%,5.0%,"STOCKS, FOREX",OBSERVED
+FLT-VOLAT1M,1-Month volatility %,Market,Percentage,"Above, Below, Between",Percentage Input,%,15.0%,"STOCKS, FOREX",OBSERVED
+FLT-BETA1Y,Beta (1-Year),Market,Numeric,"Above, Below, Between",Numeric Input,Ratio,1.0,STOCKS,OBSERVED
+FLT-CHG1D,Price change 1D %,Performance,Percentage,"Above, Below, Between",Percentage Input,%,0.0%,ALL,OBSERVED
+FLT-PERF1W,Performance 1W %,Performance,Percentage,"Above, Below, Between",Percentage Input,%,0.0%,ALL,OBSERVED
+FLT-PERF1M,Performance 1M %,Performance,Percentage,"Above, Below, Between",Percentage Input,%,0.0%,ALL,OBSERVED
+FLT-PERF3M,Performance 3M %,Performance,Percentage,"Above, Below, Between",Percentage Input,%,0.0%,ALL,OBSERVED
+FLT-PERF6M,Performance 6M %,Performance,Percentage,"Above, Below, Between",Percentage Input,%,0.0%,ALL,OBSERVED
+FLT-PERFYTD,Performance YTD %,Performance,Percentage,"Above, Below, Between",Percentage Input,%,0.0%,ALL,OBSERVED
+FLT-PERF1Y,Performance 1Y %,Performance,Percentage,"Above, Below, Between",Percentage Input,%,0.0%,ALL,OBSERVED
+FLT-PERF5Y,Performance 5Y %,Performance,Percentage,"Above, Below, Between",Percentage Input,%,0.0%,ALL,OBSERVED
+FLT-SECTOR,Economic sector,Descriptive,Categorical,"In, Not In",Multi-Select Checkboxes,Enum,All Sectors,STOCKS,OBSERVED
+FLT-INDUSTRY,Industry classification,Descriptive,Categorical,"In, Not In",Multi-Select Checkboxes,Enum,All Industries,STOCKS,OBSERVED
+FLT-EXCHANGE,Exchange listing,Descriptive,Categorical,"In, Not In",Multi-Select Checkboxes,Enum,All Exchanges,"STOCKS, ETFS",OBSERVED
+FLT-COUNTRY,Country of exchange,Descriptive,Categorical,"In, Not In",Searchable Country Popover,ISO Code,US,"STOCKS, ETFS, BONDS",OBSERVED
+FLT-INDEX,Index membership,Descriptive,Categorical,"In, Not In",Multi-Select Checkboxes,Enum,"S&P 500, Nasdaq 100",STOCKS,OBSERVED
+FLT-RSI14,Relative Strength Index (14),Technicals,Numeric,"Above, Below, Between",Numeric Input,Index (0-100),30,"STOCKS, ETFS, CRYPTO, FOREX",OBSERVED
+FLT-SMA50,Simple Moving Average 50,Technicals,Technical Cross,"Crosses Above, Crosses Below",Series Dropdown,Price / Indicator,SMA 200,"STOCKS, ETFS, CRYPTO",OBSERVED
+FLT-SMA200,Simple Moving Average 200,Technicals,Numeric,"Above, Below, Between",Numeric Input,Price,Current Price,"STOCKS, ETFS, CRYPTO",OBSERVED
+FLT-EMA50,Exponential Moving Average 50,Technicals,Technical Cross,"Crosses Above, Crosses Below",Series Dropdown,Price / Indicator,EMA 200,"STOCKS, ETFS, CRYPTO",OBSERVED
+FLT-HIGH52W,52-Week High Proximity,Technicals,Percentage,Below,Percentage Input,% within High,5.0%,"STOCKS, ETFS",OBSERVED
+FLT-LOW52W,52-Week Low Proximity,Technicals,Percentage,Above,Percentage Input,% above Low,5.0%,"STOCKS, ETFS",OBSERVED
+FLT-REV,Total Revenue (TTM),Financials,Numeric,"Above, Below, Between",Numeric Input + Unit,USD ($),"$100,000,000",STOCKS,OBSERVED
+FLT-NETINC,Net Income (TTM),Financials,Numeric,"Above, Below, Between",Numeric Input + Unit,USD ($),$0,STOCKS,OBSERVED
+FLT-FCF,Free Cash Flow (TTM),Financials,Numeric,"Above, Below, Between",Numeric Input + Unit,USD ($),$0,STOCKS,OBSERVED
+FLT-GROSSMARG,Gross Margin %,Profitability,Percentage,"Above, Below, Between",Percentage Input,%,50.0%,STOCKS,OBSERVED
+FLT-OPMARG,Operating Margin %,Profitability,Percentage,"Above, Below, Between",Percentage Input,%,15.0%,STOCKS,OBSERVED
+FLT-NETMARG,Net Margin %,Profitability,Percentage,"Above, Below, Between",Percentage Input,%,10.0%,STOCKS,OBSERVED
+FLT-DIVYIELD,Dividend Yield % (TTM),Dividends,Percentage,"Above, Below, Between",Percentage Input,%,2.0%,"STOCKS, ETFS",OBSERVED
+FLT-DIVYEARS,Consecutive Dividend Payout Years,Dividends,Numeric,"Above, Below, Between",Numeric Input,Years,10,STOCKS,OBSERVED
+FLT-AUM,Assets Under Management (AUM),Funds,Numeric,"Above, Below, Between",Numeric Input + Unit,USD ($),"$100,000,000",ETFS,OBSERVED
+FLT-TVL,Total Value Locked (TVL),Crypto,Numeric,"Above, Below, Between",Numeric Input + Unit,USD ($),"$1,000,000","DEX_PAIRS, CRYPTO_COINS",OBSERVED
+FLT-YTM,Yield to Maturity (YTM),Bonds,Percentage,"Above, Below, Between",Percentage Input,%,4.0%,BONDS,OBSERVED

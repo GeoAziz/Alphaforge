@@ -1,0 +1,12 @@
+Interaction ID,Screen Region,Control Name,Trigger Action,Initial State,Resulting State,Keyboard Handling,URL Effect,Persistence,Classification,Evidence Reference
+ACT-01,Region 2,Asset Switcher Pill,Click,Closed pill,Expanded 280px menu listing 6 screeners,"Tab into, Enter/Space open, Esc close",Yes (/screener?asset=...),LocalStorage + URL,OBSERVED,AF-UI-RE-001_ASSET_PILL_DROPDOWN_EXPANDED.png
+ACT-02,Region 3,Preset Chip,Click,Inactive chip,"Active chip; query AST updated, table refreshed","Tab into, Space activate",Yes (?preset=...),URL query,OBSERVED,AF-UI-RE-001_ANNOTATED_INTERFACE_MAP.png
+ACT-03,Region 4,+ AI Prompt Trigger,Click,Closed button,Inline prompt dialog opened with autofocus,Esc dismisses dialog,No,Transient,OBSERVED,AF-UI-RE-001_ANNOTATED_INTERFACE_MAP.png
+ACT-04,Region 4,Market Selector,Click,US (Flag),Country popover with search field opened,"Arrow navigation, Enter select",Yes (?market=us),URL parameter,OBSERVED,AF-UI-RE-001_ANNOTATED_INTERFACE_MAP.png
+ACT-05,Region 4,Filter Chip (x),Click,Active chip,Condition removed; row results recalculated,Del/Backspace on focused chip,Yes (removes filter param),URL query AST,OBSERVED,AF-UI-RE-001_ANNOTATED_INTERFACE_MAP.png
+ACT-06,Region 5,View Tab,Click,Inactive tab,Active tab with indicator line; columns swapped,"Arrow Left/Right, Enter activate",Yes (?view=...),URL parameter,OBSERVED,AF-UI-RE-001_ANNOTATED_INTERFACE_MAP.png
+ACT-07,Region 5,Mode Switcher,Click,Table View,Heatmap View rendered (or login prompt),Esc close,Yes (?mode=heatmap),URL parameter,OBSERVED,AF-UI-RE-001_HEATMAP_SECTOR_TREEMAP.png
+ACT-08,Region 6,Table Column Header,Click,Unsorted,Sorted DESC -> Sorted ASC -> Unsorted,Enter activates sort,Yes (?sort=...&dir=...),URL parameter,OBSERVED,AF-UI-RE-001_STOCKS_DEFAULT_VIEW.png
+ACT-09,Region 6,Table Row,Hover,Default background,Row highlighted (#2a2e39); quick actions visible,Arrow Down navigates rows,No,Transient,OBSERVED,AF-UI-RE-001_STOCKS_DEFAULT_VIEW.png
+ACT-10,Region 6,Table Body,Horizontal Scroll,x: 0,Scrolled; Symbol column remains frozen at left: 0,Shift+Wheel / Trackpad,No,Scroll position,OBSERVED,AF-UI-RE-001_STOCKS_DEFAULT_VIEW.png
+ACT-11,Region 5 (Heatmap),Tile Block,Hover,Treemap tile,"Tooltip displays Metric, % Chg, Volume, Ticker",Tab focus,No,Transient,OBSERVED,AF-UI-RE-001_HEATMAP_SECTOR_TREEMAP.png

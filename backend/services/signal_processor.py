@@ -6,7 +6,7 @@ multi-factor confidence scoring, and position sizing.
 
 import logging
 import math
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import List, Dict, Any, Optional
 from decimal import Decimal
 
@@ -170,7 +170,7 @@ class SignalProcessor:
     def _rank_by_strength(self, signals: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """Rank signals by composite strength score."""
         ranking_data = []
-        now = datetime.utcnow()
+        now = datetime.now(timezone.utc).replace(tzinfo=None)
         
         for signal in signals:
             confidence = signal.get("confidence", 0.5)
@@ -178,11 +178,18 @@ class SignalProcessor:
             driver_count = len(drivers)
             
             created_at = signal.get("created_at", now.isoformat() if hasattr(now, 'isoformat') else str(now))
-            if isinstance(created_at, str):
+            if isinstance(created_at, (int, float)):
+                try:
+                    created_at = datetime.fromtimestamp(created_at, timezone.utc).replace(tzinfo=None)
+                except Exception:
+                    created_at = now
+            elif isinstance(created_at, str):
                 try:
                     created_at = datetime.fromisoformat(created_at.replace('Z', '+00:00').replace('+00:00', ''))
                 except (ValueError, TypeError):
                     created_at = now
+            elif not isinstance(created_at, datetime):
+                created_at = now
             
             hours_old = (now - created_at).total_seconds() / 3600
             recency_bonus = max(1.0, 1.5 - (hours_old / 24))

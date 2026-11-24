@@ -1,0 +1,66 @@
+{
+  "manifest_version": "AF-TS002-PHASE4-MANIFEST-001",
+  "created_utc": 1795443308,
+  "calendar_range": "2023-01-01 00:00:00 UTC to 2024-06-30 23:00:00 UTC",
+  "instruments": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT"
+  ],
+  "total_bars_per_asset": 13128,
+  "ingestion_stats": {
+    "BTCUSDT": {
+      "total_bars": 13128,
+      "start_timestamp": 1672531200,
+      "end_timestamp": 1719788400,
+      "duplicates": 0,
+      "missing_bars": 0,
+      "zero_volume_bars": 0
+    },
+    "ETHUSDT": {
+      "total_bars": 13128,
+      "start_timestamp": 1672531200,
+      "end_timestamp": 1719788400,
+      "duplicates": 0,
+      "missing_bars": 0,
+      "zero_volume_bars": 0
+    },
+    "SOLUSDT": {
+      "total_bars": 13128,
+      "start_timestamp": 1672531200,
+      "end_timestamp": 1719788400,
+      "duplicates": 0,
+      "missing_bars": 0,
+      "zero_volume_bars": 0
+    }
+  },
+  "partitions": {
+    "training": {
+      "file": "backend/simulation/data/historical_phase4/phase4_train_dataset.json",
+      "sha256": "c90b4a4ac56a8c59cb3c45c2d75740b3b164bcf5659cf046f91d8142e2dfae0c",
+      "bars": 7864,
+      "role": "Representation Pre-Training & Feature Engineering",
+      "access": "OPEN_RESEARCH"
+    },
+    "validation": {
+      "file": "backend/simulation/data/historical_phase4/phase4_val_dataset.json",
+      "sha256": "d3d755fc562a3e3daba466d0d874a3dad170985265729f86c273d7bb08100a7a",
+      "bars": 2608,
+      "role": "Platt Calibration & ADX Parameter Tuning",
+      "access": "RESTRICTED_RESEARCH"
+    },
+    "holdout": {
+      "vault_ciphertext": "backend/simulation/data/historical_phase4/vault/phase4_holdout_dataset.enc",
+      "ciphertext_sha256": "f5429c3238b5e6935a8084cba04028131892ed36b2b17fe5a6ee6b775d41afc0",
+      "plaintext_sha256": "ec45b6b8fde8164b62300e42c84e0b3028b7b284bc798fc7c36afda62c1b0b4c",
+      "bars": 2608,
+      "role": "Formal Phase 4 OOS Evaluation",
+      "access": "LOCKED_AES256_GCM_ENCRYPTED",
+      "status": "VAULTED_LOCKED"
+    }
+  },
+  "purges": {
+    "purge_1_bars": 24,
+    "purge_2_bars": 24
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "experiment_id": "EXP-AIL001-QLORA-DECISION3-REMEDIATED",
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "tokenizer_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "adapter_files": {
+    "adapter_model.safetensors": {
+      "sha256": "b62b9b55487d99fda21ccad9d8bf7136695a4266ef1c4106d8f4e40989072186",
+      "size_bytes": 161533192
+    },
+    "adapter_config.json": {
+      "sha256": "338100d18745d42eca9b3e42f75d0873edbe11730a03c2ea005ebcb9da7ff043"
+    }
+  },
+  "status": "DURABLE_EXPORT_VERIFIED"
+}

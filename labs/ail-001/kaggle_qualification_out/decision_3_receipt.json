@@ -1,0 +1,8 @@
+{
+  "experiment_id": "EXP-AIL001-QLORA-DECISION3-REMEDIATED",
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "total_steps": 90,
+  "adapter_sha256": "a63ec59c577ac1ef3e5fe6a563ead0fc427469b218334bfceb9ebe36b7e13aec",
+  "status": "QUALIFICATION_COMPLETE"
+}

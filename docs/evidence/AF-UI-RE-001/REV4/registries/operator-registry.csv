@@ -1,0 +1,9 @@
+Operator ID,Operator Label,Symbol,Applicable Data Types,Input Semantics,Evaluation Logic,Classification
+OP-GT,Above,>,"Numeric, Percentage, Currency",Single numerical bound,value > threshold,OBSERVED
+OP-LT,Below,<,"Numeric, Percentage, Currency",Single numerical bound,value < threshold,OBSERVED
+OP-BETWEEN,Between,[From - To],"Numeric, Percentage, Currency, Date","Dual numerical bounds (min, max)",min <= value <= max,OBSERVED
+OP-EQ,Equal,==,"Numeric, Categorical, Boolean",Single discrete value,value == target,OBSERVED
+OP-IN,In,IN,Categorical (Multi-select),Array of string tokens,value in selected_array,OBSERVED
+OP-NOTIN,Not In,NOT IN,Categorical (Multi-select),Array of string tokens,value not in excluded_array,OBSERVED
+OP-CROSSUP,Crosses Above,CROSSES_UP,Technical Indicator,Reference series / constant,prev_val <= ref AND curr_val > ref,OBSERVED
+OP-CROSSDOWN,Crosses Below,CROSSES_DOWN,Technical Indicator,Reference series / constant,prev_val >= ref AND curr_val < ref,OBSERVED

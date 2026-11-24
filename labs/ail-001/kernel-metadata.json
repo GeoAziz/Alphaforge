@@ -1,7 +1,7 @@
 {
   "id": "devmahn/ail-001-baseline-gpu",
   "title": "AIL-001 Baseline GPU",
-  "code_file": "AIL-001-Baseline-GPU.ipynb",
+  "code_file": "AIL-001-QLoRA-FullPipeline.ipynb",
   "language": "python",
   "kernel_type": "notebook",
   "is_private": "true",

@@ -24,6 +24,24 @@ export function middleware(request: NextRequest) {
     pathname === '/' ||
     pathname === '/chart' ||
     pathname.startsWith('/chart/') ||
+    pathname === '/screener' ||
+    pathname.startsWith('/screener/') ||
+    pathname === '/heatmap' ||
+    pathname.startsWith('/heatmap/') ||
+    pathname === '/portfolio' ||
+    pathname.startsWith('/portfolio/') ||
+    pathname === '/portfolios' ||
+    pathname.startsWith('/portfolios/') ||
+    pathname === '/calendar' ||
+    pathname.startsWith('/calendar/') ||
+    pathname === '/economic-calendar' ||
+    pathname.startsWith('/economic-calendar/') ||
+    pathname === '/earnings-calendar' ||
+    pathname.startsWith('/earnings-calendar/') ||
+    pathname === '/dividend-calendar' ||
+    pathname.startsWith('/dividend-calendar/') ||
+    pathname === '/ipo-calendar' ||
+    pathname.startsWith('/ipo-calendar/') ||
     pathname === '/proofs' ||
     pathname.startsWith('/proofs/');
 

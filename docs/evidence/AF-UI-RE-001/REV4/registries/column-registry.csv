@@ -1,0 +1,53 @@
+Column ID,Visible Header,Associated View,Category,Align,Width (px),Sticky?,Format,Tooltip Description,Classification
+COL-SYM,Symbol,ALL,Descriptive,left,250,YES (left: 0),text,"Ticker symbol, company logo, and official legal entity name",OBSERVED
+COL-PRICE,Price,Overview,Market,right,110,NO,currency,Last consolidated traded market price,OBSERVED
+COL-CHG,Chg %,Overview,Market,right,100,NO,percent,Percentage change from prior official close,OBSERVED
+COL-VOL,Vol,Overview,Market,right,110,NO,compact_number,Cumulative session consolidated share trading volume,OBSERVED
+COL-RELVOL,Rel Vol,Overview,Market,right,100,NO,number,Ratio of intraday volume to 30-day average volume at this time,OBSERVED
+COL-MKTCAP,Mkt Cap,Overview,Valuation,right,130,NO,compact_currency,Total market value of equity shares outstanding,OBSERVED
+COL-PE,P/E,Overview,Valuation,right,90,NO,number,Trailing twelve months Price to Earnings ratio,OBSERVED
+COL-EPS,EPS dil TTM,Overview,Financials,right,110,NO,currency,Diluted Earnings Per Share for trailing 12 months,OBSERVED
+COL-EPSGROWTH,EPS growth YoY,Overview,Financials,right,130,NO,percent,YoY EPS growth rate over previous 12-month period,OBSERVED
+COL-DIVYIELD,Div Yield %,Overview,Dividends,right,110,NO,percent,Trailing annual dividend payout divided by current share price,OBSERVED
+COL-SECTOR,Sector,Overview,Descriptive,left,160,NO,text,Macro economic industrial sector classification,OBSERVED
+COL-RATING,Analyst Rating,Overview,Forecasts,left,140,NO,badge,"Consensus analyst rating: Strong Buy, Buy, Hold, Sell",OBSERVED
+COL-PERF1W,1W %,Performance,Performance,right,90,NO,percent,1-Week rolling total price performance,OBSERVED
+COL-PERF1M,1M %,Performance,Performance,right,90,NO,percent,1-Month rolling total price performance,OBSERVED
+COL-PERF3M,3M %,Performance,Performance,right,90,NO,percent,3-Month rolling total price performance,OBSERVED
+COL-PERF6M,6M %,Performance,Performance,right,90,NO,percent,6-Month rolling total price performance,OBSERVED
+COL-PERFYTD,YTD %,Performance,Performance,right,90,NO,percent,Year-to-date total price performance,OBSERVED
+COL-PERF1Y,1Y %,Performance,Performance,right,90,NO,percent,1-Year rolling total price performance,OBSERVED
+COL-PERF5Y,5Y %,Performance,Performance,right,90,NO,percent,5-Year rolling total price performance,OBSERVED
+COL-VOLAT1W,Volatility 1W,Performance,Technicals,right,100,NO,percent,1-Week annualized historical price volatility,OBSERVED
+COL-VOLAT1M,Volatility 1M,Performance,Technicals,right,100,NO,percent,1-Month annualized historical price volatility,OBSERVED
+COL-BETA1Y,Beta 1Y,Performance,Technicals,right,85,NO,number,1-Year sensitivity beta coefficient against market benchmark,OBSERVED
+COL-RSI14,RSI (14),Technicals,Technicals,right,90,NO,number,14-period Relative Strength Index,OBSERVED
+COL-SMA50,SMA 50,Technicals,Technicals,right,100,NO,currency,50-period Simple Moving Average price,OBSERVED
+COL-SMA200,SMA 200,Technicals,Technicals,right,100,NO,currency,200-period Simple Moving Average price,OBSERVED
+COL-HIGH52W,52W High,Technicals,Technicals,right,110,NO,currency,Highest trade price recorded over past 52 weeks,OBSERVED
+COL-LOW52W,52W Low,Technicals,Technicals,right,110,NO,currency,Lowest trade price recorded over past 52 weeks,OBSERVED
+COL-PEFWD,Forward P/E,Valuation,Valuation,right,100,NO,number,Price divided by consensus forward 12-month EPS estimate,OBSERVED
+COL-PEG,PEG Ratio,Valuation,Valuation,right,95,NO,number,P/E ratio divided by projected earnings growth rate,OBSERVED
+COL-PS,P/S (TTM),Valuation,Valuation,right,95,NO,number,Price to Sales ratio over trailing 12 months,OBSERVED
+COL-PB,P/B,Valuation,Valuation,right,90,NO,number,Price to Book value per share ratio,OBSERVED
+COL-REV,Revenue,Income statement,Financials,right,120,NO,compact_currency,Total consolidated revenue trailing twelve months,OBSERVED
+COL-GROSSPROF,Gross Profit,Income statement,Financials,right,120,NO,compact_currency,Revenue minus Cost of Goods Sold,OBSERVED
+COL-OPINC,Operating Income,Income statement,Financials,right,120,NO,compact_currency,Earnings before interest and taxes (EBIT),OBSERVED
+COL-NETINC,Net Income,Income statement,Financials,right,120,NO,compact_currency,Consolidated net profit attributable to shareholders,OBSERVED
+COL-EBITDA,EBITDA,Income statement,Financials,right,120,NO,compact_currency,"Earnings before interest, taxes, depreciation, and amortization",OBSERVED
+COL-ASSETS,Total Assets,Balance sheet,Financials,right,120,NO,compact_currency,Sum of all current and non-current balance sheet assets,OBSERVED
+COL-LIAB,Total Liabilities,Balance sheet,Financials,right,120,NO,compact_currency,Sum of all current and long-term liabilities,OBSERVED
+COL-CASH,Cash & Equiv,Balance sheet,Financials,right,120,NO,compact_currency,"Cash, bank balances, and short-term liquid investments",OBSERVED
+COL-DEBT,Total Debt,Balance sheet,Financials,right,120,NO,compact_currency,Total short-term notes and long-term borrowing,OBSERVED
+COL-OPCF,Operating Cash Flow,Cash flow,Financials,right,120,NO,compact_currency,Cash generated from normal business operating activities,OBSERVED
+COL-FCF,Free Cash Flow,Cash flow,Financials,right,120,NO,compact_currency,Operating cash flow minus Capital Expenditures,OBSERVED
+COL-CAPEX,CapEx,Cash flow,Financials,right,120,NO,compact_currency,"Capital expenditures on plant, property, and equipment",OBSERVED
+COL-AUM,AUM,Overview (ETF),Funds,right,130,NO,compact_currency,Total fund assets under management,OBSERVED
+COL-EXPRATIO,Expense Ratio %,Overview (ETF),Funds,right,110,NO,percent,Annual fund management and operating fee percentage,OBSERVED
+COL-ISSUER,Issuer,Overview (ETF),Funds,left,160,NO,text,Fund sponsor/management company name,OBSERVED
+COL-FDV,FDV,Overview (Crypto),Crypto,right,130,NO,compact_currency,Fully Diluted Valuation based on max supply,OBSERVED
+COL-TVL,Liquidity (TVL),Overview (DEX),Crypto,right,140,NO,compact_currency,Total Value Locked in smart contract pool,OBSERVED
+COL-TXNS,24h Txns,Overview (DEX),Crypto,right,110,NO,number,Number of swaps/transactions executed in past 24 hours,OBSERVED
+COL-YTM,Yield to Maturity,Overview (Bonds),Bonds,right,130,NO,percent,Total annualized return expected on bond held to maturity,OBSERVED
+COL-COUPON,Coupon %,Overview (Bonds),Bonds,right,110,NO,percent,Annual interest payment rate stated on bond face,OBSERVED
+COL-RATING-SP,Rating (S&P),Overview (Bonds),Bonds,left,110,NO,badge,Standard & Poor credit rating designation,OBSERVED

@@ -1,0 +1,7 @@
+Claim ID,Subsystem,Assertion,Classification,Evidence Path,Verification Method
+CLM-AST-01,Taxonomy,TradingView supports 6 screener types in new_standalone_screener,OBSERVED,extracted/dictionaries/tradingview_screener_dictionary.json,Extracted string array tokens
+CLM-TAX-02,Taxonomy,Forex Screener is served via legacy route /forex-screener,OBSERVED,screenshots/forex/AF-UI-RE-001_FOREX_DEFAULT_VIEW.png,HTTP URL navigation inspection
+CLM-TBL-01,Data Grid,Symbol column is sticky horizontally at left: 0,MEASURED,screenshots/stocks/AF-UI-RE-001_STOCKS_DEFAULT_VIEW.png,CSS position: sticky computation
+CLM-HTM-01,Heatmap,Anonymous users are gated from Heatmap view with login prompt,OBSERVED,screenshots/exceptional-states/AF-UI-RE-001_HEATMAP_AUTH_RESTRICTION.png,Live anonymous DOM inspection
+CLM-RSP-01,Responsive,Header collapses search bar below 1280px width,MEASURED,screenshots/responsive/AF-UI-RE-001_RESPONSIVE_BREAKPOINTS.png,Viewport resize measurements
+CLM-FLT-01,Filters,"Numeric filters support Above, Below, and Between operators",OBSERVED,extracted/dictionaries/tradingview_screener_dictionary.json,Bundle string token inspection

@@ -1,0 +1,11 @@
+{
+  "metric": "sortino_ratio",
+  "approved_downside_deviation": "sample_n_minus_1",
+  "approved_owner": "AF-AI Quantitative Engineering",
+  "approval_status": "APPROVED",
+  "approval_scope": "Controlled engineering fixtures and Decision 3 package",
+  "formula": "(mean_return - MAR) / sample_downside_deviation",
+  "sample_downside_deviation": "sqrt(sum(min(r - MAR, 0)^2) / (n - 1))",
+  "empirical_validation_status": "NOT_REQUIRED_FOR_THIS_CONVENTION",
+  "prohibition": "Do not use this convention as an empirical market-signal claim"
+}

@@ -1,0 +1,76 @@
+{
+  "milestone": "AF-TS-001 Phase 2 Controlled Qualification",
+  "directive": "AF-TS-001",
+  "disposition": "QUALIFICATION_EVIDENCE_VERIFIED",
+  "timestamp": "2026-11-23T13:40:00Z",
+  "operating_boundary": "Controlled Research Infrastructure Only",
+  "live_funds_authorized": false,
+  "direct_ai_execution_authorized": false,
+  "summary": {
+    "total_tests": 22,
+    "passed": 22,
+    "failed": 0,
+    "duration_seconds": 5.05
+  },
+  "batteries": {
+    "battery_1_indicators": {
+      "status": "PASS",
+      "tests_run": 5,
+      "passed": 5,
+      "fixture_sha256": "b2865a5b65f97c75e27a09992eeb2c4a5fa4ea0c0b5f948f9b3bb9d5e092d3f4",
+      "oracle_sha256": "0a872d5e835c56d99e85204d76b759f40200f89f3bf224283470ba423bbbdd79",
+      "assertions": [
+        "RSI parity within 1e-6 tolerance",
+        "MACD (line, signal, histogram) parity within 1e-6 tolerance",
+        "Bollinger Bands (upper, mid, lower, bandwidth, %B) parity within 1e-6 tolerance",
+        "ATR (14) parity within 1e-6 tolerance",
+        "Fail-closed rejection on insufficient warm-up data"
+      ]
+    },
+    "battery_2_signal_processor": {
+      "status": "PASS",
+      "tests_run": 5,
+      "passed": 5,
+      "assertions": [
+        "Minimum confidence filtering (< 0.50 dropped)",
+        "Deduplication (highest confidence preserved)",
+        "Contradictory signal resolution (dominant confidence takes precedence without conflicting dispatch)",
+        "Correlation clustering (bounded to <= 2 concurrent cluster signals)",
+        "Position sizing bounds (Kelly capped <= 25%, risk per trade within authorized budget)"
+      ]
+    },
+    "battery_3_finguard_security": {
+      "status": "PASS",
+      "tests_run": 4,
+      "passed": 4,
+      "assertions": [
+        "Unauthenticated or non-KYC sessions rejected at perimeter",
+        "Dual-layer tool scope authorization strictly enforced",
+        "Taint tag analysis: untrusted_rag blocks exec:order dispatch",
+        "Hard parameter boundaries: $10.00 min, $50,000.00 max enforced"
+      ]
+    },
+    "battery_4_enforcement_gates": {
+      "status": "PASS",
+      "tests_run": 5,
+      "passed": 5,
+      "assertions": [
+        "All 6 pre-trade gates pass sequentially under valid conditions",
+        "KYC gate rejection stops execution",
+        "Billing/Subscription gate rejection stops execution",
+        "Risk manager VaR/Drawdown rejection stops execution",
+        "Paper trading soak gate fails closed if status != PASS or evidence missing"
+      ]
+    },
+    "battery_5_paper_execution": {
+      "status": "PASS",
+      "tests_run": 3,
+      "passed": 3,
+      "assertions": [
+        "Adverse slippage simulation applied strictly against trader",
+        "Long trade full lifecycle ledger and PnL reconciliation",
+        "Short trade full lifecycle ledger and PnL reconciliation"
+      ]
+    }
+  }
+}

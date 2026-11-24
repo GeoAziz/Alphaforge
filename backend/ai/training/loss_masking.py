@@ -44,33 +44,37 @@ def create_masked_training_labels(
 def mask_labels_from_unified_tokenization(
     input_ids: List[int],
     attention_mask: List[int],
-    assistant_marker_token_ids: List[int],
+    completion_start_idx: Optional[int] = None,
+    assistant_marker_token_ids: Optional[List[int]] = None,
     pad_token_id: Optional[int] = None,
     eos_token_id: Optional[int] = None
 ) -> List[int]:
     """
     Given a single unified tokenized sequence of ChatML prompt + completion:
-    - Identifies the LAST occurrence of assistant_marker_token_ids within attended tokens (attention_mask == 1).
-    - Sets all tokens prior to and including that final assistant marker to -100.
+    - Uses the explicit completion_start_idx produced by prompt/completion construction.
+    - Sets every token before completion_start_idx to -100.
     - Preserves token IDs for all assistant completion tokens, including the terminating EOS token.
     - Authoritatively masks padding tokens using attention_mask (attention_mask == 0 -> -100).
       If attention_mask == 0, the position is masked to -100 regardless of whether pad_token_id == eos_token_id.
     - Attended tokens (attention_mask == 1) in the completion are supervised even if their token_id equals pad_token_id.
-    - Fails loudly if the assistant marker is not found or if active completion tokens == 0.
+    - Fails loudly if the completion boundary is invalid or if active completion tokens == 0.
     """
+    if completion_start_idx is None:
+        raise ValueError(
+            "UNIFIED TOKENIZATION BOUNDARY FAILURE: completion_start_idx is required; "
+            "assistant marker search is not permitted"
+        )
+    if completion_start_idx < 0 or completion_start_idx > len(input_ids):
+        raise ValueError(
+            f"UNIFIED TOKENIZATION BOUNDARY FAILURE: invalid completion_start_idx "
+            f"{completion_start_idx} for sequence length {len(input_ids)}"
+        )
+    if len(attention_mask) != len(input_ids):
+        raise ValueError(
+            "UNIFIED TOKENIZATION BOUNDARY FAILURE: attention_mask length must equal input_ids length"
+        )
+
     labels = list(input_ids)
-    marker_len = len(assistant_marker_token_ids)
-    
-    # Find the LAST occurrence of assistant_marker_token_ids within non-padded (attended) tokens
-    last_marker_idx = -1
-    for i in range(len(input_ids) - marker_len + 1):
-        if input_ids[i:i + marker_len] == assistant_marker_token_ids and attention_mask[i] == 1:
-            last_marker_idx = i
-
-    if last_marker_idx == -1:
-        raise ValueError("UNIFIED TOKENIZATION BOUNDARY FAILURE: Assistant marker not found in attended input_ids")
-
-    completion_start_idx = last_marker_idx + marker_len
 
     # 1. Mask prompt, context, prior turns, and target assistant header
     for idx in range(completion_start_idx):

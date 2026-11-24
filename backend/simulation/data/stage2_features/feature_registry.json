@@ -1,0 +1,162 @@
+{
+  "rsi_14": {
+    "domain": "Momentum",
+    "definition": "Wilder's RSI (14 bars)",
+    "window": 14
+  },
+  "macd_line": {
+    "domain": "Momentum",
+    "definition": "EMA(12) - EMA(26)",
+    "window": 26
+  },
+  "macd_signal": {
+    "domain": "Momentum",
+    "definition": "EMA(9) of MACD Line",
+    "window": 35
+  },
+  "macd_hist": {
+    "domain": "Momentum",
+    "definition": "MACD Line - MACD Signal",
+    "window": 35
+  },
+  "roc_1": {
+    "domain": "Returns",
+    "definition": "1-bar percentage return",
+    "window": 1
+  },
+  "roc_6": {
+    "domain": "Returns",
+    "definition": "6-bar percentage return",
+    "window": 6
+  },
+  "roc_12": {
+    "domain": "Returns",
+    "definition": "12-bar percentage return",
+    "window": 12
+  },
+  "roc_24": {
+    "domain": "Returns",
+    "definition": "24-bar percentage return",
+    "window": 24
+  },
+  "atr_14": {
+    "domain": "Volatility",
+    "definition": "Wilder's ATR (14 bars)",
+    "window": 14
+  },
+  "atr_ratio_14": {
+    "domain": "Volatility",
+    "definition": "ATR_14 / Close",
+    "window": 14
+  },
+  "bb_width_20": {
+    "domain": "Volatility",
+    "definition": "(Upper_BB - Lower_BB) / Mid_BB",
+    "window": 20
+  },
+  "bb_pct_b_20": {
+    "domain": "Volatility",
+    "definition": "(Close - Lower_BB) / (Upper_BB - Lower_BB)",
+    "window": 20
+  },
+  "parkinson_vol_24": {
+    "domain": "Volatility",
+    "definition": "24-bar Parkinson High-Low volatility",
+    "window": 24
+  },
+  "return_vol_24": {
+    "domain": "Volatility",
+    "definition": "24-bar std of log returns",
+    "window": 24
+  },
+  "vol_zscore_24": {
+    "domain": "Volume / Flow",
+    "definition": "24-bar volume z-score",
+    "window": 24
+  },
+  "vol_ratio_24": {
+    "domain": "Volume / Flow",
+    "definition": "Volume / 24-bar mean volume",
+    "window": 24
+  },
+  "obv_slope_12": {
+    "domain": "Volume / Flow",
+    "definition": "12-bar normalized OBV linear slope",
+    "window": 12
+  },
+  "close_location_value": {
+    "domain": "Volume / Flow",
+    "definition": "(2*Close - High - Low) / (High - Low + eps)",
+    "window": 1
+  },
+  "funding_rate_cur": {
+    "domain": "Perpetuals / Funding",
+    "definition": "Latest published 8h funding rate as-of decision",
+    "window": 0
+  },
+  "funding_acc_24h": {
+    "domain": "Perpetuals / Funding",
+    "definition": "Sum of published 8h settlement events in (t-24h, t] (dynamically 2 or 3 events)",
+    "window": 24
+  },
+  "funding_zscore_72": {
+    "domain": "Perpetuals / Funding",
+    "definition": "72-hour z-score over published 8h settlement events in (t-72h, t] (dynamically 8 or 9 events)",
+    "window": 72
+  },
+  "funding_pressure_24h": {
+    "domain": "Perpetuals / Funding",
+    "definition": "Signed 24-hour net funding rate pressure from published events",
+    "window": 24
+  },
+  "market_corr_24": {
+    "domain": "Cross-Asset Dynamics",
+    "definition": "24-bar Pearson correlation vs benchmark (BTC for alts, Alt-basket for BTC)",
+    "window": 24
+  },
+  "market_beta_48": {
+    "domain": "Cross-Asset Dynamics",
+    "definition": "48-bar rolling beta vs benchmark",
+    "window": 48
+  },
+  "relative_strength_24": {
+    "domain": "Cross-Asset Dynamics",
+    "definition": "24-bar relative return vs benchmark (asset_roc_24 - bench_roc_24)",
+    "window": 24
+  },
+  "market_dispersion_24": {
+    "domain": "Cross-Asset Dynamics",
+    "definition": "abs(asset_roc_24 - bench_roc_24)",
+    "window": 24
+  },
+  "ema_ratio_12_26": {
+    "domain": "Trend / Regime",
+    "definition": "EMA(12) / EMA(26) - 1.0",
+    "window": 26
+  },
+  "adx_14": {
+    "domain": "Trend / Regime",
+    "definition": "Average Directional Index (14 bars)",
+    "window": 28
+  },
+  "regime_chop": {
+    "domain": "Trend / Regime",
+    "definition": "1.0 if ADX < 20 else 0.0",
+    "window": 28
+  },
+  "high_low_spread_ratio": {
+    "domain": "Trend / Regime",
+    "definition": "(High - Low) / Close",
+    "window": 1
+  },
+  "sin_hour": {
+    "domain": "Calendar Microstructure",
+    "definition": "sin(2 * pi * UTC_hour / 24)",
+    "window": 0
+  },
+  "cos_hour": {
+    "domain": "Calendar Microstructure",
+    "definition": "cos(2 * pi * UTC_hour / 24)",
+    "window": 0
+  }
+}

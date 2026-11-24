@@ -1,0 +1,19 @@
+Control ID,Visible Label,Interaction Flow ID,Trigger Action,Resulting Interface State,Evidence ID,Classification
+CTRL-01,Stock Screener v,ACT-01,Click on asset pill,Opens 280px asset navigation popover listing 6 screeners,EVD-AF-UI-RE-001_ASSET_PILL_DROPDOWN_EXPANDED.png,OBSERVED
+CTRL-02,Screen Title v,ACT-02,Click on screen title button,"Opens action popover: Save, Save As, Rename, Duplicate, Export, Reset",EVD-AF-UI-RE-001_ANNOTATED_INTERFACE_MAP.png,OBSERVED
+CTRL-03,Preset Chips Carousel,ACT-03,Click preset chip,Applies preset AST filter criteria & sort metric immediately,EVD-AF-UI-RE-001_ANNOTATED_INTERFACE_MAP.png,OBSERVED
+CTRL-04,Refresh Interval v,ACT-04,Click caret on refresh button,"Opens interval dropdown: Manual, 10s, 30s, 1m, 5m",EVD-AF-UI-RE-001_TV_STRINGS_DICTIONARY.json,OBSERVED
+CTRL-05,Refresh Instant Trigger,ACT-05,Click refresh icon directly,Executes immediate 0s query fetch; updates row metrics in place,EVD-AF-UI-RE-001_ANNOTATED_INTERFACE_MAP.png,OBSERVED
+CTRL-06,+ AI Prompt Trigger,ACT-06,Click + AI button,Opens natural language prompt dialog with input focus,EVD-AF-UI-RE-001_ANNOTATED_INTERFACE_MAP.png,OBSERVED
+CTRL-07,Market / Geography v,ACT-07,Click country flag pill,Opens country popover with search box filtering 70+ jurisdictions,EVD-AF-UI-RE-001_ANNOTATED_INTERFACE_MAP.png,OBSERVED
+CTRL-08,Active Filter Chip,ACT-08,Click active filter pill body,"Opens inline filter modifier popover (operator, value, clear)",EVD-AF-UI-RE-001_ANNOTATED_INTERFACE_MAP.png,OBSERVED
+CTRL-09,Filter Chip Close (x),ACT-09,Click (x) icon on chip,Removes filter condition; recalculates total matching rows,EVD-AF-UI-RE-001_ANNOTATED_INTERFACE_MAP.png,OBSERVED
+CTRL-10,+ Add Filter,ACT-10,Click + Add Filter button,Opens Add Filter modal with metric categories & search bar,EVD-AF-UI-RE-001_ANNOTATED_INTERFACE_MAP.png,OBSERVED
+CTRL-11,Table / Heatmap Mode v,ACT-11,Click layout mode dropdown,Switches between Table and Heatmap modes (triggers auth check),EVD-AF-UI-RE-001_HEATMAP_AUTH_RESTRICTION.png,OBSERVED
+CTRL-12,View Tabs Carousel,ACT-12,Click view tab,Swaps visible data columns in place; updates ?view= parameter,EVD-AF-UI-RE-001_ANNOTATED_INTERFACE_MAP.png,OBSERVED
+CTRL-13,Columns Configurator v,ACT-13,Click Columns button,Opens column manager drawer with metric search & drag handles,EVD-AF-UI-RE-001_ANNOTATED_INTERFACE_MAP.png,OBSERVED
+CTRL-14,Fullscreen Toggle,ACT-14,Click Fullscreen icon,Expands screener layout to 100vw / 100vh viewport,EVD-AF-UI-RE-001_ANNOTATED_INTERFACE_MAP.png,OBSERVED
+CTRL-15,Table Column Header,ACT-15,Click column header cell,Cycles sort direction: DESC -> ASC -> DEFAULT,EVD-AF-UI-RE-001_STOCKS_DEFAULT_VIEW.png,OBSERVED
+CTRL-16,Heatmap Grouping v,ACT-16,Click Grouping dropdown,"Regroups treemap tiles by Sector, Industry, or No group",EVD-AF-UI-RE-001_HEATMAP_SECTOR_TREEMAP.png,OBSERVED / BUNDLE
+CTRL-17,Heatmap Sizing v,ACT-17,Click Sizing dropdown,Recalculates tile bounding boxes based on Market Cap/Volume/Rev,EVD-AF-UI-RE-001_HEATMAP_SECTOR_TREEMAP.png,OBSERVED / BUNDLE
+CTRL-18,Heatmap Color Metric v,ACT-18,Click Color Metric dropdown,"Recolors treemap tiles based on 1D/1W/1M Perf, RSI, Volatility",EVD-AF-UI-RE-001_HEATMAP_SECTOR_TREEMAP.png,OBSERVED / BUNDLE

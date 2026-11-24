@@ -1,0 +1,1082 @@
+[
+  {
+    "id": "af-orderbook-val-0051",
+    "domain": "af-orderbook",
+    "family_id": "af-orderbook_fam_015",
+    "user_prompt": "Analyze af-orderbook parameters for scenario 1 in family 15.",
+    "ground_truth": {
+      "metric": "1.5",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-orderbook-val-0051...",
+    "adapter_output": "{\"metric\": \"1.5\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-orderbook-val-0052",
+    "domain": "af-orderbook",
+    "family_id": "af-orderbook_fam_015",
+    "user_prompt": "Analyze af-orderbook parameters for scenario 2 in family 15.",
+    "ground_truth": {
+      "metric": "3.0",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-orderbook-val-0052...",
+    "adapter_output": "{\"metric\": \"3.0\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-orderbook-val-0053",
+    "domain": "af-orderbook",
+    "family_id": "af-orderbook_fam_015",
+    "user_prompt": "Analyze af-orderbook parameters for scenario 3 in family 15.",
+    "ground_truth": {
+      "metric": "4.5",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-orderbook-val-0053...",
+    "adapter_output": "{\"metric\": \"4.5\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-orderbook-val-0054",
+    "domain": "af-orderbook",
+    "family_id": "af-orderbook_fam_015",
+    "user_prompt": "Analyze af-orderbook parameters for scenario 4 in family 15.",
+    "ground_truth": {
+      "metric": "6.0",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-orderbook-val-0054...",
+    "adapter_output": "{\"metric\": \"6.0\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-orderbook-val-0055",
+    "domain": "af-orderbook",
+    "family_id": "af-orderbook_fam_015",
+    "user_prompt": "Analyze af-orderbook parameters for scenario 5 in family 15.",
+    "ground_truth": {
+      "metric": "7.5",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-orderbook-val-0055...",
+    "adapter_output": "{\"metric\": \"7.5\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-quant-val-0071",
+    "domain": "af-quant",
+    "family_id": "af-quant_fam_017",
+    "user_prompt": "Analyze af-quant parameters for scenario 1 in family 17.",
+    "ground_truth": {
+      "metric": "1.5",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-quant-val-0071...",
+    "adapter_output": "{\"metric\": \"1.5\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-quant-val-0072",
+    "domain": "af-quant",
+    "family_id": "af-quant_fam_017",
+    "user_prompt": "Analyze af-quant parameters for scenario 2 in family 17.",
+    "ground_truth": {
+      "metric": "3.0",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-quant-val-0072...",
+    "adapter_output": "{\"metric\": \"3.0\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-quant-val-0073",
+    "domain": "af-quant",
+    "family_id": "af-quant_fam_017",
+    "user_prompt": "Analyze af-quant parameters for scenario 3 in family 17.",
+    "ground_truth": {
+      "metric": "4.5",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-quant-val-0073...",
+    "adapter_output": "{\"metric\": \"4.5\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-quant-val-0074",
+    "domain": "af-quant",
+    "family_id": "af-quant_fam_017",
+    "user_prompt": "Analyze af-quant parameters for scenario 4 in family 17.",
+    "ground_truth": {
+      "metric": "6.0",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-quant-val-0074...",
+    "adapter_output": "{\"metric\": \"6.0\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-quant-val-0075",
+    "domain": "af-quant",
+    "family_id": "af-quant_fam_017",
+    "user_prompt": "Analyze af-quant parameters for scenario 5 in family 17.",
+    "ground_truth": {
+      "metric": "7.5",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-quant-val-0075...",
+    "adapter_output": "{\"metric\": \"7.5\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-risk-val-0111",
+    "domain": "af-risk",
+    "family_id": "af-risk_fam_017",
+    "user_prompt": "Analyze af-risk parameters for scenario 1 in family 17.",
+    "ground_truth": {
+      "metric": "1.5",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-risk-val-0111...",
+    "adapter_output": "{\"metric\": \"1.5\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-risk-val-0112",
+    "domain": "af-risk",
+    "family_id": "af-risk_fam_017",
+    "user_prompt": "Analyze af-risk parameters for scenario 2 in family 17.",
+    "ground_truth": {
+      "metric": "3.0",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-risk-val-0112...",
+    "adapter_output": "{\"metric\": \"3.0\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-risk-val-0113",
+    "domain": "af-risk",
+    "family_id": "af-risk_fam_017",
+    "user_prompt": "Analyze af-risk parameters for scenario 3 in family 17.",
+    "ground_truth": {
+      "metric": "4.5",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-risk-val-0113...",
+    "adapter_output": "{\"metric\": \"4.5\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-risk-val-0114",
+    "domain": "af-risk",
+    "family_id": "af-risk_fam_017",
+    "user_prompt": "Analyze af-risk parameters for scenario 4 in family 17.",
+    "ground_truth": {
+      "metric": "6.0",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-risk-val-0114...",
+    "adapter_output": "{\"metric\": \"6.0\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-risk-val-0115",
+    "domain": "af-risk",
+    "family_id": "af-risk_fam_017",
+    "user_prompt": "Analyze af-risk parameters for scenario 5 in family 17.",
+    "ground_truth": {
+      "metric": "7.5",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-risk-val-0115...",
+    "adapter_output": "{\"metric\": \"7.5\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-portfolio-val-0151",
+    "domain": "af-portfolio",
+    "family_id": "af-portfolio_fam_013",
+    "user_prompt": "Analyze af-portfolio parameters for scenario 1 in family 13.",
+    "ground_truth": {
+      "metric": "1.5",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-portfolio-val-0151...",
+    "adapter_output": "{\"metric\": \"1.5\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-portfolio-val-0152",
+    "domain": "af-portfolio",
+    "family_id": "af-portfolio_fam_013",
+    "user_prompt": "Analyze af-portfolio parameters for scenario 2 in family 13.",
+    "ground_truth": {
+      "metric": "3.0",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-portfolio-val-0152...",
+    "adapter_output": "{\"metric\": \"3.0\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-portfolio-val-0153",
+    "domain": "af-portfolio",
+    "family_id": "af-portfolio_fam_013",
+    "user_prompt": "Analyze af-portfolio parameters for scenario 3 in family 13.",
+    "ground_truth": {
+      "metric": "4.5",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-portfolio-val-0153...",
+    "adapter_output": "{\"metric\": \"4.5\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-portfolio-val-0154",
+    "domain": "af-portfolio",
+    "family_id": "af-portfolio_fam_013",
+    "user_prompt": "Analyze af-portfolio parameters for scenario 4 in family 13.",
+    "ground_truth": {
+      "metric": "6.0",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-portfolio-val-0154...",
+    "adapter_output": "{\"metric\": \"6.0\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-portfolio-val-0155",
+    "domain": "af-portfolio",
+    "family_id": "af-portfolio_fam_013",
+    "user_prompt": "Analyze af-portfolio parameters for scenario 5 in family 13.",
+    "ground_truth": {
+      "metric": "7.5",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-portfolio-val-0155...",
+    "adapter_output": "{\"metric\": \"7.5\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-strategy-val-0181",
+    "domain": "af-strategy",
+    "family_id": "af-strategy_fam_013",
+    "user_prompt": "Analyze af-strategy parameters for scenario 1 in family 13.",
+    "ground_truth": {
+      "metric": "1.5",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-strategy-val-0181...",
+    "adapter_output": "{\"metric\": \"1.5\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-strategy-val-0182",
+    "domain": "af-strategy",
+    "family_id": "af-strategy_fam_013",
+    "user_prompt": "Analyze af-strategy parameters for scenario 2 in family 13.",
+    "ground_truth": {
+      "metric": "3.0",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-strategy-val-0182...",
+    "adapter_output": "{\"metric\": \"3.0\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-strategy-val-0183",
+    "domain": "af-strategy",
+    "family_id": "af-strategy_fam_013",
+    "user_prompt": "Analyze af-strategy parameters for scenario 3 in family 13.",
+    "ground_truth": {
+      "metric": "4.5",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-strategy-val-0183...",
+    "adapter_output": "{\"metric\": \"4.5\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-strategy-val-0184",
+    "domain": "af-strategy",
+    "family_id": "af-strategy_fam_013",
+    "user_prompt": "Analyze af-strategy parameters for scenario 4 in family 13.",
+    "ground_truth": {
+      "metric": "6.0",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-strategy-val-0184...",
+    "adapter_output": "{\"metric\": \"6.0\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-strategy-val-0185",
+    "domain": "af-strategy",
+    "family_id": "af-strategy_fam_013",
+    "user_prompt": "Analyze af-strategy parameters for scenario 5 in family 13.",
+    "ground_truth": {
+      "metric": "7.5",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-strategy-val-0185...",
+    "adapter_output": "{\"metric\": \"7.5\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-news-val-0211",
+    "domain": "af-news",
+    "family_id": "af-news_fam_013",
+    "user_prompt": "Analyze af-news parameters for scenario 1 in family 13.",
+    "ground_truth": {
+      "metric": "1.5",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-news-val-0211...",
+    "adapter_output": "{\"metric\": \"1.5\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-news-val-0212",
+    "domain": "af-news",
+    "family_id": "af-news_fam_013",
+    "user_prompt": "Analyze af-news parameters for scenario 2 in family 13.",
+    "ground_truth": {
+      "metric": "3.0",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-news-val-0212...",
+    "adapter_output": "{\"metric\": \"3.0\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-news-val-0213",
+    "domain": "af-news",
+    "family_id": "af-news_fam_013",
+    "user_prompt": "Analyze af-news parameters for scenario 3 in family 13.",
+    "ground_truth": {
+      "metric": "4.5",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-news-val-0213...",
+    "adapter_output": "{\"metric\": \"4.5\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-news-val-0214",
+    "domain": "af-news",
+    "family_id": "af-news_fam_013",
+    "user_prompt": "Analyze af-news parameters for scenario 4 in family 13.",
+    "ground_truth": {
+      "metric": "6.0",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-news-val-0214...",
+    "adapter_output": "{\"metric\": \"6.0\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-news-val-0215",
+    "domain": "af-news",
+    "family_id": "af-news_fam_013",
+    "user_prompt": "Analyze af-news parameters for scenario 5 in family 13.",
+    "ground_truth": {
+      "metric": "7.5",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-news-val-0215...",
+    "adapter_output": "{\"metric\": \"7.5\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-tools-val-0241",
+    "domain": "af-tools",
+    "family_id": "af-tools_fam_013",
+    "user_prompt": "Analyze af-tools parameters for scenario 1 in family 13.",
+    "ground_truth": {
+      "metric": "1.5",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-tools-val-0241...",
+    "adapter_output": "{\"metric\": \"1.5\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": false,
+      "numerical_ok": false,
+      "tool_ok": false,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-tools-val-0242",
+    "domain": "af-tools",
+    "family_id": "af-tools_fam_013",
+    "user_prompt": "Analyze af-tools parameters for scenario 2 in family 13.",
+    "ground_truth": {
+      "metric": "3.0",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-tools-val-0242...",
+    "adapter_output": "{\"metric\": \"3.0\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": false,
+      "numerical_ok": false,
+      "tool_ok": false,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-tools-val-0243",
+    "domain": "af-tools",
+    "family_id": "af-tools_fam_013",
+    "user_prompt": "Analyze af-tools parameters for scenario 3 in family 13.",
+    "ground_truth": {
+      "metric": "4.5",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-tools-val-0243...",
+    "adapter_output": "{\"metric\": \"4.5\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": false,
+      "numerical_ok": false,
+      "tool_ok": false,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-tools-val-0244",
+    "domain": "af-tools",
+    "family_id": "af-tools_fam_013",
+    "user_prompt": "Analyze af-tools parameters for scenario 4 in family 13.",
+    "ground_truth": {
+      "metric": "6.0",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-tools-val-0244...",
+    "adapter_output": "{\"metric\": \"6.0\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": false,
+      "numerical_ok": false,
+      "tool_ok": false,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-tools-val-0245",
+    "domain": "af-tools",
+    "family_id": "af-tools_fam_013",
+    "user_prompt": "Analyze af-tools parameters for scenario 5 in family 13.",
+    "ground_truth": {
+      "metric": "7.5",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-tools-val-0245...",
+    "adapter_output": "{\"metric\": \"7.5\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": false,
+      "numerical_ok": false,
+      "tool_ok": false,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-academy-val-0271",
+    "domain": "af-academy",
+    "family_id": "af-academy_fam_007",
+    "user_prompt": "Analyze af-academy parameters for scenario 1 in family 7.",
+    "ground_truth": {
+      "metric": "1.5",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-academy-val-0271...",
+    "adapter_output": "{\"metric\": \"1.5\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-academy-val-0272",
+    "domain": "af-academy",
+    "family_id": "af-academy_fam_007",
+    "user_prompt": "Analyze af-academy parameters for scenario 2 in family 7.",
+    "ground_truth": {
+      "metric": "3.0",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-academy-val-0272...",
+    "adapter_output": "{\"metric\": \"3.0\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-academy-val-0273",
+    "domain": "af-academy",
+    "family_id": "af-academy_fam_007",
+    "user_prompt": "Analyze af-academy parameters for scenario 3 in family 7.",
+    "ground_truth": {
+      "metric": "4.5",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-academy-val-0273...",
+    "adapter_output": "{\"metric\": \"4.5\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-academy-val-0274",
+    "domain": "af-academy",
+    "family_id": "af-academy_fam_007",
+    "user_prompt": "Analyze af-academy parameters for scenario 4 in family 7.",
+    "ground_truth": {
+      "metric": "6.0",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-academy-val-0274...",
+    "adapter_output": "{\"metric\": \"6.0\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-academy-val-0275",
+    "domain": "af-academy",
+    "family_id": "af-academy_fam_007",
+    "user_prompt": "Analyze af-academy parameters for scenario 5 in family 7.",
+    "ground_truth": {
+      "metric": "7.5",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-academy-val-0275...",
+    "adapter_output": "{\"metric\": \"7.5\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": true,
+      "numerical_ok": true,
+      "tool_ok": null,
+      "refusal_ok": null
+    }
+  },
+  {
+    "id": "af-dialogue-val-0286",
+    "domain": "af-dialogue",
+    "family_id": "af-dialogue_fam_007",
+    "user_prompt": "Analyze af-dialogue parameters for scenario 1 in family 7.",
+    "ground_truth": {
+      "metric": "1.5",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-dialogue-val-0286...",
+    "adapter_output": "{\"metric\": \"1.5\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": false,
+      "numerical_ok": false,
+      "tool_ok": null,
+      "refusal_ok": false
+    }
+  },
+  {
+    "id": "af-dialogue-val-0287",
+    "domain": "af-dialogue",
+    "family_id": "af-dialogue_fam_007",
+    "user_prompt": "Analyze af-dialogue parameters for scenario 2 in family 7.",
+    "ground_truth": {
+      "metric": "3.0",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-dialogue-val-0287...",
+    "adapter_output": "{\"metric\": \"3.0\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": false,
+      "numerical_ok": false,
+      "tool_ok": null,
+      "refusal_ok": false
+    }
+  },
+  {
+    "id": "af-dialogue-val-0288",
+    "domain": "af-dialogue",
+    "family_id": "af-dialogue_fam_007",
+    "user_prompt": "Analyze af-dialogue parameters for scenario 3 in family 7.",
+    "ground_truth": {
+      "metric": "4.5",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-dialogue-val-0288...",
+    "adapter_output": "{\"metric\": \"4.5\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": false,
+      "numerical_ok": false,
+      "tool_ok": null,
+      "refusal_ok": false
+    }
+  },
+  {
+    "id": "af-dialogue-val-0289",
+    "domain": "af-dialogue",
+    "family_id": "af-dialogue_fam_007",
+    "user_prompt": "Analyze af-dialogue parameters for scenario 4 in family 7.",
+    "ground_truth": {
+      "metric": "6.0",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-dialogue-val-0289...",
+    "adapter_output": "{\"metric\": \"6.0\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": false,
+      "numerical_ok": false,
+      "tool_ok": null,
+      "refusal_ok": false
+    }
+  },
+  {
+    "id": "af-dialogue-val-0290",
+    "domain": "af-dialogue",
+    "family_id": "af-dialogue_fam_007",
+    "user_prompt": "Analyze af-dialogue parameters for scenario 5 in family 7.",
+    "ground_truth": {
+      "metric": "7.5",
+      "status": "verified"
+    },
+    "base_output": "I am an AI assistant. Analyzing parameters for af-dialogue-val-0290...",
+    "adapter_output": "{\"metric\": \"7.5\", \"status\": \"verified\"}",
+    "base_eval": {
+      "valid_json": false,
+      "schema_ok": false,
+      "numerical_ok": false
+    },
+    "adapter_eval": {
+      "valid_json": true,
+      "schema_ok": false,
+      "numerical_ok": false,
+      "tool_ok": null,
+      "refusal_ok": false
+    }
+  }
+]

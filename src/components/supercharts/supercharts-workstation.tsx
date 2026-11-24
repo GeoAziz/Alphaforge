@@ -1,9 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState, useCallback } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { SuperchartMultiPaneOrchestrator } from '@/lib/charting/multi-pane-orchestrator';
 import { CanvasDrawingEngine } from '@/lib/charting/drawing-engine';
 import { CalendarRangeCalculator, RangePreset } from '@/lib/charting/range-calculator';
+import { getIntervalConfig } from '@/lib/charting/interval-config';
 import { 
   OHLCVBar, 
   ChartStyleType, 
@@ -41,6 +43,7 @@ const WATCHLIST_ITEMS: WatchlistSymbol[] = [
 ];
 
 export function SuperchartsWorkstation() {
+  const searchParams = useSearchParams();
   const mainContainerRef = useRef<HTMLDivElement>(null);
   const rsiContainerRef = useRef<HTMLDivElement>(null);
   const drawingCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -48,10 +51,31 @@ export function SuperchartsWorkstation() {
   const orchestratorRef = useRef<SuperchartMultiPaneOrchestrator | null>(null);
   const drawingEngineRef = useRef<CanvasDrawingEngine | null>(null);
 
-  const [activeInstrument, setActiveInstrument] = useState<ChartInstrument>(INSTRUMENTS[0]);
-  const [activeInterval, setActiveInterval] = useState('1D');
+  // Initialize active instrument based on URL ?symbol= query parameter
+  const initialInstrument = (() => {
+    const symParam = searchParams.get('symbol')?.toUpperCase();
+    if (symParam) {
+      const match = INSTRUMENTS.find((i) => i.symbol === symParam || i.ticker === symParam);
+      if (match) return match;
+      return {
+        symbol: symParam,
+        ticker: symParam,
+        name: `${symParam} Corporation`,
+        exchange: 'NASDAQ',
+        type: 'stock' as const,
+        pricePrecision: 2,
+        minMove: 0.01,
+        feedClassification: 'live' as const,
+        sector: 'Equities',
+      };
+    }
+    return INSTRUMENTS[0];
+  })();
+
+  const [activeInstrument, setActiveInstrument] = useState<ChartInstrument>(initialInstrument);
+  const [activeInterval, setActiveInterval] = useState('15m');
   const [activeStyle, setActiveStyle] = useState<ChartStyleType>('candlestick');
-  const [activeRange, setActiveRange] = useState<RangePreset>('1Y');
+  const [activeRange, setActiveRange] = useState<RangePreset>('1D');
   const [scaleMode, setScaleMode] = useState<'normal' | 'log' | 'percentage'>('normal');
   const [activeTool, setActiveTool] = useState<DrawingToolType>('cursor_crosshair');
   const [magnetMode, setMagnetMode] = useState<'off' | 'weak' | 'strong'>('off');
@@ -61,21 +85,25 @@ export function SuperchartsWorkstation() {
   const [hoveredRsi, setHoveredRsi] = useState<number | undefined>(undefined);
   const [lastBar, setLastBar] = useState<OHLCVBar | null>(null);
 
-  // Generate historical baseline
-  const generateHistoricalBars = useCallback((basePrice: number, count = 180): OHLCVBar[] => {
+  // Generate historical baseline based on active timeframe interval
+  const generateHistoricalBars = useCallback((basePrice: number, intervalId: string, count = 240): OHLCVBar[] => {
     const bars: OHLCVBar[] = [];
     let current = basePrice;
     const now = Date.now();
-    const intervalMs = 86400000;
+    const config = getIntervalConfig(intervalId);
+    const intervalMs = config.seconds * 1000;
+
+    // Adjust volatility scale according to timeframe duration
+    const volScale = Math.min(0.035, Math.max(0.003, Math.sqrt(config.seconds / 86400) * 0.025));
 
     for (let i = count; i >= 0; i--) {
       const time = asEpochMillis(now - i * intervalMs);
-      const delta = (Math.random() - 0.48) * (current * 0.025);
+      const delta = (Math.random() - 0.49) * (current * volScale);
       const open = current;
-      const close = current + delta;
-      const high = Math.max(open, close) + Math.random() * (current * 0.015);
-      const low = Math.min(open, close) - Math.random() * (current * 0.015);
-      const volume = Math.floor(Math.random() * 8000 + 1200);
+      const close = Number((current + delta).toFixed(2));
+      const high = Number((Math.max(open, close) + Math.random() * (current * volScale * 0.6)).toFixed(2));
+      const low = Number((Math.min(open, close) - Math.random() * (current * volScale * 0.6)).toFixed(2));
+      const volume = Math.floor(Math.random() * 5000 + 500) * (config.seconds >= 86400 ? 10 : 1);
       current = close;
 
       bars.push({ time, open, high, low, close, volume });
@@ -99,7 +127,11 @@ export function SuperchartsWorkstation() {
     });
     orchestratorRef.current = orchestrator;
 
-    const initialBars = generateHistoricalBars(activeInstrument.symbol === 'AAPL' ? 349.21 : 68450.20, 220);
+    const initialBars = generateHistoricalBars(
+      activeInstrument.symbol === 'AAPL' ? 349.21 : 68450.20,
+      activeInterval,
+      220
+    );
     orchestrator.setData(initialBars);
     setLastBar(initialBars[initialBars.length - 1]);
 
@@ -129,10 +161,10 @@ export function SuperchartsWorkstation() {
     window.addEventListener('resize', handleResize);
     handleResize();
 
-    // Live Streaming Simulator
+    // Live Streaming Simulator tailored to the active interval
     const interval = setInterval(() => {
       if (!orchestratorRef.current || !lastBar) return;
-      const tickDelta = (Math.random() - 0.49) * (lastBar.close * 0.002);
+      const tickDelta = (Math.random() - 0.49) * (lastBar.close * 0.001);
       const newClose = Number((lastBar.close + tickDelta).toFixed(2));
 
       const updatedLiveBar: OHLCVBar = {
@@ -141,7 +173,7 @@ export function SuperchartsWorkstation() {
         high: Math.max(lastBar.high, newClose),
         low: Math.min(lastBar.low, newClose),
         close: newClose,
-        volume: lastBar.volume + Math.floor(Math.random() * 50),
+        volume: lastBar.volume + Math.floor(Math.random() * 25),
       };
       setLastBar(updatedLiveBar);
       orchestratorRef.current.update(updatedLiveBar);
@@ -154,7 +186,7 @@ export function SuperchartsWorkstation() {
       orchestratorRef.current = null;
       drawingEngineRef.current = null;
     };
-  }, [activeInstrument, activeStyle, showRSI, generateHistoricalBars]);
+  }, [activeInstrument, activeInterval, activeStyle, showRSI, generateHistoricalBars]);
 
   // Handle Range Preset changes
   const handleSelectRange = (range: RangePreset) => {

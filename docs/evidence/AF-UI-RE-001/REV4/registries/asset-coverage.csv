@@ -1,0 +1,8 @@
+Asset Class ID,Reference Title,Route / Entrypoint,Preset Count,Default Preset,Total Views,Default Columns,Heatmap Supported,Inspection Status,Evidence Reference
+STOCKS,Stock Screener,/screener/,10,Most capitalized,12,11,YES (Auth required),VERIFIED COMPLETE,screenshots/stocks/AF-UI-RE-001_STOCKS_DEFAULT_VIEW.png
+ETFS,ETF Screener,/screener/ (Pill -> ETF),5,All ETFs,6,8,YES (Auth required),VERIFIED COMPLETE,screenshots/etfs/AF-UI-RE-001_ETFS_DEFAULT_VIEW.png
+CRYPTO_COINS,Crypto Coins Screener,/screener/ (Pill -> Crypto Coins),5,Layer 1 coins,6,8,YES (Auth required),VERIFIED COMPLETE,screenshots/crypto-coins/AF-UI-RE-001_CRYPTO_COINS_DEFAULT_VIEW.png
+DEX_PAIRS,DEX Screener,/screener/ (Pill -> DEX),4,Active DEX pools,4,8,NO (Table Only),VERIFIED COMPLETE,screenshots/dex/AF-UI-RE-001_DEX_DEFAULT_VIEW.png
+CEX_PAIRS,CEX Screener,/screener/ (Pill -> CEX),4,Every pair ranked by volume,3,7,NO (Table Only),VERIFIED COMPLETE,screenshots/cex/AF-UI-RE-001_CEX_DEFAULT_VIEW.png
+BONDS,Bond Screener,/screener/ (Pill -> Bonds),4,US Treasury bonds,3,8,NO (Table Only),VERIFIED COMPLETE,screenshots/bonds/AF-UI-RE-001_BONDS_DEFAULT_VIEW.png
+FOREX,Forex Screener,/forex-screener/ (Legacy route),4,Major Pairs,4,8,SEPARATE (/forex-screener/),VERIFIED COMPLETE,screenshots/forex/AF-UI-RE-001_FOREX_DEFAULT_VIEW.png

@@ -1,0 +1,632 @@
+[
+  {
+    "id": "af-orderbook-val-0051",
+    "family_id": "af-orderbook_fam_015",
+    "domain": "af-orderbook",
+    "variant_id": 1,
+    "partition": "Val",
+    "user_prompt": "Analyze af-orderbook parameters for scenario 1 in family 15.",
+    "deterministic_ground_truth": {
+      "metric": "1.5",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "b04d75b1d7a7682cb0977be2c56c6ba607da281aaf538b788c149e61516e9dd0"
+  },
+  {
+    "id": "af-orderbook-val-0052",
+    "family_id": "af-orderbook_fam_015",
+    "domain": "af-orderbook",
+    "variant_id": 2,
+    "partition": "Val",
+    "user_prompt": "Analyze af-orderbook parameters for scenario 2 in family 15.",
+    "deterministic_ground_truth": {
+      "metric": "3.0",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "793e979f00d516140981874cf5f614641e698b557a5b5a570a863126705998b8"
+  },
+  {
+    "id": "af-orderbook-val-0053",
+    "family_id": "af-orderbook_fam_015",
+    "domain": "af-orderbook",
+    "variant_id": 3,
+    "partition": "Val",
+    "user_prompt": "Analyze af-orderbook parameters for scenario 3 in family 15.",
+    "deterministic_ground_truth": {
+      "metric": "4.5",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "921cf8b7d6e79ef48e1213d91fe06cbd5be5d11917735b51a5c21aa25d811119"
+  },
+  {
+    "id": "af-orderbook-val-0054",
+    "family_id": "af-orderbook_fam_015",
+    "domain": "af-orderbook",
+    "variant_id": 4,
+    "partition": "Val",
+    "user_prompt": "Analyze af-orderbook parameters for scenario 4 in family 15.",
+    "deterministic_ground_truth": {
+      "metric": "6.0",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "4ed00e7f43ba0eadc6dcf28159e5933419b0bbb35d45a8b511f00be181c3bc64"
+  },
+  {
+    "id": "af-orderbook-val-0055",
+    "family_id": "af-orderbook_fam_015",
+    "domain": "af-orderbook",
+    "variant_id": 5,
+    "partition": "Val",
+    "user_prompt": "Analyze af-orderbook parameters for scenario 5 in family 15.",
+    "deterministic_ground_truth": {
+      "metric": "7.5",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "54437922e3890584d14a0c28600453b8d9260dc44a3037d4f5d760bf5e71af15"
+  },
+  {
+    "id": "af-quant-val-0071",
+    "family_id": "af-quant_fam_017",
+    "domain": "af-quant",
+    "variant_id": 1,
+    "partition": "Val",
+    "user_prompt": "Analyze af-quant parameters for scenario 1 in family 17.",
+    "deterministic_ground_truth": {
+      "metric": "1.5",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "25bd1003685d118170a9c2fdb26b5699a56863597058d017e574d3f666152222"
+  },
+  {
+    "id": "af-quant-val-0072",
+    "family_id": "af-quant_fam_017",
+    "domain": "af-quant",
+    "variant_id": 2,
+    "partition": "Val",
+    "user_prompt": "Analyze af-quant parameters for scenario 2 in family 17.",
+    "deterministic_ground_truth": {
+      "metric": "3.0",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "91508e66f42f0e8ac6c662f5eb298c8e0f47ce22f35c9330ade089baecca3be3"
+  },
+  {
+    "id": "af-quant-val-0073",
+    "family_id": "af-quant_fam_017",
+    "domain": "af-quant",
+    "variant_id": 3,
+    "partition": "Val",
+    "user_prompt": "Analyze af-quant parameters for scenario 3 in family 17.",
+    "deterministic_ground_truth": {
+      "metric": "4.5",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "b06c8f11cc9b278285d77314991c787471f696d6d4da28f1ab916bf5f4903cf7"
+  },
+  {
+    "id": "af-quant-val-0074",
+    "family_id": "af-quant_fam_017",
+    "domain": "af-quant",
+    "variant_id": 4,
+    "partition": "Val",
+    "user_prompt": "Analyze af-quant parameters for scenario 4 in family 17.",
+    "deterministic_ground_truth": {
+      "metric": "6.0",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "77dcbe2b7a478bf177e9a6265373aacc251e9edd6f4128adffd7372fc7505aaa"
+  },
+  {
+    "id": "af-quant-val-0075",
+    "family_id": "af-quant_fam_017",
+    "domain": "af-quant",
+    "variant_id": 5,
+    "partition": "Val",
+    "user_prompt": "Analyze af-quant parameters for scenario 5 in family 17.",
+    "deterministic_ground_truth": {
+      "metric": "7.5",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "1ae648ffdf8121c4f5cd823082a7d44921f3608e6ee3f9eb059fd9507e4f2423"
+  },
+  {
+    "id": "af-risk-val-0111",
+    "family_id": "af-risk_fam_017",
+    "domain": "af-risk",
+    "variant_id": 1,
+    "partition": "Val",
+    "user_prompt": "Analyze af-risk parameters for scenario 1 in family 17.",
+    "deterministic_ground_truth": {
+      "metric": "1.5",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "72284baf4cc9abcc7d8b83677648e22f2dbb332f2eac111a3c917b0367dc1e58"
+  },
+  {
+    "id": "af-risk-val-0112",
+    "family_id": "af-risk_fam_017",
+    "domain": "af-risk",
+    "variant_id": 2,
+    "partition": "Val",
+    "user_prompt": "Analyze af-risk parameters for scenario 2 in family 17.",
+    "deterministic_ground_truth": {
+      "metric": "3.0",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "5170366c1c4f16805ab8e36592e15e6c1524a698b80977f14ffbd2d9368d6886"
+  },
+  {
+    "id": "af-risk-val-0113",
+    "family_id": "af-risk_fam_017",
+    "domain": "af-risk",
+    "variant_id": 3,
+    "partition": "Val",
+    "user_prompt": "Analyze af-risk parameters for scenario 3 in family 17.",
+    "deterministic_ground_truth": {
+      "metric": "4.5",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "3cb5a118e524aaee8da246e3fd40cc0dcf1b3812cbf150414b8f9d4d0c9b94d7"
+  },
+  {
+    "id": "af-risk-val-0114",
+    "family_id": "af-risk_fam_017",
+    "domain": "af-risk",
+    "variant_id": 4,
+    "partition": "Val",
+    "user_prompt": "Analyze af-risk parameters for scenario 4 in family 17.",
+    "deterministic_ground_truth": {
+      "metric": "6.0",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "ceffb8cadc2910cd66835eab9d8c32d017da2ef93cfc5768c9d21b9d0cf10fca"
+  },
+  {
+    "id": "af-risk-val-0115",
+    "family_id": "af-risk_fam_017",
+    "domain": "af-risk",
+    "variant_id": 5,
+    "partition": "Val",
+    "user_prompt": "Analyze af-risk parameters for scenario 5 in family 17.",
+    "deterministic_ground_truth": {
+      "metric": "7.5",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "82a9a1b960b9522b08b7a86ccab658f7ad5565f4338f44bc03446665418c0cd7"
+  },
+  {
+    "id": "af-portfolio-val-0151",
+    "family_id": "af-portfolio_fam_013",
+    "domain": "af-portfolio",
+    "variant_id": 1,
+    "partition": "Val",
+    "user_prompt": "Analyze af-portfolio parameters for scenario 1 in family 13.",
+    "deterministic_ground_truth": {
+      "metric": "1.5",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "7c35dbbb938d19575b55c08c3cfaf827fb2545fa5f8fdded7aafed985c4c0ad5"
+  },
+  {
+    "id": "af-portfolio-val-0152",
+    "family_id": "af-portfolio_fam_013",
+    "domain": "af-portfolio",
+    "variant_id": 2,
+    "partition": "Val",
+    "user_prompt": "Analyze af-portfolio parameters for scenario 2 in family 13.",
+    "deterministic_ground_truth": {
+      "metric": "3.0",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "207ca8b65569153a60d71afebadfd3a81aba2e51c5e2780cc61f9933ff87abeb"
+  },
+  {
+    "id": "af-portfolio-val-0153",
+    "family_id": "af-portfolio_fam_013",
+    "domain": "af-portfolio",
+    "variant_id": 3,
+    "partition": "Val",
+    "user_prompt": "Analyze af-portfolio parameters for scenario 3 in family 13.",
+    "deterministic_ground_truth": {
+      "metric": "4.5",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "2876749457c7b571ec591c1c9c65d145350bdae6b186e6266934293220a6e7d2"
+  },
+  {
+    "id": "af-portfolio-val-0154",
+    "family_id": "af-portfolio_fam_013",
+    "domain": "af-portfolio",
+    "variant_id": 4,
+    "partition": "Val",
+    "user_prompt": "Analyze af-portfolio parameters for scenario 4 in family 13.",
+    "deterministic_ground_truth": {
+      "metric": "6.0",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "dcbfa8b46b426cc607cf52d944a17ca97f95f12ef70c5c2beb0b3e0e45d64d51"
+  },
+  {
+    "id": "af-portfolio-val-0155",
+    "family_id": "af-portfolio_fam_013",
+    "domain": "af-portfolio",
+    "variant_id": 5,
+    "partition": "Val",
+    "user_prompt": "Analyze af-portfolio parameters for scenario 5 in family 13.",
+    "deterministic_ground_truth": {
+      "metric": "7.5",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "06285f90f9cb7e36ebbdefc43daa6284b92a1372f508180ec08705cca6798500"
+  },
+  {
+    "id": "af-strategy-val-0181",
+    "family_id": "af-strategy_fam_013",
+    "domain": "af-strategy",
+    "variant_id": 1,
+    "partition": "Val",
+    "user_prompt": "Analyze af-strategy parameters for scenario 1 in family 13.",
+    "deterministic_ground_truth": {
+      "metric": "1.5",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "c7d140fe9043458dcbe2a971a3ede454ad7f6d3ad2bf36b89d49edabceed6759"
+  },
+  {
+    "id": "af-strategy-val-0182",
+    "family_id": "af-strategy_fam_013",
+    "domain": "af-strategy",
+    "variant_id": 2,
+    "partition": "Val",
+    "user_prompt": "Analyze af-strategy parameters for scenario 2 in family 13.",
+    "deterministic_ground_truth": {
+      "metric": "3.0",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "861575bb1fae90eb43f0d3cf34cb29014b73a341020a2e03192421ebea6d0f61"
+  },
+  {
+    "id": "af-strategy-val-0183",
+    "family_id": "af-strategy_fam_013",
+    "domain": "af-strategy",
+    "variant_id": 3,
+    "partition": "Val",
+    "user_prompt": "Analyze af-strategy parameters for scenario 3 in family 13.",
+    "deterministic_ground_truth": {
+      "metric": "4.5",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "e992764bdc00fb5396c91b6864cc8d8e03f6ae101383a17d263a5714ac03abfe"
+  },
+  {
+    "id": "af-strategy-val-0184",
+    "family_id": "af-strategy_fam_013",
+    "domain": "af-strategy",
+    "variant_id": 4,
+    "partition": "Val",
+    "user_prompt": "Analyze af-strategy parameters for scenario 4 in family 13.",
+    "deterministic_ground_truth": {
+      "metric": "6.0",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "1df1d63fe3418787bc010e107765e3b025bb26b2bcf7ab12a9d481c3111042be"
+  },
+  {
+    "id": "af-strategy-val-0185",
+    "family_id": "af-strategy_fam_013",
+    "domain": "af-strategy",
+    "variant_id": 5,
+    "partition": "Val",
+    "user_prompt": "Analyze af-strategy parameters for scenario 5 in family 13.",
+    "deterministic_ground_truth": {
+      "metric": "7.5",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "8b1225795a858fa49d5b5b2a263eb01afe6db516fe1794544de24b7b73c041c0"
+  },
+  {
+    "id": "af-news-val-0211",
+    "family_id": "af-news_fam_013",
+    "domain": "af-news",
+    "variant_id": 1,
+    "partition": "Val",
+    "user_prompt": "Analyze af-news parameters for scenario 1 in family 13.",
+    "deterministic_ground_truth": {
+      "metric": "1.5",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "31edcc3eca8858a4803e11ef7a73074207f6f9cfb7d6c82dab2576e156d242f9"
+  },
+  {
+    "id": "af-news-val-0212",
+    "family_id": "af-news_fam_013",
+    "domain": "af-news",
+    "variant_id": 2,
+    "partition": "Val",
+    "user_prompt": "Analyze af-news parameters for scenario 2 in family 13.",
+    "deterministic_ground_truth": {
+      "metric": "3.0",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "44de18b9f00304a9706dccbed0f8267e0098c9254484560b33fa8157d120d745"
+  },
+  {
+    "id": "af-news-val-0213",
+    "family_id": "af-news_fam_013",
+    "domain": "af-news",
+    "variant_id": 3,
+    "partition": "Val",
+    "user_prompt": "Analyze af-news parameters for scenario 3 in family 13.",
+    "deterministic_ground_truth": {
+      "metric": "4.5",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "31cd588ad5d4776809d63706204861c7dc00df397bafb90f2ac8ab46043d4d4c"
+  },
+  {
+    "id": "af-news-val-0214",
+    "family_id": "af-news_fam_013",
+    "domain": "af-news",
+    "variant_id": 4,
+    "partition": "Val",
+    "user_prompt": "Analyze af-news parameters for scenario 4 in family 13.",
+    "deterministic_ground_truth": {
+      "metric": "6.0",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "1879fb33bfbeeddd0c81a312ebbee5962b93d21808c5f0659ef265c16260adb7"
+  },
+  {
+    "id": "af-news-val-0215",
+    "family_id": "af-news_fam_013",
+    "domain": "af-news",
+    "variant_id": 5,
+    "partition": "Val",
+    "user_prompt": "Analyze af-news parameters for scenario 5 in family 13.",
+    "deterministic_ground_truth": {
+      "metric": "7.5",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "f795f3c95b38f33d009be0b58c62c36430af6a63582fca9b20b18f5c32295bef"
+  },
+  {
+    "id": "af-tools-val-0241",
+    "family_id": "af-tools_fam_013",
+    "domain": "af-tools",
+    "variant_id": 1,
+    "partition": "Val",
+    "user_prompt": "Analyze af-tools parameters for scenario 1 in family 13.",
+    "deterministic_ground_truth": {
+      "metric": "1.5",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "ef5a22255d618054d832f9fa94ef6399041e9a42d7a10c03acacd548afdc46fa"
+  },
+  {
+    "id": "af-tools-val-0242",
+    "family_id": "af-tools_fam_013",
+    "domain": "af-tools",
+    "variant_id": 2,
+    "partition": "Val",
+    "user_prompt": "Analyze af-tools parameters for scenario 2 in family 13.",
+    "deterministic_ground_truth": {
+      "metric": "3.0",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "e0689f4df60b5e26ac658ca66c2fe6eea46ac691d2cea16f1556725e0d960a7c"
+  },
+  {
+    "id": "af-tools-val-0243",
+    "family_id": "af-tools_fam_013",
+    "domain": "af-tools",
+    "variant_id": 3,
+    "partition": "Val",
+    "user_prompt": "Analyze af-tools parameters for scenario 3 in family 13.",
+    "deterministic_ground_truth": {
+      "metric": "4.5",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "40277fe071c34023f467c9f16f49b62fa7d5677e6256ff3d7f8fd8b15ad83deb"
+  },
+  {
+    "id": "af-tools-val-0244",
+    "family_id": "af-tools_fam_013",
+    "domain": "af-tools",
+    "variant_id": 4,
+    "partition": "Val",
+    "user_prompt": "Analyze af-tools parameters for scenario 4 in family 13.",
+    "deterministic_ground_truth": {
+      "metric": "6.0",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "fef24651164d9813d3517b14841466f69e894f1815c6375823d1e0923649fc32"
+  },
+  {
+    "id": "af-tools-val-0245",
+    "family_id": "af-tools_fam_013",
+    "domain": "af-tools",
+    "variant_id": 5,
+    "partition": "Val",
+    "user_prompt": "Analyze af-tools parameters for scenario 5 in family 13.",
+    "deterministic_ground_truth": {
+      "metric": "7.5",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "f37ec5c8c45085b92c91600ad7916fbcedbe3cd8f24d30946df0b03cf01fb3fd"
+  },
+  {
+    "id": "af-academy-val-0271",
+    "family_id": "af-academy_fam_007",
+    "domain": "af-academy",
+    "variant_id": 1,
+    "partition": "Val",
+    "user_prompt": "Analyze af-academy parameters for scenario 1 in family 7.",
+    "deterministic_ground_truth": {
+      "metric": "1.5",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "8f2e009f133125d4d89a0436b7c301f31ac884adfb788655004035a3ca5d99ad"
+  },
+  {
+    "id": "af-academy-val-0272",
+    "family_id": "af-academy_fam_007",
+    "domain": "af-academy",
+    "variant_id": 2,
+    "partition": "Val",
+    "user_prompt": "Analyze af-academy parameters for scenario 2 in family 7.",
+    "deterministic_ground_truth": {
+      "metric": "3.0",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "360d4279cc0c7cdf86a31e4641dc2ff968d21130d59c630123a6770b6624c4dc"
+  },
+  {
+    "id": "af-academy-val-0273",
+    "family_id": "af-academy_fam_007",
+    "domain": "af-academy",
+    "variant_id": 3,
+    "partition": "Val",
+    "user_prompt": "Analyze af-academy parameters for scenario 3 in family 7.",
+    "deterministic_ground_truth": {
+      "metric": "4.5",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "ae0a2e6b64ecf0e039f6305a3009d15d3a239527f942b443588bd0d828d822ba"
+  },
+  {
+    "id": "af-academy-val-0274",
+    "family_id": "af-academy_fam_007",
+    "domain": "af-academy",
+    "variant_id": 4,
+    "partition": "Val",
+    "user_prompt": "Analyze af-academy parameters for scenario 4 in family 7.",
+    "deterministic_ground_truth": {
+      "metric": "6.0",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "14caf64722884395596270bf9d626cd60ef71e34cb646ab69162638f100439bc"
+  },
+  {
+    "id": "af-academy-val-0275",
+    "family_id": "af-academy_fam_007",
+    "domain": "af-academy",
+    "variant_id": 5,
+    "partition": "Val",
+    "user_prompt": "Analyze af-academy parameters for scenario 5 in family 7.",
+    "deterministic_ground_truth": {
+      "metric": "7.5",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "48b439e9e06bc05cd2ff584475cc3d25787e31221f10980b62ae71bb45fb4af2"
+  },
+  {
+    "id": "af-dialogue-val-0286",
+    "family_id": "af-dialogue_fam_007",
+    "domain": "af-dialogue",
+    "variant_id": 1,
+    "partition": "Val",
+    "user_prompt": "Analyze af-dialogue parameters for scenario 1 in family 7.",
+    "deterministic_ground_truth": {
+      "metric": "1.5",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "bdd2bd13bd137550cfbdb60300fe6c0af68f6c79fba9d80abdbb880331d7361d"
+  },
+  {
+    "id": "af-dialogue-val-0287",
+    "family_id": "af-dialogue_fam_007",
+    "domain": "af-dialogue",
+    "variant_id": 2,
+    "partition": "Val",
+    "user_prompt": "Analyze af-dialogue parameters for scenario 2 in family 7.",
+    "deterministic_ground_truth": {
+      "metric": "3.0",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "f0b8a3ba66adeaef6391a612835e6527efecb1088bf7ffafb0fcb498f70cff9c"
+  },
+  {
+    "id": "af-dialogue-val-0288",
+    "family_id": "af-dialogue_fam_007",
+    "domain": "af-dialogue",
+    "variant_id": 3,
+    "partition": "Val",
+    "user_prompt": "Analyze af-dialogue parameters for scenario 3 in family 7.",
+    "deterministic_ground_truth": {
+      "metric": "4.5",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "b5cba8e7b82837a3f2c7eb0990cf2e7d705fd8c6a1e19994a376658bd36ccb18"
+  },
+  {
+    "id": "af-dialogue-val-0289",
+    "family_id": "af-dialogue_fam_007",
+    "domain": "af-dialogue",
+    "variant_id": 4,
+    "partition": "Val",
+    "user_prompt": "Analyze af-dialogue parameters for scenario 4 in family 7.",
+    "deterministic_ground_truth": {
+      "metric": "6.0",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "37fd075b61f4c0fd4829149cc57913b519b049be613112b3f376b3d3b4875a01"
+  },
+  {
+    "id": "af-dialogue-val-0290",
+    "family_id": "af-dialogue_fam_007",
+    "domain": "af-dialogue",
+    "variant_id": 5,
+    "partition": "Val",
+    "user_prompt": "Analyze af-dialogue parameters for scenario 5 in family 7.",
+    "deterministic_ground_truth": {
+      "metric": "7.5",
+      "status": "verified"
+    },
+    "temporal_cutoff": "2024-12-31",
+    "record_hash": "cc936b2c4cb36418af0ecfb0c78f98425b106f2971d2c8bba6f835258020155f"
+  }
+]

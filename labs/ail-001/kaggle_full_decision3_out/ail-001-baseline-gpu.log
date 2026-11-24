@@ -1,0 +1,71 @@
+[{"stream_name":"stderr","time":7.195515543,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.195548667,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.195566096,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.195570375,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.757386028,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.757413658,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.757418317,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.7574218980000005,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":8.876061254,"data":"Python Version: 3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]\n"}
+,{"stream_name":"stderr","time":43.121176908,"data":"Note: Environment variable`HF_TOKEN` is set and is the current active token independently from the token you've just configured.\n"}
+,{"stream_name":"stderr","time":43.121226357,"data":"\n"}
+,{"stream_name":"stderr","time":43.121233005,"data":"Note: Environment variable`HF_TOKEN` is set and is the current active token independently from the token you've just configured.\n"}
+,{"stream_name":"stdout","time":43.122205065,"data":"CUDA Available: True\n"}
+,{"stream_name":"stdout","time":43.122232461,"data":"Device: Tesla T4\n"}
+,{"stream_name":"stdout","time":43.29477293,"data":"Materialized labs/ail-001/data_expanded/af_fincorpus_expanded_dev.jsonl (231780 bytes)\n"}
+,{"stream_name":"stdout","time":43.29480987,"data":"Materialized labs/ail-001/data_expanded/af_fincorpus_expanded_val.jsonl (116070 bytes)\n"}
+,{"stream_name":"stdout","time":157.576302265,"data":"Model loaded from a09a35458c702b33eeacc393d103063234e8bc28. VRAM: 5559.97 MB\n"}
+,{"stream_name":"stdout","time":158.283179094,"data":"Attached Fresh LoRA Adapter. Trainable Parameters: 40,370,176\n"}
+,{"stream_name":"stdout","time":158.874784145,"data":"Prepared 600 training samples (7200 total supervised target tokens).\n"}
+,{"stream_name":"stdout","time":158.874819352,"data":"Prepared 50 selection val samples, 250 untouched val samples.\n"}
+,{"stream_name":"stdout","time":159.075353483,"data":"Declared Optimization Configuration: 3 epochs, 300 micro-batches/epoch, 30 full windows/epoch, 90 total steps.\n"}
+,{"stream_name":"stdout","time":159.075396658,"data":"=== Epoch 1/3 ===\n"}
+,{"stream_name":"stdout","time":279.272264395,"data":"  Step 10/90 | Train Loss: 0.4241 | LR: 2.00e-04\n"}
+,{"stream_name":"stdout","time":402.124737045,"data":"  Step 20/90 | Train Loss: 0.1008 | LR: 1.93e-04\n"}
+,{"stream_name":"stdout","time":525.053457597,"data":"  Step 30/90 | Train Loss: 0.0017 | LR: 1.71e-04\n"}
+,{"stream_name":"stdout","time":534.502104027,"data":"  [Eval @ Step 30] Selection Val Loss: 0.0004 (Best: inf)\n"}
+,{"stream_name":"stdout","time":534.502144536,"data":"  ⭐ New best checkpoint! Saving to output/adapter_decision3_final...\n"}
+,{"stream_name":"stdout","time":535.57879982,"data":"=== Epoch 2/3 ===\n"}
+,{"stream_name":"stdout","time":658.036395887,"data":"  Step 40/90 | Train Loss: 0.0001 | LR: 1.40e-04\n"}
+,{"stream_name":"stdout","time":780.191898543,"data":"  Step 50/90 | Train Loss: 0.0001 | LR: 1.02e-04\n"}
+,{"stream_name":"stdout","time":902.095425288,"data":"  Step 60/90 | Train Loss: 0.0001 | LR: 6.40e-05\n"}
+,{"stream_name":"stdout","time":911.495750671,"data":"  [Eval @ Step 60] Selection Val Loss: 0.0001 (Best: 0.0004)\n"}
+,{"stream_name":"stdout","time":911.49580452,"data":"  ⭐ New best checkpoint! Saving to output/adapter_decision3_final...\n"}
+,{"stream_name":"stdout","time":912.42361032,"data":"=== Epoch 3/3 ===\n"}
+,{"stream_name":"stdout","time":1034.866639729,"data":"  Step 70/90 | Train Loss: 0.0001 | LR: 3.14e-05\n"}
+,{"stream_name":"stdout","time":1157.185447693,"data":"  Step 80/90 | Train Loss: 0.0001 | LR: 8.96e-06\n"}
+,{"stream_name":"stdout","time":1279.135224527,"data":"  Step 90/90 | Train Loss: 0.0001 | LR: 7.52e-08\n"}
+,{"stream_name":"stdout","time":1288.519559394,"data":"  [Eval @ Step 90] Selection Val Loss: 0.0001 (Best: 0.0001)\n"}
+,{"stream_name":"stdout","time":1288.519621111,"data":"  ⭐ New best checkpoint! Saving to output/adapter_decision3_final...\n"}
+,{"stream_name":"stdout","time":1289.249193179,"data":"Full optimization complete. Total optimizer steps: 90\n"}
+,{"stream_name":"stdout","time":1289.769863217,"data":"Exported Adapter Safetensors SHA-256: b62b9b55487d99fda21ccad9d8bf7136695a4266ef1c4106d8f4e40989072186\n"}
+,{"stream_name":"stdout","time":1342.712777778,"data":"Untouched 250 Validation Loss: 0.0001\n"}
+,{"stream_name":"stdout","time":1342.744123559,"data":"DECISION 3 FULL TRAINING RECEIPT:\n"}
+,{"stream_name":"stdout","time":1342.744151721,"data":"{\n"}
+,{"stream_name":"stdout","time":1342.744157721,"data":"  \"experiment_id\": \"EXP-AIL001-QLORA-DECISION3-REMEDIATED\",\n"}
+,{"stream_name":"stdout","time":1342.744163905,"data":"  \"execution_mode\": \"FULL_TRAINING_REMEDIATED\",\n"}
+,{"stream_name":"stdout","time":1342.744169032,"data":"  \"base_model\": \"Qwen/Qwen2.5-7B-Instruct\",\n"}
+,{"stream_name":"stdout","time":1342.744173969,"data":"  \"model_revision\": \"a09a35458c702b33eeacc393d103063234e8bc28\",\n"}
+,{"stream_name":"stdout","time":1342.744178542,"data":"  \"train_samples\": 600,\n"}
+,{"stream_name":"stdout","time":1342.744182615,"data":"  \"val_selection_samples\": 50,\n"}
+,{"stream_name":"stdout","time":1342.744187358,"data":"  \"val_untouched_samples\": 250,\n"}
+,{"stream_name":"stdout","time":1342.744192069,"data":"  \"total_supervised_tokens\": 7200,\n"}
+,{"stream_name":"stdout","time":1342.74419598,"data":"  \"epochs\": 3,\n"}
+,{"stream_name":"stdout","time":1342.744200097,"data":"  \"micro_batch_size\": 2,\n"}
+,{"stream_name":"stdout","time":1342.744204244,"data":"  \"gradient_accumulation_steps\": 10,\n"}
+,{"stream_name":"stdout","time":1342.744208405,"data":"  \"effective_batch_size\": 20,\n"}
+,{"stream_name":"stdout","time":1342.744212616,"data":"  \"total_optimizer_steps\": 90,\n"}
+,{"stream_name":"stdout","time":1342.744216667,"data":"  \"best_selection_val_loss\": 9.533132382784971e-05,\n"}
+,{"stream_name":"stdout","time":1342.744221576,"data":"  \"untouched_validation_loss\": 8.765076646523085e-05,\n"}
+,{"stream_name":"stdout","time":1342.744226262,"data":"  \"adapter_sha256\": \"b62b9b55487d99fda21ccad9d8bf7136695a4266ef1c4106d8f4e40989072186\",\n"}
+,{"stream_name":"stdout","time":1342.744230803,"data":"  \"status\": \"COMPLETED_VERIFIED\"\n"}
+,{"stream_name":"stdout","time":1342.744235408,"data":"}\n"}
+,{"stream_name":"stderr","time":1348.173471824,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1348.173516146,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1348.322705841,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1348.322765741,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1349.047018044,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1349.148678887,"data":"[NbConvertApp] Writing 626712 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1351.610779018,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1352.348441851,"data":"[NbConvertApp] Writing 2614013 bytes to __results__.html\n"}
+]

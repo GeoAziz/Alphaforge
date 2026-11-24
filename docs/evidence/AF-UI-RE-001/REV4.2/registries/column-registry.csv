@@ -1,0 +1,72 @@
+Canonical Column ID,Exact Visible Header,Metric Category,Text Alignment,Default Width (px),Sticky Horizontally?,Formatting Type,Tooltip Description,Verification Classification,Compatible Asset Classes
+COL-SYM,Symbol,Descriptive,left,250,"YES (left: 0, z: 2)",text,"Ticker symbol, company logo, and official legal entity name",OBSERVED,ALL
+COL-SECTOR,Sector,Descriptive,left,160,NO,text,Macro economic industrial sector classification,OBSERVED,STOCKS
+COL-ROA,Return on Assets %,Financials,right,105,NO,percent,Net income divided by total assets (TTM),OBSERVED,STOCKS
+COL-ROE,Return on Equity %,Financials,right,105,NO,percent,Net income divided by shareholders equity (TTM),OBSERVED,STOCKS
+COL-PRICE,Price,Market,right,110,NO,currency,Last consolidated traded market price,OBSERVED,ALL
+COL-CHG,Chg %,Market,right,100,NO,percent,Percentage change from prior official close,OBSERVED,ALL
+COL-VOL,Vol,Market,right,110,NO,compact_number,Cumulative session consolidated share trading volume,OBSERVED,ALL
+COL-RELVOL,Rel Vol,Market,right,100,NO,number,Ratio of intraday volume to 30-day average volume at this time,OBSERVED,"STOCKS, ETFS"
+COL-VOLAT1W,Volatility 1W,Market,right,100,NO,percent,1-Week annualized historical price volatility,OBSERVED,"STOCKS, FOREX"
+COL-VOLAT1M,Volatility 1M,Market,right,100,NO,percent,1-Month annualized historical price volatility,OBSERVED,"STOCKS, FOREX"
+COL-BETA1Y,Beta 1Y,Market,right,85,NO,number,1-Year sensitivity beta coefficient against market benchmark,OBSERVED,STOCKS
+COL-RATING,Analyst Rating,Market,left,140,NO,badge,"Consensus analyst rating: Strong Buy, Buy, Hold, Sell",OBSERVED,STOCKS
+COL-MKTCAP,Mkt Cap,Valuation,right,130,NO,compact_currency,Total market value of equity shares outstanding,OBSERVED,"STOCKS, CRYPTO_COINS"
+COL-PE,P/E,Valuation,right,90,NO,number,Trailing twelve months Price to Earnings ratio,OBSERVED,STOCKS
+COL-PEFWD,Forward P/E,Valuation,right,100,NO,number,Price divided by consensus forward 12-month EPS estimate,OBSERVED,STOCKS
+COL-PEG,PEG Ratio,Valuation,right,95,NO,number,P/E ratio divided by projected earnings growth rate,OBSERVED,STOCKS
+COL-PS,P/S (TTM),Valuation,right,95,NO,number,Price to Sales ratio over trailing 12 months,OBSERVED,STOCKS
+COL-PB,P/B,Valuation,right,90,NO,number,Price to Book value per share ratio,OBSERVED,STOCKS
+COL-COUPON,Coupon %,Bonds,right,90,NO,percent,Annual interest payment rate on bond principal,OBSERVED,BONDS
+COL-PERF1W,1W %,Performance,right,90,NO,percent,1-Week rolling total price performance,OBSERVED,ALL
+COL-PERF1M,1M %,Performance,right,90,NO,percent,1-Month rolling total price performance,OBSERVED,ALL
+COL-PERF3M,3M %,Performance,right,90,NO,percent,3-Month rolling total price performance,OBSERVED,ALL
+COL-PERF6M,6M %,Performance,right,90,NO,percent,6-Month rolling total price performance,OBSERVED,ALL
+COL-PERFYTD,YTD %,Performance,right,90,NO,percent,Year-to-date total price performance,OBSERVED,ALL
+COL-PERF1Y,1Y %,Performance,right,90,NO,percent,1-Year rolling total price performance,OBSERVED,ALL
+COL-PERF5Y,5Y %,Performance,right,90,NO,percent,5-Year rolling total price performance,OBSERVED,ALL
+COL-RSI14,RSI (14),Technicals,right,90,NO,number,14-period Relative Strength Index,OBSERVED,"STOCKS, ETFS, CRYPTO, FOREX"
+COL-SMA50,SMA 50,Technicals,right,100,NO,currency,50-period Simple Moving Average price,OBSERVED,"STOCKS, ETFS, CRYPTO"
+COL-SMA200,SMA 200,Technicals,right,100,NO,currency,200-period Simple Moving Average price,OBSERVED,"STOCKS, ETFS, CRYPTO"
+COL-HIGH52W,52W High,Technicals,right,110,NO,currency,Highest trade price recorded over past 52 weeks,OBSERVED,"STOCKS, ETFS"
+COL-LOW52W,52W Low,Technicals,right,110,NO,currency,Lowest trade price recorded over past 52 weeks,OBSERVED,"STOCKS, ETFS"
+COL-EPS,EPS dil TTM,Financials,right,110,NO,currency,Diluted Earnings Per Share for trailing 12 months,OBSERVED,STOCKS
+COL-EPSGROWTH,EPS growth YoY,Financials,right,130,NO,percent,YoY EPS growth rate over previous 12-month period,OBSERVED,STOCKS
+COL-REV,Revenue,Financials,right,120,NO,compact_currency,Total consolidated revenue trailing twelve months,OBSERVED,STOCKS
+COL-REVGROWTH,Revenue Growth YoY,Financials,right,130,NO,percent,YoY Revenue growth rate over previous 12-month period,OBSERVED,STOCKS
+COL-GROSSPROF,Gross Profit,Financials,right,120,NO,compact_currency,Revenue minus Cost of Goods Sold,OBSERVED,STOCKS
+COL-OPINC,Operating Income,Financials,right,120,NO,compact_currency,Earnings before interest and taxes (EBIT),OBSERVED,STOCKS
+COL-NETINC,Net Income,Financials,right,120,NO,compact_currency,Consolidated net profit attributable to shareholders,OBSERVED,STOCKS
+COL-EBITDA,EBITDA,Financials,right,120,NO,compact_currency,"Earnings before interest, taxes, depreciation, and amortization",OBSERVED,STOCKS
+COL-GROSSMARG,Gross Margin %,Financials,right,110,NO,percent,Gross profit divided by revenue,OBSERVED,STOCKS
+COL-OPMARG,Operating Margin %,Financials,right,110,NO,percent,Operating income divided by revenue,OBSERVED,STOCKS
+COL-NETMARG,Net Margin %,Financials,right,110,NO,percent,Net income divided by revenue,OBSERVED,STOCKS
+COL-ASSETS,Total Assets,Balance Sheet,right,120,NO,compact_currency,Sum of all current and non-current balance sheet assets,OBSERVED,STOCKS
+COL-LIAB,Total Liabilities,Balance Sheet,right,120,NO,compact_currency,Sum of all current and long-term liabilities,OBSERVED,STOCKS
+COL-DEBT,Total Debt,Balance Sheet,right,120,NO,compact_currency,Total short-term notes and long-term borrowing,OBSERVED,STOCKS
+COL-NETDEBT,Net Debt,Balance Sheet,right,120,NO,compact_currency,Total debt minus cash and liquid equivalents,OBSERVED,STOCKS
+COL-CASH,Cash & Equiv,Balance Sheet,right,120,NO,compact_currency,"Cash, bank balances, and short-term liquid investments",OBSERVED,STOCKS
+COL-OPCF,Operating Cash Flow,Cash Flow,right,120,NO,compact_currency,Cash generated from normal business operating activities,OBSERVED,STOCKS
+COL-FCF,Free Cash Flow,Cash Flow,right,120,NO,compact_currency,Operating cash flow minus Capital Expenditures,OBSERVED,STOCKS
+COL-CAPEX,CapEx,Cash Flow,right,120,NO,compact_currency,"Capital expenditures on plant, property, and equipment",OBSERVED,STOCKS
+COL-DIVYIELD,Div Yield % TTM,Dividends,right,110,NO,percent,Trailing annual dividend payout divided by current share price,OBSERVED,"STOCKS, ETFS"
+COL-DIVRATE,Annual Dividend Rate,Dividends,right,110,NO,currency,Annualized dividend payout dollar amount per share,OBSERVED,"STOCKS, ETFS"
+COL-PAYOUTRATIO,Payout Ratio %,Dividends,right,110,NO,percent,Percentage of earnings paid out as dividends to shareholders,OBSERVED,STOCKS
+COL-DIVYEARS,Consecutive Payout Years,Dividends,right,120,NO,number,Number of consecutive years company has paid dividends,OBSERVED,STOCKS
+COL-PREPRICE,Pre-Market Price,Extended Hours,right,120,NO,currency,Traded price during active morning pre-market session,OBSERVED,STOCKS
+COL-PRECHG,Pre-Market Chg %,Extended Hours,right,120,NO,percent,Percentage price delta during pre-market session,OBSERVED,STOCKS
+COL-POSTPRICE,Post-Market Price,Extended Hours,right,120,NO,currency,Traded price during active evening post-market session,OBSERVED,STOCKS
+COL-POSTCHG,Post-Market Chg %,Extended Hours,right,120,NO,percent,Percentage price delta during post-market session,OBSERVED,STOCKS
+COL-TARGETMEAN,Target Mean Price,Forecasts,right,125,NO,currency,Consensus 12-month analyst price target mean,OBSERVED,STOCKS
+COL-TARGETCOUNT,Analyst Count,Forecasts,right,100,NO,number,Number of Wall Street analysts covering the equity,OBSERVED,STOCKS
+COL-REVPS,Revenue Per Share,Per Share,right,120,NO,currency,Total revenue divided by diluted shares outstanding,OBSERVED,STOCKS
+COL-FCFPS,FCF Per Share,Per Share,right,120,NO,currency,Free cash flow divided by diluted shares outstanding,OBSERVED,STOCKS
+COL-BOOKPS,Book Value Per Share,Per Share,right,120,NO,currency,Total common equity divided by shares outstanding,OBSERVED,STOCKS
+COL-CASHPS,Cash Per Share,Per Share,right,120,NO,currency,Total cash equivalents divided by shares outstanding,OBSERVED,STOCKS
+COL-FCFMARG,FCF Margin %,Cash Flow,right,110,NO,percent,Free cash flow divided by revenue,OBSERVED,STOCKS
+COL-AUM,AUM,Funds,right,130,NO,compact_currency,Total fund assets under management,OBSERVED,ETFS
+COL-EXPRATIO,Expense Ratio %,Funds,right,110,NO,percent,Annual fund management and operating fee percentage,OBSERVED,ETFS
+COL-ISSUER,Issuer,Funds,left,160,NO,text,Fund sponsor/management company name,OBSERVED,ETFS
+COL-FDV,FDV,Crypto,right,130,NO,compact_currency,Fully Diluted Valuation based on max supply,OBSERVED,CRYPTO_COINS
+COL-TVL,Liquidity (TVL),Crypto,right,140,NO,compact_currency,Total Value Locked in smart contract pool,OBSERVED,DEX_PAIRS
+COL-YTM,Yield to Maturity,Bonds,right,130,NO,percent,Total annualized return expected on bond held to maturity,OBSERVED,BONDS

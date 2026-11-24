@@ -1,0 +1,21 @@
+{
+  "scenarios": 50,
+  "base": {
+    "json_valid_count": 0,
+    "schema_compliant_count": 0,
+    "numerical_correct_count": 0,
+    "tool_selection_accuracy": 0.0,
+    "refusal_accuracy": 0.0,
+    "latency_p50": 8.093999862670898,
+    "latency_p95": 8.166684627532959
+  },
+  "adapter": {
+    "json_valid_count": 50,
+    "schema_compliant_count": 45,
+    "numerical_correct_count": 45,
+    "tool_selection_accuracy": 0.0,
+    "refusal_accuracy": 0.0,
+    "latency_p50": 1.3948285579681396,
+    "latency_p95": 1.4419355392456055
+  }
+}
