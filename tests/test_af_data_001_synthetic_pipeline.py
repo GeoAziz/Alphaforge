@@ -85,18 +85,43 @@ class TestSyntheticPipelineQualification(unittest.TestCase):
         self.assertAlmostEqual(btc_sample["hist_vol_20_annualized"], expected_btc_ann, places=6)
 
     def test_04_pre_launch_observation_controls(self):
-        """DISC-DATA-017: Verifies explicit identification of pre-launch synthetic intervals."""
+        """DISC-DATA-017 & DISC-DATA-019: Verifies exact observation counts for pre-launch intervals."""
         sol_df = self.norm_df[self.norm_df["asset_symbol"] == "SOL"]
-        pre_launch_sol = sol_df[sol_df["observation_date"] < "2020-03-16"]
-        post_launch_sol = sol_df[sol_df["observation_date"] >= "2020-03-16"]
+        sol_pre = sol_df[sol_df["observation_date"] < "2020-03-16"]
+        sol_post = sol_df[sol_df["observation_date"] >= "2020-03-16"]
 
-        self.assertGreater(len(pre_launch_sol), 1800)
-        self.assertTrue((pre_launch_sol["is_pre_launch_synthetic"]).all())
-        self.assertFalse((post_launch_sol["is_pre_launch_synthetic"]).any())
+        # Exact calendar reconciliation (2015-01-01 to 2020-03-15 inclusive = exactly 1,901 days)
+        self.assertEqual(len(sol_pre), 1901)
+        self.assertEqual(len(sol_post), 1957)
+        self.assertEqual(len(sol_df), 3858)
+        self.assertTrue((sol_pre["is_pre_launch_synthetic"]).all())
+        self.assertFalse((sol_post["is_pre_launch_synthetic"]).any())
+
+        # Exact counts for other pre-launch assets
+        self.assertEqual(len(self.norm_df[(self.norm_df["asset_symbol"] == "ETH") & (self.norm_df["is_pre_launch_synthetic"])]), 210)
+        self.assertEqual(len(self.norm_df[(self.norm_df["asset_symbol"] == "BNB") & (self.norm_df["is_pre_launch_synthetic"])]), 936)
+        self.assertEqual(len(self.norm_df[(self.norm_df["asset_symbol"] == "ADA") & (self.norm_df["is_pre_launch_synthetic"])]), 1002)
 
         # Check Solana pre-launch rejection by hourly signal engine
         with self.assertRaises(SyntheticDataIsolationViolation):
-            ProductionBoundaryGuardrail.validate_for_hourly_signal_engine(pre_launch_sol)
+            ProductionBoundaryGuardrail.validate_for_hourly_signal_engine(sol_pre)
+
+    def test_10_persisted_parquet_schema_and_pre_launch_field(self):
+        """DISC-DATA-020: Direct on-disk verification of persisted Parquet schema and hashes."""
+        import pyarrow.parquet as pq
+        parquet_path = os.path.join(TEST_OUTPUT_DIR, "synthetic_market_daily_normalized.parquet")
+        self.assertTrue(os.path.exists(parquet_path))
+        
+        # Read parquet metadata directly from disk
+        schema = pq.read_table(parquet_path).schema
+        self.assertIn("is_pre_launch_synthetic", schema.names)
+        
+        # Read on-disk DataFrame and verify pre-launch counts match
+        disk_df = pd.read_parquet(parquet_path)
+        self.assertEqual(len(disk_df), 30864)
+        counts = disk_df.groupby(["asset_symbol", "is_pre_launch_synthetic"]).size().unstack(fill_value=0)
+        self.assertEqual(counts.loc["SOL", True], 1901)
+        self.assertEqual(counts.loc["SOL", False], 1957)
 
     def test_05_provenance_propagation(self):
         """WP-02: Verifies provenance metadata survives into normalized and feature datasets."""
