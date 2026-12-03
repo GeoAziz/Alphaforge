@@ -1,0 +1,178 @@
+{
+  "ret_daily_pct": {
+    "domain": "Returns",
+    "definition": "1-day arithmetic return: (Close[t] - Close[t-1]) / Close[t-1]",
+    "lookback_bars": 1,
+    "min_observations": 2,
+    "units": "ratio",
+    "is_causal": true,
+    "input_fields": [
+      "close_usd"
+    ]
+  },
+  "log_ret_daily": {
+    "domain": "Returns",
+    "definition": "1-day logarithmic return: ln(Close[t] / Close[t-1])",
+    "lookback_bars": 1,
+    "min_observations": 2,
+    "units": "ratio",
+    "is_causal": true,
+    "input_fields": [
+      "close_usd"
+    ]
+  },
+  "sma_20": {
+    "domain": "Trend",
+    "definition": "20-day Simple Moving Average of daily close",
+    "lookback_bars": 20,
+    "min_observations": 20,
+    "units": "USD",
+    "is_causal": true,
+    "input_fields": [
+      "close_usd"
+    ]
+  },
+  "sma_50": {
+    "domain": "Trend",
+    "definition": "50-day Simple Moving Average of daily close",
+    "lookback_bars": 50,
+    "min_observations": 50,
+    "units": "USD",
+    "is_causal": true,
+    "input_fields": [
+      "close_usd"
+    ]
+  },
+  "ema_12": {
+    "domain": "Trend",
+    "definition": "12-day Exponential Moving Average of daily close (alpha=2/13)",
+    "lookback_bars": 12,
+    "min_observations": 12,
+    "units": "USD",
+    "is_causal": true,
+    "input_fields": [
+      "close_usd"
+    ]
+  },
+  "ema_26": {
+    "domain": "Trend",
+    "definition": "26-day Exponential Moving Average of daily close (alpha=2/27)",
+    "lookback_bars": 26,
+    "min_observations": 26,
+    "units": "USD",
+    "is_causal": true,
+    "input_fields": [
+      "close_usd"
+    ]
+  },
+  "rsi_14_close": {
+    "domain": "Momentum",
+    "definition": "14-day Wilder's RSI computed strictly on close-to-close changes",
+    "lookback_bars": 14,
+    "min_observations": 15,
+    "units": "index (0-100)",
+    "is_causal": true,
+    "input_fields": [
+      "close_usd"
+    ]
+  },
+  "macd_line": {
+    "domain": "Momentum",
+    "definition": "MACD Line: EMA(12) - EMA(26)",
+    "lookback_bars": 26,
+    "min_observations": 26,
+    "units": "USD",
+    "is_causal": true,
+    "input_fields": [
+      "close_usd"
+    ]
+  },
+  "macd_signal_9": {
+    "domain": "Momentum",
+    "definition": "9-day EMA of MACD Line (alpha=2/10)",
+    "lookback_bars": 35,
+    "min_observations": 35,
+    "units": "USD",
+    "is_causal": true,
+    "input_fields": [
+      "close_usd"
+    ]
+  },
+  "macd_histogram": {
+    "domain": "Momentum",
+    "definition": "MACD Line - MACD Signal",
+    "lookback_bars": 35,
+    "min_observations": 35,
+    "units": "USD",
+    "is_causal": true,
+    "input_fields": [
+      "close_usd"
+    ]
+  },
+  "hist_vol_20": {
+    "domain": "Volatility",
+    "definition": "20-day sample standard deviation of daily log returns (ddof=1)",
+    "lookback_bars": 20,
+    "min_observations": 21,
+    "units": "daily standard deviation",
+    "is_causal": true,
+    "input_fields": [
+      "close_usd"
+    ]
+  },
+  "hist_vol_20_annualized": {
+    "domain": "Volatility",
+    "definition": "20-day annualized volatility (DISC-DATA-016: synthetic reporting convention sqrt(365) for crypto, sqrt(252) for gold)",
+    "lookback_bars": 20,
+    "min_observations": 21,
+    "units": "annualized ratio",
+    "is_causal": true,
+    "input_fields": [
+      "close_usd"
+    ]
+  },
+  "bb_mid_20": {
+    "domain": "Volatility",
+    "definition": "20-day SMA close (Bollinger Middle Band)",
+    "lookback_bars": 20,
+    "min_observations": 20,
+    "units": "USD",
+    "is_causal": true,
+    "input_fields": [
+      "close_usd"
+    ]
+  },
+  "bb_upper_20_2": {
+    "domain": "Volatility",
+    "definition": "20-day SMA + 2 * 20-day Close Sample StdDev",
+    "lookback_bars": 20,
+    "min_observations": 20,
+    "units": "USD",
+    "is_causal": true,
+    "input_fields": [
+      "close_usd"
+    ]
+  },
+  "bb_lower_20_2": {
+    "domain": "Volatility",
+    "definition": "20-day SMA - 2 * 20-day Close Sample StdDev",
+    "lookback_bars": 20,
+    "min_observations": 20,
+    "units": "USD",
+    "is_causal": true,
+    "input_fields": [
+      "close_usd"
+    ]
+  },
+  "drawdown_pct": {
+    "domain": "Risk",
+    "definition": "Running percentage drawdown from cumulative historical maximum close: (Close[t] - max_close) / max_close",
+    "lookback_bars": 0,
+    "min_observations": 1,
+    "units": "ratio (<= 0)",
+    "is_causal": true,
+    "input_fields": [
+      "close_usd"
+    ]
+  }
+}

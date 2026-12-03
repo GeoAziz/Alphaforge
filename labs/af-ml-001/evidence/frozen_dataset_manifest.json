@@ -1,0 +1,85 @@
+{
+  "assignment_id": "AF-ML-001",
+  "dataset_period": "2015-01-01 to 2025-07-24",
+  "source_fixture": "crypto-and-gold-prices-dataset-20152025",
+  "source_csv_sha256": "22a1548135f40cdc89a08e22d0ee14330253e00f8f6868ddc401548834ef990d",
+  "source_csv_bytes": 610818,
+  "normalized_parquet": {
+    "path": "data/synthetic_quarantine/synthetic_market_daily_normalized.parquet",
+    "sha256": "4c29ad71cf5f95ef216f42d1421a6d68ebf7e0a3aea309a5fae0da6a8c9dc755",
+    "size_bytes": 344424,
+    "rows": 30864,
+    "columns": [
+      "observation_date",
+      "asset_symbol",
+      "close_usd",
+      "day_of_week",
+      "is_weekend_observation",
+      "is_pre_launch_synthetic",
+      "dataset_id",
+      "source_name",
+      "source_file_sha256",
+      "provenance_type",
+      "license_type",
+      "is_synthetic",
+      "timestamp_semantics",
+      "feature_version",
+      "transformation_version"
+    ],
+    "assets": [
+      "ADA",
+      "BNB",
+      "BTC",
+      "DOGE",
+      "ETH",
+      "SOL",
+      "XAU",
+      "XRP"
+    ],
+    "asset_row_counts": {
+      "BTC": 3858,
+      "ETH": 3858,
+      "XAU": 3858,
+      "ADA": 3858,
+      "BNB": 3858,
+      "XRP": 3858,
+      "DOGE": 3858,
+      "SOL": 3858
+    },
+    "pre_launch_counts": {
+      "SOL": 1901,
+      "ADA": 1002,
+      "BNB": 936,
+      "ETH": 210
+    }
+  },
+  "features_parquet": {
+    "path": "data/synthetic_quarantine/synthetic_daily_features.parquet",
+    "sha256": "9222bef40ec80e33df173dada93e6ff4c4fee0eb60aa92f1f57587998e1ac5b5",
+    "size_bytes": 5074719,
+    "rows": 30864,
+    "feature_columns": [
+      "ret_daily_pct",
+      "log_ret_daily",
+      "sma_20",
+      "sma_50",
+      "ema_12",
+      "ema_26",
+      "rsi_14_close",
+      "macd_line",
+      "macd_signal_9",
+      "macd_histogram",
+      "hist_vol_20",
+      "hist_vol_20_annualized",
+      "bb_mid_20",
+      "bb_upper_20_2",
+      "bb_lower_20_2",
+      "drawdown_pct"
+    ]
+  },
+  "frozen_status": "FROZEN_GATE0_RECONCILED",
+  "discrepancies_closed": {
+    "DISC-DATA-019": "Reconciled SOL pre-launch count: exactly 1,901 days (2015-01-01 to 2020-03-15 inclusive). Post-launch: 1,957 days. Total: 3,858.",
+    "DISC-DATA-020": "Verified persisted on-disk Parquet schema including is_pre_launch_synthetic column. Exact Parquet SHA256: 4c29ad71cf5f95ef216f42d1421a6d68ebf7e0a3aea309a5fae0da6a8c9dc755."
+  }
+}

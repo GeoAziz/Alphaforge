@@ -1,0 +1,26 @@
+{
+  "integrity": {
+    "source_path": "/home/kernelghost/.cache/kagglehub/datasets/muhamedumarjamil/crypto-and-gold-prices-dataset-20152025/versions/1/Crypto Data Since 2015.csv",
+    "size_bytes": 610818,
+    "sha256": "22a1548135f40cdc89a08e22d0ee14330253e00f8f6868ddc401548834ef990d",
+    "status": "VERIFIED_AUTHENTIC"
+  },
+  "total_observations": 30864,
+  "unique_dates": 3858,
+  "date_range": [
+    "2015-01-01",
+    "2025-07-24"
+  ],
+  "asset_symbols": [
+    "ADA",
+    "BNB",
+    "BTC",
+    "DOGE",
+    "ETH",
+    "SOL",
+    "XAU",
+    "XRP"
+  ],
+  "normalized_parquet_path": "/home/kernelghost/Parrot-Dev/Dev/Done/alphaforge/data/synthetic_quarantine/synthetic_market_daily_normalized.parquet",
+  "normalized_parquet_sha256": "4c29ad71cf5f95ef216f42d1421a6d68ebf7e0a3aea309a5fae0da6a8c9dc755"
+}

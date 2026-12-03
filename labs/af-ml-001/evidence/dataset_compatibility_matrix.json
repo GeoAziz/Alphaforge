@@ -1,0 +1,90 @@
+{
+  "gate": "G2",
+  "assessment_timestamp_utc": "2026-11-24T07:07:00Z",
+  "dataset": "crypto-and-gold-prices-dataset-20152025",
+  "dataset_period": "2015-01-01 to 2025-07-24",
+  "temporal_resolution": "DAILY (Date-only YYYY-MM-DD)",
+  "available_raw_fields": [
+    "Date", "Bitcoin (USD)", "Ethereum (USD)", "Gold (USD per oz)",
+    "Cardano (ADA)", "Binance Coin (BNB)", "Ripple (XRP)", "Dogecoin (DOGE)", "Solana (SOL)"
+  ],
+  "derived_pipeline_features": [
+    "ret_daily_pct", "log_ret_daily", "sma_20", "sma_50", "ema_12", "ema_26",
+    "rsi_14_close", "macd_line", "macd_signal_9", "macd_histogram",
+    "hist_vol_20", "hist_vol_20_annualized", "bb_mid_20", "bb_upper_20_2", "bb_lower_20_2", "drawdown_pct"
+  ],
+  "feature_compatibility_matrix": [
+    {
+      "model_input_requirement": "close_price",
+      "source_field": "close_usd",
+      "compatibility_status": "COMPATIBLE",
+      "notes": "Direct 1:1 closing price mapping from normalized Parquet."
+    },
+    {
+      "model_input_requirement": "rsi_14",
+      "source_field": "rsi_14_close",
+      "compatibility_status": "COMPATIBLE",
+      "notes": "14-period Wilder's RSI computed on daily closing prices."
+    },
+    {
+      "model_input_requirement": "macd_line & macd_signal & macd_hist",
+      "source_field": "macd_line, macd_signal_9, macd_histogram",
+      "compatibility_status": "COMPATIBLE",
+      "notes": "Standard EMA(12) - EMA(26) with 9-period signal line on daily close."
+    },
+    {
+      "model_input_requirement": "bollinger_bands (middle, upper, lower)",
+      "source_field": "bb_mid_20, bb_upper_20_2, bb_lower_20_2",
+      "compatibility_status": "COMPATIBLE",
+      "notes": "20-day SMA +/- 2.0 standard deviations on daily close."
+    },
+    {
+      "model_input_requirement": "high_price & low_price (for true ATR / intrabar range)",
+      "source_field": "NONE (Close-only dataset)",
+      "compatibility_status": "INCOMPATIBLE",
+      "notes": "True intrabar high/low is unavailable in source dataset. Mandated Rule: Do NOT fabricate missing OHLCV."
+    },
+    {
+      "model_input_requirement": "hourly_granularity (1h bars)",
+      "source_field": "NONE (Daily observations only)",
+      "compatibility_status": "INCOMPATIBLE",
+      "notes": "Hourly timestamps unavailable. Mandated Rule: Do NOT derive hourly observations from daily closing prices."
+    },
+    {
+      "model_input_requirement": "exchange_volume_and_trades",
+      "source_field": "NONE",
+      "compatibility_status": "NOT_AVAILABLE_IN_SOURCE",
+      "notes": "No volume, quote volume, trade count, or taker buy/sell volume."
+    },
+    {
+      "model_input_requirement": "perpetual_funding_rates",
+      "source_field": "NONE",
+      "compatibility_status": "NOT_AVAILABLE_IN_SOURCE",
+      "notes": "Funding rates unavailable. Mandated Rule: Do NOT represent synthetic features as authentic exchange observations."
+    },
+    {
+      "model_input_requirement": "orderbook_depth_and_liquidations",
+      "source_field": "NONE",
+      "compatibility_status": "NOT_AVAILABLE_IN_SOURCE",
+      "notes": "Order-book depth and liquidation events are not present."
+    }
+  ],
+  "model_target_compatibility_assessment": {
+    "target_1_colab_llm_decision3": {
+      "nature": "Text-based Financial Entity Extraction Model",
+      "verdict": "NOT_APPLICABLE",
+      "reason": "Qwen2.5-7B LoRA Decision 3 expects natural language financial text, not tabular numerical price time series."
+    },
+    "target_2_stage3_tabular_classifiers": {
+      "nature": "32-feature ML Classifiers (Hourly OHLCV + Funding + Parkinson Vol)",
+      "verdict": "INCOMPATIBLE",
+      "reason": "Requires 16 unavailable microstructure/hourly features. Access/fitting strictly prohibited under authorization boundary."
+    },
+    "target_3_authoritative_signal_core": {
+      "nature": "Deterministic Indicator Core (RSI, MACD, Bollinger Bands)",
+      "verdict": "COMPATIBLE_WITH_DOCUMENTED_ADAPTER",
+      "adapter_contract": "Controlled Close-Based Signal Evaluator (AF-ADAPT-DAILY-V1). Uses strict close-derived indicators (RSI-14, MACD Histogram, BB Middle) without fabricating high, low, volume, or funding."
+    }
+  },
+  "gate_g2_decision": "QUALIFIED_WITH_DOCUMENTED_ADAPTER"
+}

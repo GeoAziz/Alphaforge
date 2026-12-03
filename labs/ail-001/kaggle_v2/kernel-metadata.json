@@ -1,0 +1,15 @@
+{
+  "id": "devmahn/ail-001-v2-clean-retraining",
+  "title": "AIL-001 V2 Clean Retraining",
+  "code_file": "train_v2_kernel.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

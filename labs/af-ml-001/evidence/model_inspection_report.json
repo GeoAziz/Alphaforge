@@ -1,0 +1,69 @@
+{
+  "gate": "G1",
+  "inspection_target": "Existing AlphaForge Google Colab Model Environment & Repository Inference Contracts",
+  "inspection_timestamp_utc": "2026-11-24T07:05:00Z",
+  "models_audited": {
+    "model_colab_llm": {
+      "name": "Qwen2.5-7B-Instruct + Decision 3 LoRA Adapter",
+      "architecture": "Causal Auto-regressive Transformer (Qwen2.5-7B-Instruct) with Low-Rank Adaptation (LoRA)",
+      "framework": "Hugging Face Transformers 4.46.2 + PEFT 0.13.2 / BitsAndBytes 0.44.1 (NF4 4-bit)",
+      "base_model": "Qwen/Qwen2.5-7B-Instruct",
+      "base_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "adapter_model_sha256": "b62b9b55487d99fda21ccad9d8bf7136695a4266ef1c4106d8f4e40989072186",
+      "adapter_config_sha256": "338100d18745d42eca9b3e42f75d0873edbe11730a03c2ea005ebcb9da7ff043",
+      "nature": "Trained Machine-Learning Estimator (Supervised Fine-Tuned LLM for Financial Information Extraction)",
+      "task_purpose": "Financial entity extraction (e.g., metric, status, currency, reporting period from text spans)",
+      "input_contract": {
+        "format": "ChatML tokenized text / JSON schema extraction prompt",
+        "expected_input": "Financial document text / natural language statements",
+        "time_interval": "N/A (Document-level point-in-time narrative)"
+      },
+      "output_schema": {
+        "format": "JSON containing extracted entities (metric, normalized_amount, unit, currency, reporting_period)",
+        "signal_classification_logic": "NO DIRECT TRADING SIGNALS GENERATED. Model produces document extractions, not market BUY/SELL signals."
+      },
+      "reproducibility": "Independently reproducible via labs/ail-001/inference/server/model_loader.py and decision3_inference.ipynb"
+    },
+    "model_signal_engine_authoritative": {
+      "name": "AlphaForge Authoritative Signal Generator (AF-STRAT-V4.5-DETERMINISTIC)",
+      "architecture": "Deterministic Rule-Based Technical & Risk Execution Engine",
+      "framework": "Python native deterministic engine with Decimal precision math",
+      "nature": "Deterministic Rule-Based Signal Engine",
+      "model_participation_status": "NOT_CONNECTED",
+      "input_contract": {
+        "required_fields": [
+          "ticker", "current_bar (close, high, low, open, timestamp)", "history (>=50 bars warmup)",
+          "system_time_utc", "portfolio_equity", "funding_snapshot (rate, timestamp)"
+        ],
+        "expected_granularity": "Hourly / Minute OHLCV bars (supports intrabar ATR and 8-hour settlement event counting)",
+        "expected_asset_format": "Ticker string (e.g. BTCUSDT, ETHUSDT, SOLUSDT)"
+      },
+      "signal_classification_logic": {
+        "bullish_condition": "(rsi < 42.0) or (macd_hist > 0 and close <= bb_middle)",
+        "bearish_condition": "(rsi > 65.0) or (macd_hist < 0 and close >= bb_middle)",
+        "conflict_resolution": "If both evaluate True -> REJECT (CONTRADICTORY_DIRECTIONAL_EVIDENCE_BULLISH_AND_BEARISH_SIMULTANEOUS)",
+        "no_signal_condition": "If neither evaluates True -> NO_SIGNAL (direction = NO_TRADE)"
+      },
+      "confidence_score_semantics": {
+        "type": "UNCHECKED_STRATEGY_SCORE",
+        "provenance": "DETERMINISTIC_INDICATOR_HEURISTIC",
+        "formula_long": "min(0.90, max(0.55, 0.50 + (50.0 - rsi)*0.01 + (macd_hist / entry_price)*100))",
+        "formula_short": "min(0.90, max(0.55, 0.50 + (rsi - 50.0)*0.01 + abs(macd_hist / entry_price)*100))",
+        "interpretation": "NOT a calibrated statistical probability. Heuristic indicator conviction bounded in [0.55, 0.90]."
+      }
+    },
+    "model_stage3_tabular": {
+      "name": "AlphaForge Stage 3 Candidate ML Classifiers (LogisticRegression, RandomForest, LightGBM, XGBoost)",
+      "architecture": "Tabular 32-Feature Estimators",
+      "framework": "scikit-learn 1.9.1 / lightgbm 4.7.0 / xgboost 3.4.1",
+      "nature": "Trained Machine-Learning Estimator Architecture (FROZEN - TRAINING NOT AUTHORIZED)",
+      "input_contract": "32 point-in-time features (hourly OHLCV + funding rates + volume ratios + Parkinson vol)",
+      "status": "AWAITING TRAINING AUTHORIZATION - Zero weights fitted; evaluation strictly prohibited under directive."
+    }
+  },
+  "colab_signal_server_endpoint_status": {
+    "url": "https://samba-colony-bibliographic-describing.trycloudflare.com",
+    "dns_status": "OFFLINE / TEMPORARY TUNNEL EXPIRED",
+    "fallback_harness": "backend/services/signal_generator.py (bit-for-bit authoritative reproduction)"
+  }
+}

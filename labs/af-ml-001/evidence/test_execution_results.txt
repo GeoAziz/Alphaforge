@@ -1,0 +1,53 @@
+test_artifact_integrity_sha256 (test_af_data_001_qualification.TestDatasetQualification.test_artifact_integrity_sha256)
+DISC-DATA-001: SHA-256 and byte-size match exactly. ... ok
+test_field_availability_matrix (test_af_data_001_qualification.TestDatasetQualification.test_field_availability_matrix)
+DISC-DATA-005: Confirm absence of OHLCV and market microstructure fields. ... ok
+test_schema_and_columns (test_af_data_001_qualification.TestDatasetQualification.test_schema_and_columns)
+DISC-DATA-002: Check exact schema, row counts, and no missing values. ... ok
+test_statistical_properties_and_drift (test_af_data_001_qualification.TestDatasetQualification.test_statistical_properties_and_drift)
+DISC-DATA-004: Statistical moments show synthetic fat tails and positive drift. ... ok
+test_synthetic_anachronisms (test_af_data_001_qualification.TestDatasetQualification.test_synthetic_anachronisms)
+DISC-DATA-004: Detect temporal anachronisms proving synthetic nature. ... ok
+test_temporal_coverage_and_continuity (test_af_data_001_qualification.TestDatasetQualification.test_temporal_coverage_and_continuity)
+DISC-DATA-003: Check start date 2015-01-01 to 2025-07-24 daily continuity. ... ok
+test_01_source_integrity_sha256 (test_af_data_001_synthetic_pipeline.TestSyntheticPipelineQualification.test_01_source_integrity_sha256)
+WP-01: Verifies SHA256 and byte size against immutable fixture. ... ok
+test_02_schema_and_date_semantics (test_af_data_001_synthetic_pipeline.TestSyntheticPipelineQualification.test_02_schema_and_date_semantics)
+DISC-DATA-009 & WP-01: Verifies date-only semantics and row structure. ... ok
+test_03_synthetic_gold_observations_and_annualization (test_af_data_001_synthetic_pipeline.TestSyntheticPipelineQualification.test_03_synthetic_gold_observations_and_annualization)
+DISC-DATA-011 & DISC-DATA-016: Confirms weekend gold tagging and sqrt(252) convention. ... ok
+test_04_pre_launch_observation_controls (test_af_data_001_synthetic_pipeline.TestSyntheticPipelineQualification.test_04_pre_launch_observation_controls)
+DISC-DATA-017 & DISC-DATA-019: Verifies exact observation counts for pre-launch intervals. ... ok
+test_05_provenance_propagation (test_af_data_001_synthetic_pipeline.TestSyntheticPipelineQualification.test_05_provenance_propagation)
+WP-02: Verifies provenance metadata survives into normalized and feature datasets. ... ok
+test_06_complete_16_feature_formula_verification (test_af_data_001_synthetic_pipeline.TestSyntheticPipelineQualification.test_06_complete_16_feature_formula_verification)
+DISC-DATA-015: Independent reference-value tests for ALL 16 implemented features. ... ok
+test_07_no_lookahead_leakage (test_af_data_001_synthetic_pipeline.TestSyntheticPipelineQualification.test_07_no_lookahead_leakage)
+WP-04: Verifies future price changes do not affect past feature rows. ... ok
+test_08_prohibited_fields_verified_absent (test_af_data_001_synthetic_pipeline.TestSyntheticPipelineQualification.test_08_prohibited_fields_verified_absent)
+DISC-DATA-013: Confirms all volume/microstructure fields are absent. ... ok
+test_09_fail_closed_negative_guardrails (test_af_data_001_synthetic_pipeline.TestSyntheticPipelineQualification.test_09_fail_closed_negative_guardrails)
+Section 6 & Additional Isolation: Negative tests for fail-closed behavior. ... ok
+test_10_persisted_parquet_schema_and_pre_launch_field (test_af_data_001_synthetic_pipeline.TestSyntheticPipelineQualification.test_10_persisted_parquet_schema_and_pre_launch_field)
+DISC-DATA-020: Direct on-disk verification of persisted Parquet schema and hashes. ... ok
+test_01_provenance_and_hash_retention (test_af_ml_001_adapter_qualification.TestControlledAdapterQualification.test_01_provenance_and_hash_retention)
+Adapter correctly captures and retains dataset SHA256. ... ok
+test_02_negative_missing_provenance_fail_closed (test_af_ml_001_adapter_qualification.TestControlledAdapterQualification.test_02_negative_missing_provenance_fail_closed)
+Adapter raises FileNotFoundError on missing parquet files. ... ok
+test_03_pre_launch_exclusion_enforcement (test_af_ml_001_adapter_qualification.TestControlledAdapterQualification.test_03_pre_launch_exclusion_enforcement)
+Pre-launch observations are marked ineligible and rejected. ... ok
+test_04_warmup_period_enforcement_from_launch_boundary (test_af_ml_001_adapter_qualification.TestControlledAdapterQualification.test_04_warmup_period_enforcement_from_launch_boundary)
+First 50 observations from launch boundary must be rejected due to warmup. ... ok
+test_05_missing_indicators_fail_closed (test_af_ml_001_adapter_qualification.TestControlledAdapterQualification.test_05_missing_indicators_fail_closed)
+Row with missing indicator on post-launch data is rejected. ... ok
+test_06_contradictory_signal_resolution (test_af_ml_001_adapter_qualification.TestControlledAdapterQualification.test_06_contradictory_signal_resolution)
+Simultaneous bullish and bearish conditions result in REJECTED disposition. ... ok
+test_01_launch_isolation_under_extreme_prelaunch_price_poisoning (test_af_ml_001_launch_isolation.TestLaunchBoundaryIsolation.test_01_launch_isolation_under_extreme_prelaunch_price_poisoning)
+Negative test injecting 1,000x extreme prices into pre-launch observations. ... ok
+test_02_all_prelaunch_assets_isolation (test_af_ml_001_launch_isolation.TestLaunchBoundaryIsolation.test_02_all_prelaunch_assets_isolation)
+Verifies launch boundary isolation across ETH, BNB, ADA, and SOL. ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 2.204s
+
+OK

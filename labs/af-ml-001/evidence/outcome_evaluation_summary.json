@@ -1,0 +1,414 @@
+{
+  "evaluation_horizons_days": [
+    1,
+    3,
+    7,
+    14
+  ],
+  "total_observations": 30864,
+  "eligible_observations": 26415,
+  "ineligible_observations": 4449,
+  "signal_counts": {
+    "SELL": 24486,
+    "HOLD": 1818,
+    "BUY": 111
+  },
+  "per_asset_metrics": {
+    "ADA": {
+      "eligible_observations": 2806,
+      "signal_counts": {
+        "SELL": 2620,
+        "HOLD": 185,
+        "BUY": 1
+      },
+      "horizons": {
+        "1_day": {
+          "valid_count": 2805,
+          "active_directional_count": 2620,
+          "mean_underlying_return (buy_hold)": 0.00047367298276761573,
+          "mean_directional_return": -0.0004578724033297828,
+          "median_directional_return": -0.0004022226311523047,
+          "positive_directional_rate": 0.3450381679389313
+        },
+        "3_day": {
+          "valid_count": 2803,
+          "active_directional_count": 2618,
+          "mean_underlying_return (buy_hold)": 0.001421756229693377,
+          "mean_directional_return": -0.0013872568754158808,
+          "median_directional_return": -0.001142180912006463,
+          "positive_directional_rate": 0.24293353705118412
+        },
+        "7_day": {
+          "valid_count": 2799,
+          "active_directional_count": 2614,
+          "mean_underlying_return (buy_hold)": 0.0033193034315078334,
+          "mean_directional_return": -0.003289761723447133,
+          "median_directional_return": -0.0026985298675343827,
+          "positive_directional_rate": 0.1411629686304514
+        },
+        "14_day": {
+          "valid_count": 2792,
+          "active_directional_count": 2607,
+          "mean_underlying_return (buy_hold)": 0.006638735018754835,
+          "mean_directional_return": -0.006627126673043071,
+          "median_directional_return": -0.005507839036029916,
+          "positive_directional_rate": 0.05485232067510549
+        }
+      }
+    },
+    "BNB": {
+      "eligible_observations": 2872,
+      "signal_counts": {
+        "SELL": 2840,
+        "HOLD": 32
+      },
+      "horizons": {
+        "1_day": {
+          "valid_count": 2871,
+          "active_directional_count": 2839,
+          "mean_underlying_return (buy_hold)": 0.0004646257929217994,
+          "mean_directional_return": -0.00046591634182263614,
+          "median_directional_return": -0.00039954586762958044,
+          "positive_directional_rate": 0.2694610778443114
+        },
+        "3_day": {
+          "valid_count": 2869,
+          "active_directional_count": 2837,
+          "mean_underlying_return (buy_hold)": 0.001394207652496019,
+          "mean_directional_return": -0.0013996677722112963,
+          "median_directional_return": -0.0012148946306822506,
+          "positive_directional_rate": 0.12477969686288333
+        },
+        "7_day": {
+          "valid_count": 2865,
+          "active_directional_count": 2833,
+          "mean_underlying_return (buy_hold)": 0.0032535418827359685,
+          "mean_directional_return": -0.0032618374923941446,
+          "median_directional_return": -0.00284908608572354,
+          "positive_directional_rate": 0.049770561242499116
+        },
+        "14_day": {
+          "valid_count": 2858,
+          "active_directional_count": 2826,
+          "mean_underlying_return (buy_hold)": 0.006516101243083445,
+          "mean_directional_return": -0.00652434479722689,
+          "median_directional_return": -0.0056105671692492365,
+          "positive_directional_rate": 0.010261854210898797
+        }
+      }
+    },
+    "BTC": {
+      "eligible_observations": 3808,
+      "signal_counts": {
+        "SELL": 3709,
+        "HOLD": 99
+      },
+      "horizons": {
+        "1_day": {
+          "valid_count": 3807,
+          "active_directional_count": 3708,
+          "mean_underlying_return (buy_hold)": 0.0011691756062882106,
+          "mean_directional_return": -0.0011824794114336098,
+          "median_directional_return": -0.0005003039649180696,
+          "positive_directional_rate": 0.3055555555555556
+        },
+        "3_day": {
+          "valid_count": 3805,
+          "active_directional_count": 3706,
+          "mean_underlying_return (buy_hold)": 0.0035237275929200767,
+          "mean_directional_return": -0.0035156104351573556,
+          "median_directional_return": -0.0014973159170537098,
+          "positive_directional_rate": 0.18888289260658392
+        },
+        "7_day": {
+          "valid_count": 3801,
+          "active_directional_count": 3702,
+          "mean_underlying_return (buy_hold)": 0.008178315135665873,
+          "mean_directional_return": -0.00816857694488392,
+          "median_directional_return": -0.0035905922745472774,
+          "positive_directional_rate": 0.0788762830902215
+        },
+        "14_day": {
+          "valid_count": 3794,
+          "active_directional_count": 3695,
+          "mean_underlying_return (buy_hold)": 0.01635599743564186,
+          "mean_directional_return": -0.016394307311308875,
+          "median_directional_return": -0.007096602805558128,
+          "positive_directional_rate": 0.02625169147496617
+        }
+      }
+    },
+    "DOGE": {
+      "eligible_observations": 3808,
+      "signal_counts": {
+        "SELL": 3462,
+        "HOLD": 344,
+        "BUY": 2
+      },
+      "horizons": {
+        "1_day": {
+          "valid_count": 3807,
+          "active_directional_count": 3463,
+          "mean_underlying_return (buy_hold)": 0.0010197152697677303,
+          "mean_directional_return": -0.0010480230361200676,
+          "median_directional_return": -0.0005358586306365432,
+          "positive_directional_rate": 0.3300606410626624
+        },
+        "3_day": {
+          "valid_count": 3805,
+          "active_directional_count": 3461,
+          "mean_underlying_return (buy_hold)": 0.0030798198622388794,
+          "mean_directional_return": -0.003168357471900032,
+          "median_directional_return": -0.0015894930583810751,
+          "positive_directional_rate": 0.23663681017047097
+        },
+        "7_day": {
+          "valid_count": 3801,
+          "active_directional_count": 3457,
+          "mean_underlying_return (buy_hold)": 0.007245508526217237,
+          "mean_directional_return": -0.007461231058303738,
+          "median_directional_return": -0.003564951248125503,
+          "positive_directional_rate": 0.1472374891524443
+        },
+        "14_day": {
+          "valid_count": 3794,
+          "active_directional_count": 3450,
+          "mean_underlying_return (buy_hold)": 0.014537609178207173,
+          "mean_directional_return": -0.015029557248580619,
+          "median_directional_return": -0.0072231094565953224,
+          "positive_directional_rate": 0.06608695652173913
+        }
+      }
+    },
+    "ETH": {
+      "eligible_observations": 3598,
+      "signal_counts": {
+        "SELL": 3598
+      },
+      "horizons": {
+        "1_day": {
+          "valid_count": 3597,
+          "active_directional_count": 3597,
+          "mean_underlying_return (buy_hold)": 0.0007384794335697712,
+          "mean_directional_return": -0.0007384794335697712,
+          "median_directional_return": -0.000496102915679586,
+          "positive_directional_rate": 0.16652766194050597
+        },
+        "3_day": {
+          "valid_count": 3595,
+          "active_directional_count": 3595,
+          "mean_underlying_return (buy_hold)": 0.0022186702579005168,
+          "mean_directional_return": -0.0022186702579005168,
+          "median_directional_return": -0.0014853316399656702,
+          "positive_directional_rate": 0.04728789986091794
+        },
+        "7_day": {
+          "valid_count": 3591,
+          "active_directional_count": 3591,
+          "mean_underlying_return (buy_hold)": 0.005179434409869873,
+          "mean_directional_return": -0.005179434409869873,
+          "median_directional_return": -0.0034772020593376585,
+          "positive_directional_rate": 0.005291005291005291
+        },
+        "14_day": {
+          "valid_count": 3584,
+          "active_directional_count": 3584,
+          "mean_underlying_return (buy_hold)": 0.010367469534483281,
+          "mean_directional_return": -0.010367469534483281,
+          "median_directional_return": -0.006808383166672649,
+          "positive_directional_rate": 0.0
+        }
+      }
+    },
+    "SOL": {
+      "eligible_observations": 1907,
+      "signal_counts": {
+        "SELL": 1842,
+        "HOLD": 65
+      },
+      "horizons": {
+        "1_day": {
+          "valid_count": 1906,
+          "active_directional_count": 1841,
+          "mean_underlying_return (buy_hold)": 0.0003880432094639009,
+          "mean_directional_return": -0.0003888851349047307,
+          "median_directional_return": -0.00036336223631017184,
+          "positive_directional_rate": 0.30146659424225963
+        },
+        "3_day": {
+          "valid_count": 1904,
+          "active_directional_count": 1839,
+          "mean_underlying_return (buy_hold)": 0.0011654746890308785,
+          "mean_directional_return": -0.0011610749078372466,
+          "median_directional_return": -0.0011213377829506488,
+          "positive_directional_rate": 0.1952147906470908
+        },
+        "7_day": {
+          "valid_count": 1900,
+          "active_directional_count": 1835,
+          "mean_underlying_return (buy_hold)": 0.0027212866795149463,
+          "mean_directional_return": -0.0027075099567493107,
+          "median_directional_return": -0.00262954664793269,
+          "positive_directional_rate": 0.09427792915531336
+        },
+        "14_day": {
+          "valid_count": 1893,
+          "active_directional_count": 1828,
+          "mean_underlying_return (buy_hold)": 0.0054379493091662665,
+          "mean_directional_return": -0.005423171224295289,
+          "median_directional_return": -0.005341763465116389,
+          "positive_directional_rate": 0.03774617067833698
+        }
+      }
+    },
+    "XAU": {
+      "eligible_observations": 3808,
+      "signal_counts": {
+        "SELL": 2756,
+        "HOLD": 944,
+        "BUY": 108
+      },
+      "horizons": {
+        "1_day": {
+          "valid_count": 3807,
+          "active_directional_count": 2863,
+          "mean_underlying_return (buy_hold)": 0.00024128151172612828,
+          "mean_directional_return": -0.00023406804047463057,
+          "median_directional_return": -0.0002031912389619528,
+          "positive_directional_rate": 0.4086622424030737
+        },
+        "3_day": {
+          "valid_count": 3805,
+          "active_directional_count": 2861,
+          "mean_underlying_return (buy_hold)": 0.0007252184613749335,
+          "mean_directional_return": -0.0006725858344135066,
+          "median_directional_return": -0.0006207892211718136,
+          "positive_directional_rate": 0.34673191191890945
+        },
+        "7_day": {
+          "valid_count": 3801,
+          "active_directional_count": 2857,
+          "mean_underlying_return (buy_hold)": 0.0016899888313614447,
+          "mean_directional_return": -0.0015651728830325003,
+          "median_directional_return": -0.0014124024163104654,
+          "positive_directional_rate": 0.25306265313265663
+        },
+        "14_day": {
+          "valid_count": 3794,
+          "active_directional_count": 2850,
+          "mean_underlying_return (buy_hold)": 0.0033742189708503914,
+          "mean_directional_return": -0.0031498748327485563,
+          "median_directional_return": -0.002867311703679598,
+          "positive_directional_rate": 0.17192982456140352
+        }
+      }
+    },
+    "XRP": {
+      "eligible_observations": 3808,
+      "signal_counts": {
+        "SELL": 3659,
+        "HOLD": 149
+      },
+      "horizons": {
+        "1_day": {
+          "valid_count": 3807,
+          "active_directional_count": 3658,
+          "mean_underlying_return (buy_hold)": 0.0010161197243668111,
+          "mean_directional_return": -0.0010243290440517339,
+          "median_directional_return": -0.0005004885918399316,
+          "positive_directional_rate": 0.31465281574630943
+        },
+        "3_day": {
+          "valid_count": 3805,
+          "active_directional_count": 3656,
+          "mean_underlying_return (buy_hold)": 0.003067735260033452,
+          "mean_directional_return": -0.0030878688541103433,
+          "median_directional_return": -0.0014443543718606344,
+          "positive_directional_rate": 0.20568927789934355
+        },
+        "7_day": {
+          "valid_count": 3801,
+          "active_directional_count": 3652,
+          "mean_underlying_return (buy_hold)": 0.007111033110219489,
+          "mean_directional_return": -0.007154977814647219,
+          "median_directional_return": -0.003500439715833359,
+          "positive_directional_rate": 0.09583789704271632
+        },
+        "14_day": {
+          "valid_count": 3794,
+          "active_directional_count": 3646,
+          "mean_underlying_return (buy_hold)": 0.014238535153523867,
+          "mean_directional_return": -0.014322639887655732,
+          "median_directional_return": -0.006881217556382935,
+          "positive_directional_rate": 0.026330224904004388
+        }
+      }
+    }
+  },
+  "overall_by_horizon": {
+    "1_day": {
+      "valid_observations": 26407,
+      "active_directional_signals": 24589,
+      "buy_signals": 111,
+      "sell_signals": 24478,
+      "hold_signals": 1818,
+      "mean_forward_return_all": 0.0007262675926413867,
+      "median_forward_return_all": 0.0004299615062091089,
+      "buy_hold_baseline_return": 0.0007262675926413867,
+      "mean_directional_return": -0.0007452796015197161,
+      "median_directional_return": -0.0004351990787743176,
+      "positive_directional_outcome_rate": 0.3017609500183009,
+      "negative_directional_outcome_rate": 0.6982390499816992,
+      "mean_buy_forward_return": 0.0002757749324743544,
+      "mean_sell_directional_return": -0.0007499097613887145
+    },
+    "3_day": {
+      "valid_observations": 26391,
+      "active_directional_signals": 24573,
+      "buy_signals": 111,
+      "sell_signals": 24462,
+      "hold_signals": 1818,
+      "mean_forward_return_all": 0.002187830503912224,
+      "median_forward_return_all": 0.0012772106287384233,
+      "buy_hold_baseline_return": 0.002187830503912224,
+      "mean_directional_return": -0.0022350582504411715,
+      "median_directional_return": -0.0012917228886781817,
+      "positive_directional_outcome_rate": 0.1946038334757661,
+      "negative_directional_outcome_rate": 0.805396166524234,
+      "mean_buy_forward_return": 0.0005717849015905795,
+      "mean_sell_directional_return": -0.002247794722924023
+    },
+    "7_day": {
+      "valid_observations": 26359,
+      "active_directional_signals": 24541,
+      "buy_signals": 111,
+      "sell_signals": 24430,
+      "hold_signals": 1818,
+      "mean_forward_return_all": 0.005101125216985353,
+      "median_forward_return_all": 0.002969676399816823,
+      "buy_hold_baseline_return": 0.005101125216985353,
+      "mean_directional_return": -0.005217516728004275,
+      "median_directional_return": -0.0030071465912802076,
+      "positive_directional_outcome_rate": 0.1049671977507029,
+      "negative_directional_outcome_rate": 0.895032802249297,
+      "mean_buy_forward_return": 0.0012467806853479965,
+      "mean_sell_directional_return": -0.005246887870570058
+    },
+    "14_day": {
+      "valid_observations": 26303,
+      "active_directional_signals": 24486,
+      "buy_signals": 111,
+      "sell_signals": 24375,
+      "hold_signals": 1817,
+      "mean_forward_return_all": 0.010213380489668666,
+      "median_forward_return_all": 0.005867876652607462,
+      "buy_hold_baseline_return": 0.010213380489668666,
+      "mean_directional_return": -0.010471768021310217,
+      "median_directional_return": -0.0059617357142945915,
+      "positive_directional_outcome_rate": 0.0470472923303112,
+      "negative_directional_outcome_rate": 0.9529527076696888,
+      "mean_buy_forward_return": 0.002678337845855657,
+      "mean_sell_directional_return": -0.010531651580336079
+    }
+  }
+}

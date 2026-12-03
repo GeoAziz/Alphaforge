@@ -1,0 +1,180 @@
+{
+  "manifest_version": "AF-ML-001-REV3-MANIFEST-FINAL",
+  "programme": "AlphaForge Institutional Intelligence Platform",
+  "assignment_id": "AF-ML-001",
+  "reviews_addressed": [
+    "REV1",
+    "REV2",
+    "REV3",
+    "REV4"
+  ],
+  "base_commit_sha": "50ca7561281430ac4df9ed58e509d80a2c244998",
+  "snapshot_classification": "CONTROLLED_RESEARCH_IMMUTABLE_SNAPSHOT",
+  "environment_provenance": {
+    "execution_platform": "Linux 6.11.0-17-generic x86_64",
+    "python_interpreter": "./.venv_audit/bin/python",
+    "python_version": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+    "lockfile_path": "labs/af-ml-001/evidence/audit_environment_lockfile.txt",
+    "lockfile_sha256": "7ea2e80394ccbac0ad10f48352e8d3caaae07f569c487a34c99f788769aa260b",
+    "key_dependencies": {
+      "pandas": "3.1.1",
+      "numpy": "2.5.5",
+      "pyarrow": "26.0.1",
+      "scipy": "1.18.1",
+      "kagglehub": "1.0.3"
+    },
+    "environment_reconciliation_note": "The initial REV2 narrative inadvertently listed default system/wheel targets (pandas 2.2.3, etc.). All physical executions, parity runs, feature regenerations, and evaluation parquet outputs were produced strictly within .venv_audit (Python 3.13.5, pandas 3.1.1, pyarrow 26.0.1)."
+  },
+  "reproduction_commands": {
+    "step_1_feature_generation": "PYTHONPATH=. ./.venv_audit/bin/python backend/simulation/data/synthetic/run_synthetic_pipeline.py",
+    "step_2_inference_execution": "./.venv_audit/bin/python -c \"from backend.simulation.data.synthetic.af_ml_001.controlled_adapter import ControlledDailySignalAdapter; adapter = ControlledDailySignalAdapter(data/synthetic_quarantine/synthetic_market_daily_normalized.parquet, data/synthetic_quarantine/synthetic_daily_features.parquet); df = adapter.run_inference_all_assets(); df.to_parquet(labs/af-ml-001/evidence/controlled_inference_signals.parquet, index=False)\"",
+    "step_3_outcome_evaluation": "./.venv_audit/bin/python backend/simulation/data/synthetic/af_ml_001/outcome_evaluator.py",
+    "step_4_test_verification": "PYTHONPATH=. ./.venv_audit/bin/python -m unittest discover -s tests -p test_af_*.py -v"
+  },
+  "inventory": {
+    "source_code_and_contracts": {
+      "backend/simulation/data/synthetic/contracts.py": {
+        "description": "contracts.py",
+        "sha256": "d106f1f41f9519bcda6f207f2d192c5053adf91403891a3b04f0970ade0e6cb7",
+        "size_bytes": 8163
+      },
+      "backend/simulation/data/synthetic/features.py": {
+        "description": "features.py",
+        "sha256": "e8c2c98a7cef0485da931c7f893cf84837fd3d8e7783166ccc1dcdf1efc8524b",
+        "size_bytes": 7229
+      },
+      "backend/simulation/data/synthetic/ingestion.py": {
+        "description": "ingestion.py",
+        "sha256": "c9009d4ae6c64a8e6ba4b26f1aa3631baeb961cba8e774e1f77aabb39b99e50c",
+        "size_bytes": 5891
+      },
+      "backend/simulation/data/synthetic/run_synthetic_pipeline.py": {
+        "description": "run_synthetic_pipeline.py",
+        "sha256": "d7f4d29d9caf62ca9eb86de3cc5adc9a3aa6e4235ffa59b9ce32d0343365d22e",
+        "size_bytes": 2302
+      },
+      "backend/simulation/data/synthetic/utils.py": {
+        "description": "utils.py",
+        "sha256": "db15b584c0257848bd60b8301211c7fd27a6bcc884de2ae106a0f5deb6a37f02",
+        "size_bytes": 693
+      },
+      "backend/simulation/data/synthetic/guardrails.py": {
+        "description": "guardrails.py",
+        "sha256": "951e644ae102c670f5ed4e19a3e493b55cd07a1032d6bf1df9183a9416bd0927",
+        "size_bytes": 6615
+      },
+      "backend/simulation/data/synthetic/af_ml_001/controlled_adapter.py": {
+        "description": "controlled_adapter.py",
+        "sha256": "cd48f060feb8863c6a43bfcb017b57f29d8b3f4970edb60938a4c4ce4dfb48d7",
+        "size_bytes": 7520
+      },
+      "backend/simulation/data/synthetic/af_ml_001/outcome_evaluator.py": {
+        "description": "outcome_evaluator.py",
+        "sha256": "4e7783ba4c1bbdd895e6584428d3d9ff2067b3c1d1cb4d86f011ed0630679ed8",
+        "size_bytes": 6323
+      },
+      "tests/test_af_data_001_synthetic_pipeline.py": {
+        "description": "test_af_data_001_synthetic_pipeline.py",
+        "sha256": "31311c4de8c3e2f973d5df5817da306f6d8702e5a6ed1482030877fb6c16af54",
+        "size_bytes": 13518
+      },
+      "tests/test_af_data_001_qualification.py": {
+        "description": "test_af_data_001_qualification.py",
+        "sha256": "386cda4277183d20c876e82e9430af56f3409696bb956b583a8d2386e4921369",
+        "size_bytes": 4452
+      },
+      "tests/test_af_ml_001_adapter_qualification.py": {
+        "description": "test_af_ml_001_adapter_qualification.py",
+        "sha256": "ad65945ca4f22cd380abf6772dd94d374dee8a423d42b365adfb4b361794afd7",
+        "size_bytes": 4007
+      },
+      "tests/test_af_ml_001_launch_isolation.py": {
+        "description": "test_af_ml_001_launch_isolation.py",
+        "sha256": "b29092e4ed90795f7273875262e6aefc867b46cf9f8ba342a0a2629feda85589",
+        "size_bytes": 4839
+      }
+    },
+    "raw_inputs": {
+      "/home/kernelghost/.cache/kagglehub/datasets/muhamedumarjamil/crypto-and-gold-prices-dataset-20152025/versions/1/Crypto Data Since 2015.csv": {
+        "description": "raw_kaggle_csv",
+        "sha256": "22a1548135f40cdc89a08e22d0ee14330253e00f8f6868ddc401548834ef990d",
+        "size_bytes": 610818
+      }
+    },
+    "generated_evaluation_artifacts": {
+      "data/synthetic_quarantine/synthetic_market_daily_normalized.parquet": {
+        "description": "normalized_parquet",
+        "sha256": "4c29ad71cf5f95ef216f42d1421a6d68ebf7e0a3aea309a5fae0da6a8c9dc755",
+        "size_bytes": 344424
+      },
+      "data/synthetic_quarantine/synthetic_daily_features.parquet": {
+        "description": "features_parquet",
+        "sha256": "b1ebcb32414cb49914e18720e9cdf1061746c984c31c28cb5c3d9b1516aa0253",
+        "size_bytes": 5067711
+      },
+      "data/synthetic_quarantine/features_manifest.json": {
+        "description": "features_manifest_json",
+        "sha256": "068fe1a23e48973f6ef6fa43852898348485c77ec2d7649bac8a5586416122dc",
+        "size_bytes": 1048
+      },
+      "data/synthetic_quarantine/ingestion_manifest.json": {
+        "description": "ingestion_manifest_json",
+        "sha256": "64ad7351ddf32fdd423c1b20d5dee6ffa47bfd84a48add0a3dc1075d4b6ce55e",
+        "size_bytes": 803
+      },
+      "data/synthetic_quarantine/synthetic_data_dictionary.json": {
+        "description": "synthetic_data_dictionary_json",
+        "sha256": "661a8e8c95b90f61c6cec8a91b4b126e4871d8cdbd456fe27d42dd7b91d0fb5d",
+        "size_bytes": 4349
+      },
+      "labs/af-ml-001/evidence/controlled_inference_signals.parquet": {
+        "description": "inference_signals_parquet",
+        "sha256": "b28dbb55e25b473a431273555a0ec267a7713efedeae0fc52693f21697b4c044",
+        "size_bytes": 1318254
+      },
+      "labs/af-ml-001/evidence/signal_outcome_evaluations.parquet": {
+        "description": "outcome_evaluations_parquet",
+        "sha256": "3a1d207ad4c2b65a0ca4c04a288a31bbfed1471be4315f327b596aa3966ac29f",
+        "size_bytes": 3526434
+      },
+      "labs/af-ml-001/evidence/outcome_evaluation_summary.json": {
+        "description": "outcome_summary_json",
+        "sha256": "027c9e7e1090467dd88c003e096271bd8549411a2aa6fe6f5a176d84c74d6041",
+        "size_bytes": 15860
+      },
+      "labs/af-ml-001/evidence/frozen_dataset_manifest.json": {
+        "description": "frozen_dataset_manifest_json",
+        "sha256": "edddff26aacdcaaecc180fb14bef13c0e5db7be2d05f57e8d48d47a2afe9979d",
+        "size_bytes": 2351
+      },
+      "labs/af-ml-001/evidence/model_inspection_report.json": {
+        "description": "model_inspection_report_json",
+        "sha256": "87f4a5beba78283f59e889d3af2c1afe2fbbc40805fe9caeae5df5194a3c7929",
+        "size_bytes": 4503
+      },
+      "labs/af-ml-001/evidence/dataset_compatibility_matrix.json": {
+        "description": "dataset_compatibility_matrix_json",
+        "sha256": "5e8e262e354cc91d63ac4cf3c7d2d0aed4d06d6749d9a0cd4d46bc7b59cb080f",
+        "size_bytes": 4225
+      }
+    },
+    "environment_and_audit_logs": {
+      "labs/af-ml-001/evidence/audit_environment_lockfile.txt": {
+        "description": "environment_lockfile",
+        "sha256": "7ea2e80394ccbac0ad10f48352e8d3caaae07f569c487a34c99f788769aa260b",
+        "size_bytes": 296
+      },
+      "labs/af-ml-001/evidence/test_execution_results.txt": {
+        "description": "test_execution_results",
+        "sha256": "8b7ee590c23457e67d21eb7ec62059798872ac314f3ce21350a74b895bb89dcd",
+        "size_bytes": 5556
+      }
+    }
+  },
+  "out_of_scope_untracked_files_excluded": [
+    "backend/tests/simulation/test_af_sig_api_qualification.py (Phase 4 hourly engine test)",
+    "backend/tests/simulation/test_colab_signal_integration.py (Phase 4 remote tunnel canary test)",
+    "backend/tests/simulation/test_stage3_evidence_closure.py (Stage 3 partition boundary test)",
+    "tests/__pycache__/ (Python bytecode cache)"
+  ]
+}

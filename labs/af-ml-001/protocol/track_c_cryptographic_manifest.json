@@ -1,0 +1,44 @@
+{
+  "protocol_id": "AF-TRACK-C-PROSPECTIVE-PROTOCOL-001",
+  "protocol_name": "AlphaForge Track C Prospective Out-of-Sample Forward Evaluation",
+  "status": "PRE_REGISTERED_FROZEN",
+  "freeze_timestamp_utc": "2026-11-24T04:10:30Z",
+  "base_model": {
+    "repository": "Qwen/Qwen2.5-7B-Instruct",
+    "quantization": "NF4 4-bit (BitsAndBytes)",
+    "compute_dtype": "float16",
+    "device": "NVIDIA Tesla T4"
+  },
+  "prompt_template": "You are AlphaForge Decision 3. Classify the macro financial sentiment of this event for {asset} as exactly BULLISH, BEARISH, or NEUTRAL, and state your conviction score from 0.50 to 0.95.\n\nEvent: {headline}",
+  "decision_policy": {
+    "veto_confidence_threshold": 0.8,
+    "uncertainty_escalation_floor": 0.7,
+    "pipeline_stages": 6,
+    "portfolio_wide_risk_budget_cap_pct": 2.0
+  },
+  "cryptographic_hashes": {
+    "lora_adapter_weights": {
+      "path": "labs/ail-001/kaggle_full_decision3_out/output/adapter_decision3_final/adapter_model.safetensors",
+      "sha256": "b62b9b55487d99fda21ccad9d8bf7136695a4266ef1c4106d8f4e40989072186",
+      "size_bytes": 161533192
+    },
+    "lora_adapter_config": {
+      "path": "labs/ail-001/kaggle_full_decision3_out/output/adapter_decision3_final/adapter_config.json",
+      "sha256": "338100d18745d42eca9b3e42f75d0873edbe11730a03c2ea005ebcb9da7ff043",
+      "size_bytes": 1180
+    },
+    "supervisory_filter_code": {
+      "path": "backend/services/narrative_supervisory_filter.py",
+      "sha256": "15962896ca11bd7d9d67ff719137982ec751d0e6cc3b14fe5efaaab60ad89034",
+      "size_bytes": 8235
+    },
+    "regression_test_suite": {
+      "path": "backend/tests/simulation/test_narrative_supervisory_filter.py",
+      "sha256": "4c08c04e0b7022d8d2dfde84b626b1bb729318417904b6218481e58ae093e123",
+      "size_bytes": 6212
+    },
+    "prompt_template": {
+      "sha256": "c921bb5275b601df6b418a0441500a86fc4778f763ea7e0bd89dc9638451058b"
+    }
+  }
+}

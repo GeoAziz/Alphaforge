@@ -1,0 +1,19 @@
+{
+  "dataset_name": "af_fincorpus_v2",
+  "version": "2.0.0",
+  "total_records": 600,
+  "partitions": {
+    "Dev": {
+      "count": 400,
+      "filename": "af_fincorpus_v2_dev.jsonl"
+    },
+    "Val": {
+      "count": 100,
+      "filename": "af_fincorpus_v2_val.jsonl"
+    },
+    "Cert": {
+      "count": 100,
+      "filename": "af_fincorpus_v2_cert.jsonl"
+    }
+  }
+}
