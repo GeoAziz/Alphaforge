@@ -53,7 +53,7 @@ describe('HighConfidenceSignals Component', () => {
 
   it('allows sorting by confidence', async () => {
     render(<HighConfidenceSignals limit={10} />);
-    const sortButton = screen.getByDisplayValue('confidence');
+    const sortButton = screen.getByRole('combobox', { name: /sort by/i });
     fireEvent.change(sortButton, { target: { value: 'risk-reward' } });
     expect(sortButton).toHaveValue('risk-reward');
   });
@@ -69,10 +69,10 @@ describe('HighConfidenceSignals Component', () => {
     });
   });
 
-  it('shows confidence percentage', async () => {
+  it('does not present unverified confidence data', async () => {
     render(<HighConfidenceSignals limit={5} />);
     await waitFor(() => {
-      expect(screen.queryByText(/%/)).toBeInTheDocument();
+      expect(screen.getByText(/Signal data unavailable/i)).toBeInTheDocument();
     });
   });
 });
@@ -102,7 +102,7 @@ describe('RiskManagementDashboard Component', () => {
   it('shows position risk breakdown', async () => {
     render(<RiskManagementDashboard userId="test" />);
     await waitFor(() => {
-      expect(screen.getByText(/Position Risk Breakdown/i)).toBeInTheDocument();
+      expect(screen.getByText(/Position-risk breakdown/i)).toBeInTheDocument();
     });
   });
 });
@@ -236,6 +236,6 @@ describe('Accessibility', () => {
 
   it('has proper heading hierarchy', () => {
     render(<BeginnerDashboard userId="test" />);
-    expect(screen.queryByRole('heading')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Subscriber overview/i })).toBeInTheDocument();
   });
 });
