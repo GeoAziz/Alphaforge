@@ -1,0 +1,110 @@
+{
+  "manifest_version": "1.1",
+  "audit_id": "TV-CHART-ANATOMY-002",
+  "artifacts": [
+    {
+      "id": "TVC2-01_top_toolbar_baseline",
+      "role": "initial_top_toolbar",
+      "filePath": "/home/kernelghost/Parrot-Dev/Dev/Done/alphaforge/docs/research/tv-research-002/evidence/TVC2-01_top_toolbar_baseline.png",
+      "bytes": 157049,
+      "sha256": "8ff7578ccca4a41c88dfea4b608355c4dc05a25535ed7e7f8ae8d2b9995e7e92",
+      "captureUtc": "2026-12-02T14:43:53.551Z"
+    },
+    {
+      "id": "TVC2-02_symbol_search",
+      "role": "symbol_search_dialog",
+      "filePath": "/home/kernelghost/Parrot-Dev/Dev/Done/alphaforge/docs/research/tv-research-002/evidence/TVC2-02_symbol_search.png",
+      "bytes": 237468,
+      "sha256": "b8a3949eb8468324418c06c8e3c7db34dfdbee19cec15042ddf5ecdcd27b78ca",
+      "captureUtc": "2026-12-02T14:43:54.407Z"
+    },
+    {
+      "id": "TVC2-03_compare_symbol",
+      "role": "compare_add_symbol_dialog",
+      "filePath": "/home/kernelghost/Parrot-Dev/Dev/Done/alphaforge/docs/research/tv-research-002/evidence/TVC2-03_compare_symbol.png",
+      "bytes": 151290,
+      "sha256": "9d4b7c06d0c8e764ecb425af5243eced749a3c0b3931c0c8f8fcac9d076c7af9",
+      "captureUtc": "2026-12-02T14:43:55.623Z"
+    },
+    {
+      "id": "TVC2-04_timeframe_dropdown",
+      "role": "timeframe_interval_dropdown",
+      "filePath": "/home/kernelghost/Parrot-Dev/Dev/Done/alphaforge/docs/research/tv-research-002/evidence/TVC2-04_timeframe_dropdown.png",
+      "bytes": 151268,
+      "sha256": "e36de0e16e24f9aa50df66b02f71ba9a11c0e3d25bfc2143a9a3f023fe2806ed",
+      "captureUtc": "2026-12-02T14:43:56.570Z"
+    },
+    {
+      "id": "TVC2-05_alert_dialog",
+      "role": "alert_creation_dialog",
+      "filePath": "/home/kernelghost/Parrot-Dev/Dev/Done/alphaforge/docs/research/tv-research-002/evidence/TVC2-05_alert_dialog.png",
+      "bytes": 152051,
+      "sha256": "93b8a0ff44560633bd57a218fb6973fdf5fd90e027d9e7fd02d8aadaf40b0513",
+      "captureUtc": "2026-12-02T14:43:57.584Z"
+    },
+    {
+      "id": "TVC2-06_quick_search",
+      "role": "quick_search_dialog",
+      "filePath": "/home/kernelghost/Parrot-Dev/Dev/Done/alphaforge/docs/research/tv-research-002/evidence/TVC2-06_quick_search.png",
+      "bytes": 152074,
+      "sha256": "024bb7a2a216e13b4c351a526e67533e2b01ae2910829999f56e5f81eb2c6bea",
+      "captureUtc": "2026-12-02T14:43:58.700Z"
+    },
+    {
+      "id": "TVC2-07_snapshot_menu",
+      "role": "snapshot_export_menu",
+      "filePath": "/home/kernelghost/Parrot-Dev/Dev/Done/alphaforge/docs/research/tv-research-002/evidence/TVC2-07_snapshot_menu.png",
+      "bytes": 160474,
+      "sha256": "e1af3ab404c0050f6e385ecc7d85f66be257baad70db58baaeef0938c2408a96",
+      "captureUtc": "2026-12-02T14:43:59.837Z"
+    },
+    {
+      "id": "TVC2-08_bar_replay_active",
+      "role": "bar_replay_toolbar_active",
+      "filePath": "/home/kernelghost/Parrot-Dev/Dev/Done/alphaforge/docs/research/tv-research-002/evidence/TVC2-08_bar_replay_active.png",
+      "bytes": 150716,
+      "sha256": "85df8e8206a988c0a3efd9fc944c8658defb4c1e40ab46b818d893be461f7bdb",
+      "captureUtc": "2026-12-02T14:48:11.966Z"
+    },
+    {
+      "id": "TVC2-09_layout_menu_open",
+      "role": "layout_setup_grid_and_sync",
+      "filePath": "/home/kernelghost/Parrot-Dev/Dev/Done/alphaforge/docs/research/tv-research-002/evidence/TVC2-09_layout_menu_open.png",
+      "bytes": 151121,
+      "sha256": "0cc57f02d956c1bcce49a27080bffc9e4de5d6c23667cd69d5e686590aa9cb63",
+      "captureUtc": "2026-12-02T14:48:13.441Z"
+    },
+    {
+      "id": "TVC2-10_settings_status_line",
+      "role": "chart_settings_status_line",
+      "filePath": "/home/kernelghost/Parrot-Dev/Dev/Done/alphaforge/docs/research/tv-research-002/evidence/TVC2-10_settings_status_line.png",
+      "bytes": 151125,
+      "sha256": "14c44f32108e170b3fd833b91901fab8d4444411c981fd779e6769f5d083b105",
+      "captureUtc": "2026-12-02T14:48:15.261Z"
+    },
+    {
+      "id": "TVC2-11_settings_scales",
+      "role": "chart_settings_scales_and_lines",
+      "filePath": "/home/kernelghost/Parrot-Dev/Dev/Done/alphaforge/docs/research/tv-research-002/evidence/TVC2-11_settings_scales.png",
+      "bytes": 151109,
+      "sha256": "c3c794e358e229931075fbc59fa1f7720c9a4414ff1b11a406623ae3e5c05da5",
+      "captureUtc": "2026-12-02T14:48:15.802Z"
+    },
+    {
+      "id": "TVC2-12_settings_canvas",
+      "role": "chart_settings_canvas",
+      "filePath": "/home/kernelghost/Parrot-Dev/Dev/Done/alphaforge/docs/research/tv-research-002/evidence/TVC2-12_settings_canvas.png",
+      "bytes": 181656,
+      "sha256": "ef3c9c70a2b97ca4c96dfaa7702bc7bc94a37ec97f6f5bc90a8b2d719926f1b5",
+      "captureUtc": "2026-12-02T14:48:18.474Z"
+    },
+    {
+      "id": "TVC2-13_trade_panel",
+      "role": "trade_broker_paper_panel",
+      "filePath": "/home/kernelghost/Parrot-Dev/Dev/Done/alphaforge/docs/research/tv-research-002/evidence/TVC2-13_trade_panel.png",
+      "bytes": 150526,
+      "sha256": "d452b3990c352d24a2ee5f03389f8519aa8d5ccbe61a95db2561df664e98bf95",
+      "captureUtc": "2026-12-02T14:48:20.098Z"
+    }
+  ]
+}

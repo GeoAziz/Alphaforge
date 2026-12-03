@@ -1,0 +1,552 @@
+{
+  "manifest_version": "1.4",
+  "audit_id": "TV-CHART-ANATOMY-001",
+  "generated_utc": "2026-12-02T12:12:00Z",
+  "manifest_status": "ATTACHED_SINGLE_OPERATOR_AUTHENTICATED_AND_GUEST_CAPTURES",
+  "instrumented_dom_geometry_1920x993": {
+    "headerToolbar": {
+      "x": 52,
+      "y": 0,
+      "w": 1868,
+      "h": 38
+    },
+    "leftToolbar": {
+      "x": 0,
+      "y": 42,
+      "w": 52,
+      "h": 951
+    },
+    "centerChartArea": {
+      "x": 56,
+      "y": 42,
+      "w": 1514,
+      "h": 951
+    },
+    "rightSidebar": {
+      "x": 1574,
+      "y": 42,
+      "w": 346,
+      "h": 951
+    },
+    "priceAxis": {
+      "x": 1508,
+      "y": 42,
+      "w": 62,
+      "h": 884
+    },
+    "timeAxis": {
+      "x": 56,
+      "y": 926,
+      "w": 1452,
+      "h": 28
+    }
+  },
+  "artifacts": [
+    {
+      "evidence_id": "TVCA-CAP-001-ANN",
+      "artifact_role": "annotated_screenshot_CA-S01_to_CA-S12",
+      "file_path": "docs/research/tv-research-001/evidence/TVCA-CAP-001_annotated.png",
+      "status": "CAPTURED_OBSERVED",
+      "capture_environment": {
+        "target_url": "https://www.tradingview.com/chart/",
+        "os": "Linux x86_64",
+        "browser": "Chrome/158.0.8127.107",
+        "browser_css_viewport_px": "1920x993",
+        "device_pixel_ratio": 1,
+        "browser_zoom": "100%",
+        "touch_emulation": false,
+        "capture_timestamp_utc": "2026-12-02T11:39:44Z"
+      },
+      "provenance": {
+        "operator": "Antigravity Research Agent (CDP Page.captureScreenshot on 127.0.0.1:9222)",
+        "file_size_bytes": 248569,
+        "sha256": "b96290acd418082c7eb3984abc07bfeb7a623b7811462a35382020d1393ab9fe",
+        "redaction_status": "No personal account name, email, or broker credentials retained"
+      }
+    },
+    {
+      "evidence_id": "TVCA-CAP-001",
+      "artifact_role": "original_unmodified_desktop_baseline",
+      "file_path": "docs/research/tv-research-001/evidence/TVCA-CAP-001_original.png",
+      "status": "CAPTURED_OBSERVED",
+      "capture_environment": {
+        "target_url": "https://www.tradingview.com/chart/",
+        "os": "Linux x86_64",
+        "browser": "Chrome/158.0.8127.107",
+        "browser_css_viewport_px": "1920x993",
+        "device_pixel_ratio": 1,
+        "browser_zoom": "100%",
+        "touch_emulation": false,
+        "capture_timestamp_utc": "2026-12-02T11:38:42.845Z"
+      },
+      "provenance": {
+        "operator": "Antigravity Research Agent (CDP Page.captureScreenshot on 127.0.0.1:9222)",
+        "file_size_bytes": 217762,
+        "sha256": "e6ea833673d512cd61c3d321246b45dd92e4ae9a873d831b55d893bef96f2ea5",
+        "redaction_status": "No personal account name, email, or broker credentials retained"
+      }
+    },
+    {
+      "evidence_id": "TVCA-CAP-002",
+      "artifact_role": "crosshair_hover_on_canvas",
+      "file_path": "docs/research/tv-research-001/evidence/TVCA-CAP-002_crosshair_hover.png",
+      "status": "CAPTURED_OBSERVED",
+      "capture_environment": {
+        "target_url": "https://www.tradingview.com/chart/",
+        "os": "Linux x86_64",
+        "browser": "Chrome/158.0.8127.107",
+        "browser_css_viewport_px": "1920x993",
+        "device_pixel_ratio": 1,
+        "browser_zoom": "100%",
+        "touch_emulation": false,
+        "capture_timestamp_utc": "2026-12-02T11:46:14Z"
+      },
+      "provenance": {
+        "operator": "Antigravity Research Agent (CDP Page.captureScreenshot on 127.0.0.1:9222)",
+        "file_size_bytes": 468071,
+        "sha256": "d2d522494a03bb6d6b0e9666e8f58270164a88cc6ea7828cc9233da51eefdfa1",
+        "redaction_status": "No personal account name, email, or broker credentials retained"
+      }
+    },
+    {
+      "evidence_id": "TVCA-CAP-003",
+      "artifact_role": "canvas_wheel_zoom",
+      "file_path": "docs/research/tv-research-001/evidence/TVCA-CAP-003_wheel_zoom.png",
+      "status": "CAPTURED_OBSERVED",
+      "capture_environment": {
+        "target_url": "https://www.tradingview.com/chart/",
+        "os": "Linux x86_64",
+        "browser": "Chrome/158.0.8127.107",
+        "browser_css_viewport_px": "1920x993",
+        "device_pixel_ratio": 1,
+        "browser_zoom": "100%",
+        "touch_emulation": false,
+        "capture_timestamp_utc": "2026-12-02T11:46:15Z"
+      },
+      "provenance": {
+        "operator": "Antigravity Research Agent (CDP Page.captureScreenshot on 127.0.0.1:9222)",
+        "file_size_bytes": 453828,
+        "sha256": "e73399b328c8a107918a2626c9401315e03b12034d38d1d6e928895911da0bf0",
+        "redaction_status": "No personal account name, email, or broker credentials retained"
+      }
+    },
+    {
+      "evidence_id": "TVCA-CAP-004",
+      "artifact_role": "authenticated_canvas_right_click_context_menu",
+      "file_path": "docs/research/tv-research-001/evidence/TVCA-CAP-004_canvas_context_menu.png",
+      "status": "CAPTURED_OBSERVED",
+      "capture_environment": {
+        "target_url": "https://www.tradingview.com/chart/",
+        "os": "Linux x86_64",
+        "browser": "Chrome/158.0.8127.107",
+        "browser_css_viewport_px": "1920x993",
+        "device_pixel_ratio": 1,
+        "browser_zoom": "100%",
+        "touch_emulation": false,
+        "capture_timestamp_utc": "2026-12-02T11:56:29Z"
+      },
+      "provenance": {
+        "operator": "Antigravity Research Agent (CDP Page.captureScreenshot on 127.0.0.1:9222)",
+        "file_size_bytes": 244096,
+        "sha256": "469954cc18b27f89d223f04218919661d78b96cfebabc11d9c21886fda1be687",
+        "redaction_status": "No personal account name, email, or broker credentials retained"
+      }
+    },
+    {
+      "evidence_id": "TVCA-CAP-005",
+      "artifact_role": "chart_types_dropdown_menu",
+      "file_path": "docs/research/tv-research-001/evidence/TVCA-CAP-005_chart_types_menu.png",
+      "status": "CAPTURED_OBSERVED",
+      "capture_environment": {
+        "target_url": "https://www.tradingview.com/chart/",
+        "os": "Linux x86_64",
+        "browser": "Chrome/158.0.8127.107",
+        "browser_css_viewport_px": "1920x993",
+        "device_pixel_ratio": 1,
+        "browser_zoom": "100%",
+        "touch_emulation": false,
+        "capture_timestamp_utc": "2026-12-02T11:46:16Z"
+      },
+      "provenance": {
+        "operator": "Antigravity Research Agent (CDP Page.captureScreenshot on 127.0.0.1:9222)",
+        "file_size_bytes": 465196,
+        "sha256": "0f8bb736228f620ab294ddad32bca341f421abc995d2581f810e4d628214243e",
+        "redaction_status": "No personal account name, email, or broker credentials retained"
+      }
+    },
+    {
+      "evidence_id": "TVCA-CAP-006",
+      "artifact_role": "chart_settings_dialog_7_tabs",
+      "file_path": "docs/research/tv-research-001/evidence/TVCA-CAP-006_chart_settings.png",
+      "status": "CAPTURED_OBSERVED",
+      "capture_environment": {
+        "target_url": "https://www.tradingview.com/chart/",
+        "os": "Linux x86_64",
+        "browser": "Chrome/158.0.8127.107",
+        "browser_css_viewport_px": "1920x993",
+        "device_pixel_ratio": 1,
+        "browser_zoom": "100%",
+        "touch_emulation": false,
+        "capture_timestamp_utc": "2026-12-02T11:46:17Z"
+      },
+      "provenance": {
+        "operator": "Antigravity Research Agent (CDP Page.captureScreenshot on 127.0.0.1:9222)",
+        "file_size_bytes": 445081,
+        "sha256": "4940c079de9485eab45b8cdfd401f50af9b2e20074ab34f6f838275ad9e83f7b",
+        "redaction_status": "No personal account name, email, or broker credentials retained"
+      }
+    },
+    {
+      "evidence_id": "TVCA-CAP-007",
+      "artifact_role": "indicators_metrics_strategies_dialog",
+      "file_path": "docs/research/tv-research-001/evidence/TVCA-CAP-007_indicators_dialog.png",
+      "status": "CAPTURED_OBSERVED",
+      "capture_environment": {
+        "target_url": "https://www.tradingview.com/chart/",
+        "os": "Linux x86_64",
+        "browser": "Chrome/158.0.8127.107",
+        "browser_css_viewport_px": "1920x993",
+        "device_pixel_ratio": 1,
+        "browser_zoom": "100%",
+        "touch_emulation": false,
+        "capture_timestamp_utc": "2026-12-02T11:47:10Z"
+      },
+      "provenance": {
+        "operator": "Antigravity Research Agent (CDP Page.captureScreenshot on 127.0.0.1:9222)",
+        "file_size_bytes": 272420,
+        "sha256": "e33a7ab5e4f438e350546cba31ca4652b5ac2bfec65f7a6a97ca4d265f755284",
+        "redaction_status": "No personal account name, email, or broker credentials retained"
+      }
+    },
+    {
+      "evidence_id": "TVCA-CAP-009",
+      "artifact_role": "authenticated_trendline_anchor_placed_and_floating_toolbar",
+      "file_path": "docs/research/tv-research-001/evidence/TVCA-CAP-009_trendline_anchor_placed.png",
+      "status": "CAPTURED_OBSERVED",
+      "capture_environment": {
+        "target_url": "https://www.tradingview.com/chart/",
+        "os": "Linux x86_64",
+        "browser": "Chrome/158.0.8127.107",
+        "browser_css_viewport_px": "1920x993",
+        "device_pixel_ratio": 1,
+        "browser_zoom": "100%",
+        "touch_emulation": false,
+        "capture_timestamp_utc": "2026-12-02T11:56:40Z"
+      },
+      "provenance": {
+        "operator": "Antigravity Research Agent (CDP Page.captureScreenshot on 127.0.0.1:9222)",
+        "file_size_bytes": 232343,
+        "sha256": "e6934c081d82b0d582e5621926de475200a3ce6badb44fd4813190f633d8a4aa",
+        "redaction_status": "No personal account name, email, or broker credentials retained"
+      }
+    },
+    {
+      "evidence_id": "TVCA-CAP-011",
+      "artifact_role": "right_sidebar_alerts_panel",
+      "file_path": "docs/research/tv-research-001/evidence/TVCA-CAP-011_sidebar_alerts.png",
+      "status": "CAPTURED_OBSERVED",
+      "capture_environment": {
+        "target_url": "https://www.tradingview.com/chart/",
+        "os": "Linux x86_64",
+        "browser": "Chrome/158.0.8127.107",
+        "browser_css_viewport_px": "1920x993",
+        "device_pixel_ratio": 1,
+        "browser_zoom": "100%",
+        "touch_emulation": false,
+        "capture_timestamp_utc": "2026-12-02T11:47:15Z"
+      },
+      "provenance": {
+        "operator": "Antigravity Research Agent (CDP Page.captureScreenshot on 127.0.0.1:9222)",
+        "file_size_bytes": 154370,
+        "sha256": "6cf0ae3ac979ad9780010e4375207345c4e04012761563785b9b97a4d84be6ae",
+        "redaction_status": "No personal account name, email, or broker credentials retained"
+      }
+    },
+    {
+      "evidence_id": "TVCA-CAP-012",
+      "artifact_role": "right_sidebar_object_tree_panel",
+      "file_path": "docs/research/tv-research-001/evidence/TVCA-CAP-012_sidebar_object_tree.png",
+      "status": "CAPTURED_OBSERVED",
+      "capture_environment": {
+        "target_url": "https://www.tradingview.com/chart/",
+        "os": "Linux x86_64",
+        "browser": "Chrome/158.0.8127.107",
+        "browser_css_viewport_px": "1920x993",
+        "device_pixel_ratio": 1,
+        "browser_zoom": "100%",
+        "touch_emulation": false,
+        "capture_timestamp_utc": "2026-12-02T11:47:16Z"
+      },
+      "provenance": {
+        "operator": "Antigravity Research Agent (CDP Page.captureScreenshot on 127.0.0.1:9222)",
+        "file_size_bytes": 146566,
+        "sha256": "40e8e1b8f642df9caa48065f44551061f90ee644c298783f4e71cc47d793afcf",
+        "redaction_status": "No personal account name, email, or broker credentials retained"
+      }
+    },
+    {
+      "evidence_id": "TVCA-CAP-014",
+      "artifact_role": "responsive_desktop_1366x768",
+      "file_path": "docs/research/tv-research-001/evidence/TVCA-CAP-014_desktop_1366x768.png",
+      "status": "CAPTURED_OBSERVED",
+      "capture_environment": {
+        "target_url": "https://www.tradingview.com/chart/",
+        "os": "Linux x86_64",
+        "browser": "Chrome/158.0.8127.107",
+        "browser_css_viewport_px": "1366x768",
+        "device_pixel_ratio": 1,
+        "browser_zoom": "100%",
+        "touch_emulation": false,
+        "capture_timestamp_utc": "2026-12-02T11:48:43Z"
+      },
+      "provenance": {
+        "operator": "Antigravity Research Agent (CDP Page.captureScreenshot on 127.0.0.1:9222)",
+        "file_size_bytes": 388646,
+        "sha256": "b1d6787e01e6fc804fd74b0a561b7556008fbc22a5aa2bdcd190995c1c841eb4",
+        "redaction_status": "No personal account name, email, or broker credentials retained"
+      }
+    },
+    {
+      "evidence_id": "TVCA-CAP-015",
+      "artifact_role": "responsive_desktop_1280x720",
+      "file_path": "docs/research/tv-research-001/evidence/TVCA-CAP-015_desktop_1280x720.png",
+      "status": "CAPTURED_OBSERVED",
+      "capture_environment": {
+        "target_url": "https://www.tradingview.com/chart/",
+        "os": "Linux x86_64",
+        "browser": "Chrome/158.0.8127.107",
+        "browser_css_viewport_px": "1280x720",
+        "device_pixel_ratio": 1,
+        "browser_zoom": "100%",
+        "touch_emulation": false,
+        "capture_timestamp_utc": "2026-12-02T11:48:45Z"
+      },
+      "provenance": {
+        "operator": "Antigravity Research Agent (CDP Page.captureScreenshot on 127.0.0.1:9222)",
+        "file_size_bytes": 364166,
+        "sha256": "196196ec8f31ec6631722eb1bfabd1b63c109eb4ed6b7c17942e8217fef55b94",
+        "redaction_status": "No personal account name, email, or broker credentials retained"
+      }
+    },
+    {
+      "evidence_id": "TVCA-CAP-016",
+      "artifact_role": "responsive_tablet_portrait_768x1024",
+      "file_path": "docs/research/tv-research-001/evidence/TVCA-CAP-016_tablet_768x1024.png",
+      "status": "CAPTURED_OBSERVED",
+      "capture_environment": {
+        "target_url": "https://www.tradingview.com/chart/",
+        "os": "Linux x86_64",
+        "browser": "Chrome/158.0.8127.107",
+        "browser_css_viewport_px": "768x1024",
+        "device_pixel_ratio": 2,
+        "browser_zoom": "100%",
+        "touch_emulation": true,
+        "capture_timestamp_utc": "2026-12-02T11:48:47Z"
+      },
+      "provenance": {
+        "operator": "Antigravity Research Agent (CDP Page.captureScreenshot on 127.0.0.1:9222)",
+        "file_size_bytes": 998541,
+        "sha256": "f34f3725c926a0292f65896b5b157a05fc3b13bab78399ae5dc356f58821409b",
+        "redaction_status": "No personal account name, email, or broker credentials retained"
+      }
+    },
+    {
+      "evidence_id": "TVCA-CAP-017",
+      "artifact_role": "responsive_tablet_landscape_1024x768",
+      "file_path": "docs/research/tv-research-001/evidence/TVCA-CAP-017_tablet_1024x768.png",
+      "status": "CAPTURED_OBSERVED",
+      "capture_environment": {
+        "target_url": "https://www.tradingview.com/chart/",
+        "os": "Linux x86_64",
+        "browser": "Chrome/158.0.8127.107",
+        "browser_css_viewport_px": "1024x768",
+        "device_pixel_ratio": 2,
+        "browser_zoom": "100%",
+        "touch_emulation": true,
+        "capture_timestamp_utc": "2026-12-02T11:48:49Z"
+      },
+      "provenance": {
+        "operator": "Antigravity Research Agent (CDP Page.captureScreenshot on 127.0.0.1:9222)",
+        "file_size_bytes": 932107,
+        "sha256": "ea608c6ccea098ff4cf770a8f31f82f37f053766a739b06c56586d48c941ce50",
+        "redaction_status": "No personal account name, email, or broker credentials retained"
+      }
+    },
+    {
+      "evidence_id": "TVCA-CAP-018",
+      "artifact_role": "responsive_smartphone_portrait_390x844",
+      "file_path": "docs/research/tv-research-001/evidence/TVCA-CAP-018_smartphone_390x844.png",
+      "status": "CAPTURED_OBSERVED",
+      "capture_environment": {
+        "target_url": "https://www.tradingview.com/chart/",
+        "os": "Linux x86_64",
+        "browser": "Chrome/158.0.8127.107",
+        "browser_css_viewport_px": "390x844",
+        "device_pixel_ratio": 2,
+        "browser_zoom": "100%",
+        "touch_emulation": true,
+        "capture_timestamp_utc": "2026-12-02T11:48:51Z"
+      },
+      "provenance": {
+        "operator": "Antigravity Research Agent (CDP Page.captureScreenshot on 127.0.0.1:9222)",
+        "file_size_bytes": 132649,
+        "sha256": "6180ddebc8bce203781cf3a85fd28b253887c5a273f48df9dbc2e5d196ab4b85",
+        "redaction_status": "No personal account name, email, or broker credentials retained"
+      }
+    },
+    {
+      "evidence_id": "TVCA-CAP-019",
+      "artifact_role": "authenticated_desktop_baseline",
+      "file_path": "docs/research/tv-research-001/evidence/TVCA-CAP-019_auth_baseline.png",
+      "status": "CAPTURED_OBSERVED",
+      "capture_environment": {
+        "target_url": "https://www.tradingview.com/chart/",
+        "os": "Linux x86_64",
+        "browser": "Chrome/158.0.8127.107",
+        "browser_css_viewport_px": "1920x993",
+        "device_pixel_ratio": 1,
+        "browser_zoom": "100%",
+        "touch_emulation": false,
+        "capture_timestamp_utc": "2026-12-02T11:56:25Z"
+      },
+      "provenance": {
+        "operator": "Antigravity Research Agent (CDP Page.captureScreenshot on 127.0.0.1:9222)",
+        "file_size_bytes": 219202,
+        "sha256": "494791884f7a00031c4cdba6e6f50d6f498ed4aa64896c0a18bd573c7e24c97d",
+        "redaction_status": "No personal account name, email, or broker credentials retained"
+      }
+    },
+    {
+      "evidence_id": "TVCA-CAP-020",
+      "artifact_role": "authenticated_two_point_trendline_and_floating_toolbar",
+      "file_path": "docs/research/tv-research-001/evidence/TVCA-CAP-020_trendline_completed.png",
+      "status": "CAPTURED_OBSERVED",
+      "capture_environment": {
+        "target_url": "https://www.tradingview.com/chart/",
+        "os": "Linux x86_64",
+        "browser": "Chrome/158.0.8127.107",
+        "browser_css_viewport_px": "1920x993",
+        "device_pixel_ratio": 1,
+        "browser_zoom": "100%",
+        "touch_emulation": false,
+        "capture_timestamp_utc": "2026-12-02T11:59:35Z"
+      },
+      "provenance": {
+        "operator": "Antigravity Research Agent (CDP Page.captureScreenshot on 127.0.0.1:9222)",
+        "file_size_bytes": 246684,
+        "sha256": "9c56ba8fd2c513e503df57d22acf42e6552bc27d71b605328cff001d97837507",
+        "redaction_status": "No personal account name, email, or broker credentials retained"
+      }
+    },
+    {
+      "evidence_id": "TVCA-CAP-022",
+      "artifact_role": "authenticated_rsi_study_pane_added",
+      "file_path": "docs/research/tv-research-001/evidence/TVCA-CAP-022_rsi_study_pane.png",
+      "status": "CAPTURED_OBSERVED",
+      "capture_environment": {
+        "target_url": "https://www.tradingview.com/chart/",
+        "os": "Linux x86_64",
+        "browser": "Chrome/158.0.8127.107",
+        "browser_css_viewport_px": "1920x993",
+        "device_pixel_ratio": 1,
+        "browser_zoom": "100%",
+        "touch_emulation": false,
+        "capture_timestamp_utc": "2026-12-02T11:59:40Z"
+      },
+      "provenance": {
+        "operator": "Antigravity Research Agent (CDP Page.captureScreenshot on 127.0.0.1:9222)",
+        "file_size_bytes": 319918,
+        "sha256": "73748d729ac17b0559f99a0a885c742437d7528bdd5f4b93cf427f0b0a9392dc",
+        "redaction_status": "No personal account name, email, or broker credentials retained"
+      }
+    },
+    {
+      "evidence_id": "TVCA-CAP-026",
+      "artifact_role": "authenticated_rsi_pane_with_right_sidebar_collapsed",
+      "file_path": "docs/research/tv-research-001/evidence/TVCA-CAP-026_rsi_pane_sidebar_collapsed.png",
+      "status": "CAPTURED_OBSERVED",
+      "capture_environment": {
+        "target_url": "https://www.tradingview.com/chart/",
+        "os": "Linux x86_64",
+        "browser": "Chrome/158.0.8127.107",
+        "browser_css_viewport_px": "1920x993",
+        "device_pixel_ratio": 1,
+        "browser_zoom": "100%",
+        "touch_emulation": false,
+        "capture_timestamp_utc": "2026-12-02T11:59:44Z"
+      },
+      "provenance": {
+        "operator": "Antigravity Research Agent (CDP Page.captureScreenshot on 127.0.0.1:9222)",
+        "file_size_bytes": 177862,
+        "sha256": "2dc03807a98bb685a248ad5f3ba4662f6904272677d3817aece9f199afb8c5a9",
+        "redaction_status": "No personal account name, email, or broker credentials retained"
+      }
+    },
+    {
+      "evidence_id": "TVCA-CAP-027",
+      "artifact_role": "basic_plan_1_saved_layout_entitlement_gate",
+      "file_path": "docs/research/tv-research-001/evidence/TVCA-CAP-027_basic_plan_save_limit_gate.png",
+      "status": "CAPTURED_OBSERVED",
+      "capture_environment": {
+        "target_url": "https://www.tradingview.com/chart/",
+        "os": "Linux x86_64",
+        "browser": "Chrome/158.0.8127.107",
+        "browser_css_viewport_px": "1920x993",
+        "device_pixel_ratio": 1,
+        "browser_zoom": "100%",
+        "touch_emulation": false,
+        "capture_timestamp_utc": "2026-12-02T12:11:21Z"
+      },
+      "provenance": {
+        "operator": "Antigravity Research Agent (CDP Page.captureScreenshot on 127.0.0.1:9222)",
+        "file_size_bytes": 275781,
+        "sha256": "08d3d33b2a04e960da4611b9125b5c1e0a5aa3557c8d4bd42a35590b10fad509",
+        "redaction_status": "No personal account name, email, or broker credentials retained"
+      }
+    },
+    {
+      "evidence_id": "TVCA-CAP-028",
+      "artifact_role": "chart_loading_spinner_state_during_reload",
+      "file_path": "docs/research/tv-research-001/evidence/TVCA-CAP-028_chart_loading_state.png",
+      "status": "CAPTURED_OBSERVED",
+      "capture_environment": {
+        "target_url": "https://www.tradingview.com/chart/",
+        "os": "Linux x86_64",
+        "browser": "Chrome/158.0.8127.107",
+        "browser_css_viewport_px": "1920x993",
+        "device_pixel_ratio": 1,
+        "browser_zoom": "100%",
+        "touch_emulation": false,
+        "capture_timestamp_utc": "2026-12-02T12:11:23Z"
+      },
+      "provenance": {
+        "operator": "Antigravity Research Agent (CDP Page.captureScreenshot on 127.0.0.1:9222)",
+        "file_size_bytes": 12965,
+        "sha256": "c8ad796dcecf1f8fea87bcc6aa1b3fe912bf652627567515e2d1d9886a1cd7a5",
+        "redaction_status": "No personal account name, email, or broker credentials retained"
+      }
+    },
+    {
+      "evidence_id": "TVCA-CAP-029",
+      "artifact_role": "reloaded_saved_layout_persistence_nvda_4h",
+      "file_path": "docs/research/tv-research-001/evidence/TVCA-CAP-029_reloaded_saved_layout_nvda.png",
+      "status": "CAPTURED_OBSERVED",
+      "capture_environment": {
+        "target_url": "https://www.tradingview.com/chart/",
+        "os": "Linux x86_64",
+        "browser": "Chrome/158.0.8127.107",
+        "browser_css_viewport_px": "1920x993",
+        "device_pixel_ratio": 1,
+        "browser_zoom": "100%",
+        "touch_emulation": false,
+        "capture_timestamp_utc": "2026-12-02T12:11:25Z"
+      },
+      "provenance": {
+        "operator": "Antigravity Research Agent (CDP Page.captureScreenshot on 127.0.0.1:9222)",
+        "file_size_bytes": 134639,
+        "sha256": "4081c17a3d8bf7e5a00688628b579a5cafb512ca55ae7731738ff735065d61d4",
+        "redaction_status": "No personal account name, email, or broker credentials retained"
+      }
+    }
+  ]
+}

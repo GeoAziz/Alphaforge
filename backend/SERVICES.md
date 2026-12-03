@@ -29,7 +29,7 @@ alert_system, audit_log_service, automation_engine, backtest_service, binance_we
 ## Phase 2 Verification Complete (2026-07-20)
 
 All Phase 2 foundations checked and hardened:
-- **Market Intelligence Suite** — real on-chain data, liquidation heatmaps, funding rates all wired to live endpoints. Frontend pages consume real API data (verified: `/market-intelligence`, `/analytics` pages connect to real endpoints, not mocks).
+- **Market Intelligence Suite** — ticker, sentiment, funding, open-interest, and provider-health endpoints are wired to the dashboard. On-chain endpoints use database data by default; mock data requires explicit `ONCHAIN_USE_MOCK=true`. Liquidation exposure is an open-interest heuristic, not exchange-reported liquidation levels.
 - **Performance Analytics** — backend services wired (`portfolio_risk_analyzer`, `strategy_performance_monitor`), frontend consumes real data.
 - **Backtesting Lab** — real historical-replay engine (see below), API endpoints wired with auth, frontend page exists and integrates.
 - **Pro/VIP Tier Gating** — `TIER_LIMITS` constant added to `billing_service.py` (Basic: 2 exchanges/6 signals per week; Pro: 4 exchanges/10 signals; VIP: unlimited); exchange connection route now enforces max_exchanges gating per tier; all exchange routes (`/api/exchange/*`) now have ownership checks + auth.

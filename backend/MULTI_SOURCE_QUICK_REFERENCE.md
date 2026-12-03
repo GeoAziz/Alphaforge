@@ -5,7 +5,7 @@
 A complete multi-source data strategy replacing your Alpha Vantage-only dependency with:
 
 ### 1. **Data Sources** (4 providers with fallback logic)
-- **Binance**: Primary crypto source (unlimited, no rate limits on WebSocket)
+- **Binance**: Primary public crypto market-data source (no API key required for public endpoints; rate limits still apply)
 - **CoinGecko**: Backup crypto source (50 calls/min free tier)
 - **Polygon.io**: Stocks/forex (5 calls/min, already integrated)
 - **Smart routing**: Assets automatically routed to best source
@@ -105,6 +105,14 @@ Rank and return Top 50
 *Free tier APIs (all sources are free in MVP phase)
 
 ## Configuration
+
+For a friendly provider-by-provider walkthrough of where to get credentials,
+which features need them, and how to store them safely, see
+[API Keys & Data Setup Guide](API_KEYS_AND_DATA_SETUP_GUIDE.md).
+
+**Important:** Binance public market data does not require an API key. Binance
+credentials are only needed for private account access or trading; do not
+enable live trading just to retrieve prices.
 
 ### Environment Variables (in .env)
 

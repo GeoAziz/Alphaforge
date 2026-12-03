@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alphaforge.internal/schemas/af-ext-providers-002/canonical_event.schema.json",
+  "title": "AlphaForge External Intelligence Canonical Event",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "eventType",
+        "eventId",
+        "eventVersion",
+        "sourceEventId",
+        "providerId",
+        "providerSignalId",
+        "providerRevision",
+        "supersedesEventId",
+        "revisionType",
+        "identityMethod",
+        "identityConfidence",
+        "ingestionMethod",
+        "rawEvidenceRef",
+        "rawPayloadHash",
+        "assetSymbol",
+        "assetClass",
+        "direction",
+        "generatedAt",
+        "receivedAt",
+        "providerExpiresAt"
+      ],
+      "properties": {
+        "schemaVersion": { "type": "string", "const": "2.0.0" },
+        "eventType": { "type": "string", "const": "EXTERNAL_SIGNAL" },
+        "eventId": { "type": "string", "minLength": 1 },
+        "eventVersion": { "type": "integer", "minimum": 1 },
+        "sourceEventId": { "type": ["string", "null"] },
+        "providerId": { "type": "string", "minLength": 1 },
+        "providerSignalId": { "type": "string", "minLength": 1 },
+        "providerRevision": { "type": ["integer", "null"] },
+        "supersedesEventId": { "type": ["string", "null"] },
+        "revisionType": { "type": "string", "enum": ["CREATE", "UPDATE", "CANCEL", "EXPIRE"] },
+        "identityMethod": { "type": "string", "enum": ["NATIVE_SOURCE_ID", "FALLBACK_FINGERPRINT"] },
+        "identityConfidence": { "type": "string", "enum": ["NATIVE", "FALLBACK_UNCERTAIN"] },
+        "ingestionMethod": { "type": "string", "enum": ["WEBHOOK", "REST", "WEBSOCKET", "BOT", "CSV"] },
+        "rawEvidenceRef": { "type": "string", "minLength": 1 },
+        "rawPayloadHash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+        "assetSymbol": { "type": "string", "minLength": 1 },
+        "assetClass": { "type": "string", "enum": ["crypto", "fx", "equities", "commodities", "macro"] },
+        "direction": { "type": "string", "enum": ["LONG", "SHORT", "NEUTRAL"] },
+        "generatedAt": { "type": "string", "format": "date-time" },
+        "receivedAt": { "type": "string", "format": "date-time" },
+        "providerExpiresAt": { "type": ["string", "null"], "format": "date-time" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "eventType",
+        "eventId",
+        "targetEventId",
+        "expiryActor",
+        "expiryReason",
+        "platformExpiresAt",
+        "disposition"
+      ],
+      "properties": {
+        "schemaVersion": { "type": "string", "const": "2.0.0" },
+        "eventType": { "type": "string", "const": "PLATFORM_GOVERNANCE_EVENT" },
+        "eventId": { "type": "string", "minLength": 1 },
+        "targetEventId": { "type": "string", "minLength": 1 },
+        "expiryActor": { "type": "string", "const": "PLATFORM" },
+        "expiryReason": { "type": "string", "minLength": 1 },
+        "platformExpiresAt": { "type": "string", "format": "date-time" },
+        "disposition": { "type": "string", "enum": ["EXPIRED", "CONFLICT_UNRESOLVED", "INSUFFICIENT_EVIDENCE"] }
+      }
+    }
+  ]
+}
