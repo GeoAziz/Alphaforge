@@ -67,3 +67,34 @@ Economic Calendar — World Economic Events — TradingView.html
 Stock Heatmap — TradingView.html
 Stock Screener_ Search and Filter Stocks — TradingView.html
 TradingView Portfolios_ Investment Portfolio Visualizer & Tracker.html
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Root-level scratch, evidence, and media artifacts
+/*.tar.gz
+/*.mp4
+/mermaid-diagram.png
+/*-experience*.html
+/xray-mirror-poc.html
+/*_evidence.json
+/*_results.json
+/*_audit.json
+/market_insights_curl_result.json
+/af_alphaai_capability_battery.sh
+/test_all_curls.sh
+/audit_*.py
+/bootstrap_colab.py
+/dry_run_track_c.py
+/find_colab_files.py
+/generate_track_c_manifest.py
+/inspect_*.py
+/patch_*.py
+/reconcile_trades.py
+/run_*.py
+/setup_colab_server.py
+/start_colab_daemon.py
+/test_*.py
+/update_colab_server.py
+/upload_adapter_to_colab.py
