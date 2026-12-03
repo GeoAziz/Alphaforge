@@ -11,6 +11,7 @@ interface WebSocketMessage<T = any> {
 }
 
 interface UseWebSocketOptions {
+  enabled?: boolean;
   reconnect?: boolean;
   maxReconnect?: number;
   reconnectDelay?: number;
@@ -32,7 +33,7 @@ export function useWebSocket<T = any>(
   path: string,
   options: UseWebSocketOptions = {},
 ) {
-  const { reconnect = true, maxReconnect = 10, reconnectDelay = 1000 } = options;
+  const { enabled = true, reconnect = true, maxReconnect = 10, reconnectDelay = 1000 } = options;
 
   const [data, setData] = useState<T | null>(null);
   const [isConnected, setIsConnected] = useState(false);
@@ -48,6 +49,8 @@ export function useWebSocket<T = any>(
   const router = useRouter();
 
   const connect = useCallback(() => {
+    if (!enabled) return;
+
     try {
       let wsBaseUrl = '';
       if (process.env.NEXT_PUBLIC_API_URL) {
@@ -144,7 +147,7 @@ export function useWebSocket<T = any>(
       console.error('[WebSocket] Connection error:', e);
       setError(e instanceof Error ? e : new Error(String(e)));
     }
-  }, [path, reconnect, maxReconnect, reconnectDelay, user?.uid]);
+  }, [enabled, path, reconnect, maxReconnect, reconnectDelay, user?.uid]);
 
   const send = useCallback((message: unknown) => {
     if (ws.current?.readyState === WebSocket.OPEN) {
@@ -171,12 +174,14 @@ export function useWebSocket<T = any>(
   }, []);
 
   useEffect(() => {
+    if (!enabled) return;
+
     connect();
 
     return () => {
       disconnect();
     };
-  }, [connect, disconnect]);
+  }, [connect, disconnect, enabled]);
 
   return {
     data,

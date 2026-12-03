@@ -1,11 +1,52 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
+function decodeBase64Url(value: string): Uint8Array {
+  const base64 = value.replace(/-/g, '+').replace(/_/g, '/');
+  const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, '=');
+  const binary = atob(padded);
+  return Uint8Array.from(binary, (character) => character.charCodeAt(0));
+}
+
+async function hasValidSession(value?: string): Promise<boolean> {
+  const secret = process.env.AUTH_SESSION_SECRET;
+  if (!value || !secret || secret.length < 32) return false;
+
+  const [encodedPayload, encodedSignature, ...extra] = value.split('.');
+  if (!encodedPayload || !encodedSignature || extra.length > 0) return false;
+
+  try {
+    const payload = JSON.parse(new TextDecoder().decode(decodeBase64Url(encodedPayload)));
+    const signature = decodeBase64Url(encodedSignature);
+    const key = await crypto.subtle.importKey(
+      'raw',
+      new TextEncoder().encode(secret),
+      { name: 'HMAC', hash: 'SHA-256' },
+      false,
+      ['verify'],
+    );
+    const signatureIsValid = await crypto.subtle.verify(
+      'HMAC',
+      key,
+      signature,
+      new TextEncoder().encode(encodedPayload),
+    );
+
+    return signatureIsValid
+      && typeof payload?.uid === 'string'
+      && payload.uid.length > 0
+      && typeof payload.exp === 'number'
+      && payload.exp > Math.floor(Date.now() / 1000);
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Next.js Edge Middleware for Route Access & Session Validation
  * Enforces dual-layer authentication boundaries and safe deep-link preservation.
  */
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
   // 1. Static asset bypass

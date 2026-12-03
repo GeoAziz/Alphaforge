@@ -2,12 +2,15 @@
 
 import { useEffect } from "react";
 import {
-  LayoutDashboard, Zap, BarChart3, Wallet, Target,
-  FlaskConical, Store, TrendingUp, Settings, ChevronLeft, ChevronRight, Activity, ShieldCheck, UserCircle, MessageSquare, Cpu, Share2, GraduationCap, Trophy, Users
+  ChevronLeft, ChevronRight, MessageSquare, Settings
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import {
+  isSubscriberNavigationItemActive,
+  SUBSCRIBER_ROUTES,
+} from "@/lib/subscriber/route-metadata";
 import { 
   Sidebar, 
   SidebarContent, 
@@ -22,7 +25,6 @@ import {
   useSidebar
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
-import { useUser } from "@/firebase";
 
 const navItems = [
   { name: "Dashboard", href: "/", icon: LayoutDashboard },
@@ -50,7 +52,6 @@ interface AppSidebarProps {
 
 export function AppSidebar({ onOpenChat }: AppSidebarProps) {
   const pathname = usePathname();
-  const { user } = useUser();
   const { toggleSidebar, state, setOpen } = useSidebar();
   const isCollapsed = state === "collapsed";
 
@@ -80,64 +81,45 @@ export function AppSidebar({ onOpenChat }: AppSidebarProps) {
       </SidebarHeader>
 
       <SidebarContent className="scrollbar-hide" role="navigation" aria-label="Main Navigation">
-        <SidebarGroup>
-          <SidebarMenu>
-            {navItems.map((item) => {
-              const isActive = pathname === item.href;
-              return (
-                <SidebarMenuItem key={item.name}>
-                  <SidebarMenuButton 
-                    asChild 
-                    isActive={isActive}
-                    tooltip={item.name}
-                    className={cn(
-                      "transition-all duration-200 h-10 px-3",
-                      isActive 
-                        ? "text-primary bg-primary/10 border-r-2 border-primary rounded-none" 
-                        : "text-text-secondary hover:bg-elevated"
-                    )}
-                  >
-                    <Link href={item.href}>
-                      <item.icon className={cn("w-5 h-5", isActive && "text-primary")} />
-                      <span className="font-bold uppercase text-[10px] tracking-widest">{item.name}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              );
-            })}
-          </SidebarMenu>
-        </SidebarGroup>
+        {desktopGroups.map((group) => {
+          const routes = visibleDesktopRoutes.filter((route) => route.navGroup === group);
+          if (routes.length === 0) return null;
 
-        {!isCollapsed && (
-          <SidebarGroup>
-            <SidebarGroupLabel className="text-[9px] font-black uppercase px-4 py-4 text-text-muted tracking-widest">Verification Node</SidebarGroupLabel>
-            <SidebarMenu>
-              {advancedItems.map((item) => {
-                const isActive = pathname === item.href || pathname.startsWith(item.href + '/');
-                return (
-                  <SidebarMenuItem key={item.name}>
-                    <SidebarMenuButton 
-                      asChild 
-                      isActive={isActive}
-                      tooltip={item.name}
-                      className={cn(
-                        "transition-all duration-200 h-10 px-3",
-                        isActive 
-                          ? "text-primary bg-primary/10 border-r-2 border-primary rounded-none" 
-                          : "text-text-secondary hover:bg-elevated"
-                      )}
-                    >
-                      <Link href={item.href}>
-                        <item.icon className={cn("w-5 h-5", isActive && "text-primary")} />
-                        <span className="font-bold uppercase text-[10px] tracking-widest">{item.name}</span>
-                      </Link>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                );
-              })}
-            </SidebarMenu>
-          </SidebarGroup>
-        )}
+          return (
+            <SidebarGroup key={group}>
+              {!isCollapsed && (
+                <SidebarGroupLabel className="text-[9px] font-black uppercase px-4 py-4 text-text-muted tracking-widest">
+                  {group}
+                </SidebarGroupLabel>
+              )}
+              <SidebarMenu>
+                {routes.map((route) => {
+                  const isActive = isSubscriberNavigationItemActive(route, pathname);
+                  return (
+                    <SidebarMenuItem key={route.id}>
+                      <SidebarMenuButton
+                        asChild
+                        isActive={isActive}
+                        tooltip={route.title}
+                        className={cn(
+                          "transition-all duration-200 h-10 px-3",
+                          isActive
+                            ? "text-primary bg-primary/10 border-r-2 border-primary rounded-none"
+                            : "text-text-secondary hover:bg-elevated"
+                        )}
+                      >
+                        <Link href={route.canonicalPath}>
+                          <route.icon className={cn("w-5 h-5", isActive && "text-primary")} />
+                          <span className="font-bold uppercase text-[10px] tracking-widest">{route.title}</span>
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  );
+                })}
+              </SidebarMenu>
+            </SidebarGroup>
+          );
+        })}
       </SidebarContent>
 
       <SidebarFooter className="p-4 space-y-4">
@@ -155,19 +137,6 @@ export function AppSidebar({ onOpenChat }: AppSidebarProps) {
           </Button>
         )}
 
-        {!isCollapsed && user && (
-          <div className="p-3 rounded-xl bg-elevated/50 border border-border-subtle space-y-2 animate-in fade-in zoom-in-95 duration-500">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-black uppercase text-text-muted tracking-tighter">Node Status</span>
-              <div className="w-1.5 h-1.5 rounded-full bg-green animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.5)]" />
-            </div>
-            <div className="flex items-center gap-2">
-              <Activity size={12} className="text-primary" />
-              <span className="text-[9px] font-black text-text-primary uppercase tracking-tighter">Institutional Sync</span>
-            </div>
-          </div>
-        )}
-        
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton 
@@ -183,6 +152,29 @@ export function AppSidebar({ onOpenChat }: AppSidebarProps) {
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
+
+        <div className="space-y-1">
+          {!isCollapsed && (
+            <SidebarGroupLabel className="text-[9px] font-black uppercase px-4 py-2 text-text-muted tracking-widest">
+              Account
+            </SidebarGroupLabel>
+          )}
+          <SidebarMenu>
+            {accountRoutes.filter((route) => route.id !== "settings").map((route) => {
+              const isActive = isSubscriberNavigationItemActive(route, pathname);
+              return (
+                <SidebarMenuItem key={route.id}>
+                  <SidebarMenuButton asChild isActive={isActive} tooltip={route.title}>
+                    <Link href={route.canonicalPath}>
+                      <route.icon className={cn("w-5 h-5", isActive && "text-primary")} />
+                      <span className="font-bold uppercase text-[10px] tracking-widest">{route.title}</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              );
+            })}
+          </SidebarMenu>
+        </div>
         
         <Button 
           variant="ghost" 

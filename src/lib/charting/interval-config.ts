@@ -9,6 +9,50 @@ export interface TimeframeInterval {
   unit: IntervalUnit;
 }
 
+export interface CustomIntervalInput {
+  value: number;
+  unit: Exclude<IntervalUnit, 'M'>;
+}
+
+const CUSTOM_INTERVAL_LIMITS: Record<CustomIntervalInput['unit'], number> = {
+  m: 1440,
+  h: 168,
+  D: 365,
+  W: 52,
+};
+
+export function createCustomInterval(input: CustomIntervalInput): TimeframeInterval {
+  const { value, unit } = input;
+  const maxValue = CUSTOM_INTERVAL_LIMITS[unit];
+  if (
+    maxValue === undefined ||
+    !Number.isInteger(value) ||
+    value < 1 ||
+    value > maxValue
+  ) {
+    throw new RangeError(`Custom interval value must be an integer from 1 to ${maxValue ?? 0}`);
+  }
+
+  const category: TimeframeInterval['category'] =
+    unit === 'm' ? 'Minutes' : unit === 'h' ? 'Hours' : unit === 'D' ? 'Days' : 'Weeks/Months';
+  const secondsPerUnit: Record<CustomIntervalInput['unit'], number> = {
+    m: 60,
+    h: 3600,
+    D: 86400,
+    W: 604800,
+  };
+  const id = `${value}${unit}`;
+
+  return {
+    id,
+    label: id,
+    category,
+    seconds: value * secondsPerUnit[unit],
+    value,
+    unit,
+  };
+}
+
 export const TRADINGVIEW_INTERVALS: TimeframeInterval[] = [
   // Minutes
   { id: '1m', label: '1m', category: 'Minutes', seconds: 60, value: 1, unit: 'm' },
@@ -43,26 +87,32 @@ export const DEFAULT_FAVORITE_INTERVALS: string[] = [
 ];
 
 export function getIntervalConfig(id: string): TimeframeInterval {
-  const normalized = id.toLowerCase();
-  const found = TRADINGVIEW_INTERVALS.find(
-    (tf) => tf.id.toLowerCase() === normalized || tf.label.toLowerCase() === normalized
-  );
+  const found =
+    TRADINGVIEW_INTERVALS.find((tf) => tf.id === id) ??
+    TRADINGVIEW_INTERVALS.find((tf) => tf.label.toLowerCase() === id.toLowerCase());
   if (found) return found;
 
-  // Fallback defaults if non-standard or custom
-  if (normalized.endsWith('m')) {
-    const val = parseInt(normalized, 10) || 15;
-    return { id, label: id, category: 'Minutes', seconds: val * 60, value: val, unit: 'm' };
-  }
-  if (normalized.endsWith('h')) {
-    const val = parseInt(normalized, 10) || 1;
-    return { id, label: id, category: 'Hours', seconds: val * 3600, value: val, unit: 'h' };
-  }
-  if (normalized.endsWith('d')) {
-    return { id: '1D', label: '1D', category: 'Days', seconds: 86400, value: 1, unit: 'D' };
-  }
-  if (normalized.endsWith('w')) {
-    return { id: '1W', label: '1W', category: 'Weeks/Months', seconds: 604800, value: 1, unit: 'W' };
+  const customMatch = /^([1-9]\d*)(m|h|D|W|M)$/.exec(id);
+  if (customMatch) {
+    const value = Number(customMatch[1]);
+    const unit = customMatch[2] as IntervalUnit;
+    const secondsPerUnit: Record<IntervalUnit, number> = {
+      m: 60,
+      h: 3600,
+      D: 86400,
+      W: 604800,
+      M: 2592000,
+    };
+    const category: TimeframeInterval['category'] =
+      unit === 'm' ? 'Minutes' : unit === 'h' ? 'Hours' : unit === 'D' ? 'Days' : 'Weeks/Months';
+    return {
+      id,
+      label: id,
+      category,
+      seconds: value * secondsPerUnit[unit],
+      value,
+      unit,
+    };
   }
 
   return TRADINGVIEW_INTERVALS.find((i) => i.id === '15m')!;

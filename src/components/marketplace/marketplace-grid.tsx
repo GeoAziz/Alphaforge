@@ -25,15 +25,21 @@ export function MarketplaceGrid({ strategies, onSubscribe, subscribingId, isLoad
   }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
-      {strategies.map((strategy) => (
-        <MarketplaceCard 
-          key={strategy.id} 
-          strategy={strategy} 
-          onSubscribe={onSubscribe}
-          isSubscribing={subscribingId === strategy.id}
-        />
-      ))}
-    </div>
+    strategies.length === 0 ? (
+      <div className="rounded-2xl border border-border-subtle bg-elevated/20 p-10 text-center text-sm text-text-secondary" role="status">
+        No strategies match the selected search and filters.
+      </div>
+    ) : (
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+        {strategies.map((strategy) => (
+          <MarketplaceCard 
+            key={strategy.id} 
+            strategy={strategy} 
+            onSubscribe={onSubscribe}
+            isSubscribing={subscribingId === strategy.id}
+          />
+        ))}
+      </div>
+    )
   );
 }

@@ -111,6 +111,7 @@ export interface OnChainActivity {
   from: string;
   to: string;
   timestamp: string;
+  source?: string;
 }
 
 export interface LiquidationCluster {
@@ -118,6 +119,7 @@ export interface LiquidationCluster {
   value: number;
   type: 'long' | 'short';
   estimated?: boolean;
+  updatedAt?: string | null;
 }
 
 export interface Strategy {
@@ -300,7 +302,8 @@ export interface SignalProof {
 export interface MarketDataQuality {
   asset: string;
   source: string;
-  freshness: number;
+  latencyMs: number | null;
+  checkedAt: string | null;
   status: 'Optimal' | 'Degraded' | 'Offline';
 }
 
@@ -326,9 +329,11 @@ export interface SocialSentimentDetail {
 export interface OnChainMetricDetail {
   asset: string;
   name: string;
-  value: string;
-  status: 'Overvalued' | 'Undervalued' | 'Neutral';
-  change24h: number;
+  value: string | null;
+  status: string | null;
+  change24h: number | null;
+  updatedAt?: string | null;
+  source?: string;
 }
 
 export interface StrategyVerificationStep {

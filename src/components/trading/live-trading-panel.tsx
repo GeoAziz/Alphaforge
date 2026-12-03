@@ -101,7 +101,7 @@ export function LiveTradingPanel({
   const canExecute = orderCost > 0 && orderCost <= availableBalance;
 
   return (
-    <div className={cn('bg-neutral-900 border border-neutral-800 rounded-lg', className)}>
+    <div className={cn('bg-neutral-900 border border-neutral-800 rounded-lg md:w-full', className)}>
       {/* Header */}
       <div className="flex border-b border-neutral-800">
         <button
@@ -153,8 +153,11 @@ export function LiveTradingPanel({
           <div className="space-y-4">
             {/* Pair Selection */}
             <div>
-              <label className="block text-sm font-semibold text-white mb-2">Trading Pair</label>
+              <label htmlFor="trading-pair" className="block text-sm font-semibold text-white mb-2">
+                Trading Pair
+              </label>
               <select
+                id="trading-pair"
                 value={orderForm.pair}
                 onChange={(e) => setOrderForm({ ...orderForm, pair: e.target.value })}
                 className="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-blue-500"

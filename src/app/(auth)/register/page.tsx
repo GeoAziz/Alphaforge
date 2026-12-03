@@ -7,6 +7,9 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Terminal, ArrowRight, AlertCircle } from 'lucide-react';
+import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
+import { initializeFirebase } from '@/firebase';
+import { api } from '@/lib/api';
 
 function RegisterForm() {
   const router = useRouter();
@@ -25,22 +28,35 @@ function RegisterForm() {
     setError(null);
 
     try {
+      const { auth } = initializeFirebase();
+      const credential = await createUserWithEmailAndPassword(auth, email, password);
+      await updateProfile(credential.user, { displayName });
+      await api.user.register({
+        firebase_uid: credential.user.uid,
+        email: credential.user.email || email,
+        display_name: displayName,
+      });
+
+      const token = await credential.user.getIdToken();
       const res = await fetch('/api/auth/session', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'X-Requested-With': 'AlphaForge-Client',
         },
-        body: JSON.stringify({ token: `demo-token-${Date.now()}` }),
+        body: JSON.stringify({ token }),
       });
 
       if (!res.ok) {
-        throw new Error('Registration failed to create session');
+        const result = await res.json().catch(() => null);
+        throw new Error(result?.error || 'Registration failed to create session');
       }
 
-      router.push(redirectTarget);
-    } catch (err: any) {
-      setError(err.message || 'Registration failed');
+      const safeTarget = redirectTarget.startsWith('/') && !redirectTarget.startsWith('//')
+        ? redirectTarget
+        : '/onboarding';
+      router.push(safeTarget);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Registration failed');
       setIsLoading(false);
     }
   };

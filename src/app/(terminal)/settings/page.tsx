@@ -1,108 +1,99 @@
 'use client';
 
-import { useState } from 'react';
-import { useUser } from '@/firebase';
-import { 
-  Link2,
-  AlertTriangle,
-  Bell,
-  Shield,
-  Lock,
-  FileText,
-  Scale,
-  ShieldAlert
-} from 'lucide-react';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Label } from '@/components/ui/label';
+import { AlertTriangle, Bell, FileText, Link2, Lock, Scale, Shield } from 'lucide-react';
+import { DemoDataNotice } from '@/components/subscriber/demo-data-notice';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { SpotlightCard } from '@/components/shared/spotlight-card';
-import { ExchangeConnection } from '@/components/settings/exchange-connection';
-import { RiskSettings } from '@/components/settings/risk-settings';
-import { NotificationSettings } from '@/components/settings/notification-settings';
-import { SecuritySettings } from '@/components/settings/security-settings';
-import { AuditLogPanel } from '@/components/settings/audit-log-panel';
-import { DataPrivacySettings } from '@/components/settings/data-privacy-settings';
-import { RegulatorySettings } from '@/components/settings/regulatory-settings';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+
+const settingsSections = [
+  {
+    value: 'exchanges',
+    title: 'Exchange connections',
+    description: 'Connection state and credential management require an authorized exchange service.',
+    icon: Link2,
+  },
+  {
+    value: 'risk',
+    title: 'Risk preferences',
+    description: 'Risk limits and execution constraints are not configured or evaluated in this preview.',
+    icon: AlertTriangle,
+  },
+  {
+    value: 'notifications',
+    title: 'Notifications',
+    description: 'Delivery channels, read state, acknowledgement, and retention are not connected.',
+    icon: Bell,
+  },
+  {
+    value: 'security',
+    title: 'Security',
+    description: 'MFA, sessions, and credential operations require the approved identity service.',
+    icon: Shield,
+  },
+  {
+    value: 'audit',
+    title: 'Audit history',
+    description: 'No authoritative account or operational audit events are loaded.',
+    icon: FileText,
+  },
+  {
+    value: 'privacy',
+    title: 'Privacy',
+    description: 'Consent and data-management requests require approved versioned records and server workflows.',
+    icon: Lock,
+  },
+  {
+    value: 'compliance',
+    title: 'Compliance',
+    description: 'Jurisdiction and regulatory status have not been verified for this account.',
+    icon: Scale,
+  },
+];
 
 export default function SettingsPage() {
-  const { user } = useUser();
-
-  if (!user) {
-    return (
-      <div className="h-full flex items-center justify-center p-8">
-        <SpotlightCard className="max-w-md p-10 text-center space-y-6">
-          <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto text-primary">
-            <Lock size={32} />
-          </div>
-          <h2 className="text-2xl font-black uppercase">Configuration Restricted</h2>
-          <p className="text-sm text-text-muted">Institutional credentials required to access configuration settings.</p>
-        </SpotlightCard>
-      </div>
-    );
-  }
-
   return (
-    <div className="p-8 space-y-8 pb-24 max-w-6xl mx-auto animate-page">
+    <div className="p-6 md:p-8 space-y-8 pb-24 max-w-6xl mx-auto animate-page">
       <header className="space-y-1">
-        <h1 className="text-3xl font-black tracking-tight uppercase leading-none">Configuration Hub</h1>
-        <p className="text-text-secondary text-sm">Manage integrations, risk parameters, security, and compliance settings.</p>
+        <h1 className="text-3xl font-black tracking-tight uppercase leading-none">Settings</h1>
+        <p className="text-text-secondary text-sm">Preview of account settings. No connected account configuration is loaded.</p>
       </header>
 
-      <Tabs defaultValue="exchanges" className="space-y-8">
+      <DemoDataNotice />
+
+      <Tabs defaultValue="exchanges" className="space-y-6">
         <div className="scrollbar-hide overflow-x-auto pb-2 border-b border-border-subtle">
-          <TabsList className="bg-transparent p-0 h-auto border-none inline-flex w-max gap-8">
-            <TabsTrigger value="exchanges" className="gap-2 px-0 pb-3 font-bold uppercase text-[10px] border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent text-text-muted data-[state=active]:text-primary rounded-none transition-all">
-              <Link2 size={16} /> Exchanges
-            </TabsTrigger>
-            <TabsTrigger value="risk" className="gap-2 px-0 pb-3 font-bold uppercase text-[10px] border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent text-text-muted data-[state=active]:text-primary rounded-none transition-all">
-              <AlertTriangle size={16} /> Risk
-            </TabsTrigger>
-            <TabsTrigger value="notifications" className="gap-2 px-0 pb-3 font-bold uppercase text-[10px] border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent text-text-muted data-[state=active]:text-primary rounded-none transition-all">
-              <Bell size={16} /> Alerts
-            </TabsTrigger>
-            <TabsTrigger value="security" className="gap-2 px-0 pb-3 font-bold uppercase text-[10px] border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent text-text-muted data-[state=active]:text-primary rounded-none transition-all">
-              <Shield size={16} /> Security
-            </TabsTrigger>
-            <TabsTrigger value="audit" className="gap-2 px-0 pb-3 font-bold uppercase text-[10px] border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent text-text-muted data-[state=active]:text-primary rounded-none transition-all">
-              <FileText size={16} /> Audit
-            </TabsTrigger>
-            <TabsTrigger value="privacy" className="gap-2 px-0 pb-3 font-bold uppercase text-[10px] border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent text-text-muted data-[state=active]:text-primary rounded-none transition-all">
-              <Lock size={16} /> Privacy
-            </TabsTrigger>
-            <TabsTrigger value="compliance" className="gap-2 px-0 pb-3 font-bold uppercase text-[10px] border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent text-text-muted data-[state=active]:text-primary rounded-none transition-all">
-              <Scale size={16} /> Compliance
-            </TabsTrigger>
+          <TabsList className="bg-transparent p-0 h-auto border-none inline-flex w-max gap-6">
+            {settingsSections.map(({ value, title, icon: Icon }) => (
+              <TabsTrigger
+                key={value}
+                value={value}
+                className="gap-2 px-0 pb-3 font-bold uppercase text-[10px] border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent text-text-muted data-[state=active]:text-primary rounded-none transition-all"
+              >
+                <Icon size={16} aria-hidden="true" /> {title}
+              </TabsTrigger>
+            ))}
           </TabsList>
         </div>
 
-        <TabsContent value="exchanges" className="animate-in fade-in duration-300">
-          <ExchangeConnection />
-        </TabsContent>
-
-        <TabsContent value="risk" className="animate-in fade-in duration-300">
-          <RiskSettings />
-        </TabsContent>
-
-        <TabsContent value="notifications" className="animate-in fade-in duration-300">
-          <NotificationSettings />
-        </TabsContent>
-
-        <TabsContent value="security" className="animate-in fade-in duration-300">
-          <SecuritySettings />
-        </TabsContent>
-
-        <TabsContent value="audit" className="animate-in fade-in duration-300">
-          <AuditLogPanel />
-        </TabsContent>
-
-        <TabsContent value="privacy" className="animate-in fade-in duration-300">
-          <DataPrivacySettings />
-        </TabsContent>
-
-        <TabsContent value="compliance" className="animate-in fade-in duration-300">
-          <RegulatorySettings />
-        </TabsContent>
+        {settingsSections.map(({ value, title, description, icon: Icon }) => (
+          <TabsContent key={value} value={value} className="animate-in fade-in duration-300">
+            <section className="rounded-2xl border border-border-subtle bg-elevated/20 p-6 md:p-8 space-y-4">
+              <div className="flex items-start gap-3">
+                <Icon className="mt-1 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                <div className="space-y-2">
+                  <h2 className="text-lg font-black uppercase text-text-primary">{title}</h2>
+                  <p className="text-sm text-text-secondary">{description}</p>
+                </div>
+              </div>
+              <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-4 text-sm text-amber-100" role="status">
+                Status unavailable — no authoritative settings were retrieved.
+              </div>
+              <Button type="button" disabled variant="outline" className="font-bold uppercase">
+                Unavailable in preview
+              </Button>
+            </section>
+          </TabsContent>
+        ))}
       </Tabs>
     </div>
   );

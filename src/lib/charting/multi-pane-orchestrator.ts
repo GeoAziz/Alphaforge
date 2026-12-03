@@ -8,8 +8,8 @@ import {
   UTCTimestamp,
   PriceScaleMode,
 } from 'lightweight-charts';
-import { toChartTimestamp, EpochMillis } from '@/lib/charting/time-adapter';
-import { OHLCVBar, ChartStyleType } from '@/lib/charting/types';
+import { asEpochMillis, toChartTimestamp, EpochMillis } from '@/lib/charting/time-adapter';
+import { AIRangeOverlay, OHLCVBar, ChartStyleType } from '@/lib/charting/types';
 
 export interface MultiPaneInitOptions {
   mainContainer: HTMLElement;
@@ -26,6 +26,8 @@ export class SuperchartMultiPaneOrchestrator {
   private volumeSeries: ISeriesApi<'Histogram'>;
   private volumeMaSeries: ISeriesApi<'Line'>;
   private rsiSeries: ISeriesApi<'Line'> | null = null;
+  private compareSeries: ISeriesApi<'Line'> | null = null;
+  private aiRangePriceLines: ReturnType<ISeriesApi<any>['createPriceLine']>[] = [];
 
   private boundMainRangeHandler: (range: LogicalRange | null) => void;
   private boundRsiRangeHandler: ((range: LogicalRange | null) => void) | null = null;
@@ -194,6 +196,92 @@ export class SuperchartMultiPaneOrchestrator {
     }
   }
 
+  public setCompareData(bars: OHLCVBar[] | null, normalizeToPercent = true) {
+    if (this.compareSeries) {
+      this.mainChart.removeSeries(this.compareSeries);
+      this.compareSeries = null;
+    }
+    if (!bars?.length) return;
+
+    const baseline = bars[0].close;
+    if (!Number.isFinite(baseline) || baseline === 0) return;
+
+    this.compareSeries = this.mainChart.addLineSeries({
+      color: '#f5a623',
+      lineWidth: 2,
+      priceScaleId: 'compare',
+      priceFormat: normalizeToPercent
+        ? { type: 'percent', precision: 2, minMove: 0.01 }
+        : { type: 'price', precision: 2, minMove: 0.01 },
+      lastValueVisible: true,
+      priceLineVisible: false,
+      title: 'Compare',
+    });
+    this.mainChart.priceScale('compare').applyOptions({
+      visible: true,
+      scaleMargins: { top: 0.1, bottom: 0.1 },
+    });
+    this.compareSeries.setData(
+      bars
+        .filter((bar) => Number.isFinite(bar.close))
+        .map((bar) => ({
+          time: toChartTimestamp(bar.time),
+          value: normalizeToPercent ? ((bar.close / baseline) - 1) * 100 : bar.close,
+        }))
+    );
+  }
+
+  public setAIRange(overlay: AIRangeOverlay | null) {
+    for (const line of this.aiRangePriceLines) {
+      this.mainSeries.removePriceLine(line);
+    }
+    this.aiRangePriceLines = [];
+    if (
+      !overlay ||
+      overlay.status !== 'READY' ||
+      !Number.isFinite(overlay.range_low) ||
+      !Number.isFinite(overlay.range_high)
+    ) return;
+
+    this.aiRangePriceLines = [
+      this.mainSeries.createPriceLine({
+        price: overlay.range_low!,
+        color: '#8b5cf6',
+        lineWidth: 1,
+        lineStyle: 2,
+        axisLabelVisible: true,
+        title: 'AI Range Low',
+      }),
+      this.mainSeries.createPriceLine({
+        price: overlay.range_high!,
+        color: '#8b5cf6',
+        lineWidth: 1,
+        lineStyle: 2,
+        axisLabelVisible: true,
+        title: 'AI Range High',
+      }),
+    ];
+  }
+
+  public zoomIn() {
+    this.zoomTimeScale(0.8);
+  }
+
+  public zoomOut() {
+    this.zoomTimeScale(1.25);
+  }
+
+  private zoomTimeScale(factor: number) {
+    const range = this.mainChart.timeScale().getVisibleLogicalRange();
+    if (!range) return;
+    const center = (range.from + range.to) / 2;
+    const halfWidth = Math.max(2, (range.to - range.from) * factor / 2);
+    this.mainChart.timeScale().setVisibleLogicalRange({
+      from: center - halfWidth,
+      to: center + halfWidth,
+    });
+  }
+
   private createPriceSeries(style: ChartStyleType) {
     if (style === 'area') {
       return this.mainChart.addAreaSeries({
@@ -310,6 +398,19 @@ export class SuperchartMultiPaneOrchestrator {
 
   public getMainSeries(): ISeriesApi<any> {
     return this.mainSeries;
+  }
+
+  public setCrosshairPosition(timeUtcMs: number, price: number) {
+    if (!Number.isFinite(timeUtcMs) || !Number.isFinite(price)) return;
+    this.mainChart.setCrosshairPosition(
+      price,
+      toChartTimestamp(asEpochMillis(timeUtcMs)),
+      this.mainSeries,
+    );
+  }
+
+  public clearCrosshairPosition() {
+    this.mainChart.clearCrosshairPosition();
   }
 
   public resize(width: number, height: number, rsiHeight = 140) {

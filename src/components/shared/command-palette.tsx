@@ -3,38 +3,15 @@
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
 import { Command } from 'cmdk';
-import { 
-  Search, 
-  Zap, 
-  BarChart3, 
-  Wallet, 
-  Target, 
-  FlaskConical, 
-  Store, 
-  TrendingUp, 
-  Settings,
-  LayoutDashboard,
-  X,
-  Share2
-} from 'lucide-react';
+import { Search, Zap, X } from 'lucide-react';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
+import { SUBSCRIBER_ROUTES } from '@/lib/subscriber/route-metadata';
 
-const NAV_ITEMS = [
-  { name: "Dashboard", href: "/", icon: LayoutDashboard, keywords: "home main overview", cluster: "Primary" },
-  { name: "Signals", href: "/signals", icon: Zap, keywords: "alpha alerts trades long short", cluster: "Intelligence" },
-  { name: "External Signals", href: "/external-signals", icon: Share2, keywords: "tradingview webhook alerts ingestion", cluster: "Intelligence" },
-  { name: "Market Intel", href: "/market-intelligence", icon: BarChart3, keywords: "tickers sentiment data prices", cluster: "Intelligence" },
-  { name: "Portfolio", href: "/portfolio", icon: Wallet, keywords: "assets balance holding pnl", cluster: "Execution" },
-  { name: "Strategies", href: "/strategies", icon: Target, keywords: "algo logic performance", cluster: "Execution" },
-  { name: "Backtesting", href: "/backtesting", icon: FlaskConical, keywords: "simulation historical test", cluster: "Analytics" },
-  { name: "Marketplace", href: "/marketplace", icon: Store, keywords: "subscribe provider shop", cluster: "Social" },
-  { name: "Analytics", href: "/analytics", icon: TrendingUp, keywords: "metrics growth system", cluster: "Analytics" },
-  { name: "Settings", href: "/settings", icon: Settings, keywords: "profile api keys risk config", cluster: "System" },
-];
+const paletteRoutes = SUBSCRIBER_ROUTES.filter((route) => route.paletteVisibility === 'visible');
 
 /**
- * CommandPalette - The institutional handshake hub.
+ * Command palette for approved Subscriber destinations.
  * Features ⌘K traversal, grouped nodes, and mobile bottom-sheet adaptation.
  */
 export function CommandPalette() {
@@ -73,7 +50,7 @@ export function CommandPalette() {
           <div className="flex items-center border-b border-border-subtle px-4 relative py-3 sm:py-0 gap-3">
             <Search className="w-5 h-5 text-text-muted shrink-0" />
             <Command.Input 
-              placeholder="Traverse terminal nodes... (⌘K)" 
+              placeholder="Search pages... (⌘K)" 
               className="flex h-16 w-full bg-transparent text-sm outline-none placeholder:text-text-muted font-black uppercase tracking-tighter text-text-primary"
             />
             <button onClick={() => setOpen(false)} className="sm:hidden p-2 text-text-muted">
@@ -86,23 +63,23 @@ export function CommandPalette() {
               <div className="w-16 h-16 rounded-full bg-elevated/50 mx-auto flex items-center justify-center text-text-muted opacity-20">
                 <Search size={32} />
               </div>
-              <div className="text-[10px] font-black text-text-muted uppercase tracking-widest">Node identifier not recognized.</div>
+              <div className="text-[10px] font-black text-text-muted uppercase tracking-widest">No matching pages.</div>
             </Command.Empty>
             
-            <Command.Group heading="Navigation Clusters" className="px-2 py-3 text-[10px] font-black uppercase text-text-muted tracking-widest">
-              {NAV_ITEMS.map((item) => (
+            <Command.Group heading="Pages" className="px-2 py-3 text-[10px] font-black uppercase text-text-muted tracking-widest">
+              {paletteRoutes.map((item) => (
                 <Command.Item
-                  key={item.href}
-                  value={item.name + " " + item.keywords}
-                  onSelect={() => onSelect(item.href)}
+                  key={item.id}
+                  value={`${item.title} ${item.keywords} ${item.navGroup}`}
+                  onSelect={() => onSelect(item.canonicalPath)}
                   className="flex items-center gap-3 px-3 py-3 rounded-xl cursor-pointer transition-all aria-selected:bg-primary/10 aria-selected:text-primary group"
                 >
                   <div className="w-8 h-8 rounded-lg bg-elevated flex items-center justify-center text-text-muted group-aria-selected:text-primary group-aria-selected:shadow-[0_0_15px_rgba(96,165,250,0.3)]">
-                    <item.icon className="w-4 h-4" />
+                    <item.icon className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-sm font-black tracking-tight uppercase">{item.name}</span>
-                    <span className="text-[10px] text-text-muted font-bold lowercase tracking-normal line-clamp-1">{item.keywords}</span>
+                    <span className="text-sm font-black tracking-tight uppercase">{item.title}</span>
+                    <span className="text-[10px] text-text-muted font-bold lowercase tracking-normal line-clamp-1">{item.navGroup} · {item.keywords}</span>
                   </div>
                 </Command.Item>
               ))}
@@ -117,11 +94,11 @@ export function CommandPalette() {
               </div>
               <div className="flex items-center gap-2">
                 <kbd className="px-2 py-1 rounded-lg bg-surface text-[10px] font-black text-text-muted border border-border-subtle shadow-inner">↵</kbd>
-                <span className="text-[9px] font-black text-text-muted uppercase">Engage</span>
+                <span className="text-[9px] font-black text-text-muted uppercase">Open</span>
               </div>
             </div>
             <div className="hidden sm:flex items-center gap-2 text-[9px] font-black text-primary/50 uppercase tracking-widest">
-              <Zap size={10} /> Handshake Terminal US-01
+              <Zap size={10} /> AlphaForge
             </div>
           </div>
         </Command>

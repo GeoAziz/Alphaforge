@@ -1,183 +1,251 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { useUser } from '@/firebase';
-import { api } from '@/lib/api';
-import { SpotlightCard } from '@/components/shared/spotlight-card';
-import { Button } from '@/components/ui/button';
-import { Loader2, ArrowRight, ArrowLeft, AlertCircle } from 'lucide-react';
-import { cn } from '@/lib/utils';
-
-// Step Components
+import { AlertCircle, ArrowLeft, ArrowRight, BookOpen, ShieldCheck } from 'lucide-react';
 import { OnboardingStepper } from '@/components/onboarding/onboarding-stepper';
-import { StepAccount } from '@/components/onboarding/step-account';
-import { StepExchange } from '@/components/onboarding/step-exchange';
-import { StepRisk } from '@/components/onboarding/step-risk';
-import { StepNotifications } from '@/components/onboarding/step-notifications';
-import { StepWalkthrough } from '@/components/onboarding/step-walkthrough';
-import { StepPaperTradeGate } from '@/components/onboarding/step-paper-trade-gate';
-import { StepRegulatoryConsent } from '@/components/onboarding/step-regulatory-consent';
+
+const steps = [
+  'Profile',
+  'Exchange',
+  'Risk',
+  'Notifications',
+  'Walkthrough',
+  'Participation',
+  'Requirements',
+];
+
+const notificationCategories = [
+  ['account', 'Account'],
+  ['security', 'Security'],
+  ['platform', 'Platform'],
+  ['subscription', 'Subscription'],
+  ['financial', 'Financial'],
+  ['trading', 'Trading'],
+  ['critical', 'Critical incidents'],
+] as const;
+
+const exchangeOptions = ['Binance', 'Bybit', 'OKX', 'Kraken'];
 
 export default function OnboardingPage() {
-  const { user, isUserLoading } = useUser();
-  const router = useRouter();
-  
-  // Mock mode: profile loading disabled (no Firestore)
-  const isProfileLoading = false;
-
   const [step, setStep] = useState(1);
-  const [direction, setDirection] = useState<'next' | 'back'>('next');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [onboardingError, setOnboardingError] = useState<string | null>(null);
+  const [displayName, setDisplayName] = useState('');
+  const [exchange, setExchange] = useState('');
+  const [riskPreference, setRiskPreference] = useState('');
+  const [participationModel, setParticipationModel] = useState('');
+  const [notifications, setNotifications] = useState<Record<string, boolean>>({});
 
-  // State for aggregate onboarding data
-  const [formData, setFormData] = useState({
-    name: '',
-    risk: 'balanced',
-    notificationPrefs: { signals: true, trades: true, risk: true, system: false },
-    gdpr: false,
-    ccpa: false,
-    disclaimer: false
-  });
-
-  function handleNext() {
-    setDirection('next');
-    setStep(s => s + 1);
-  }
-
-  function handleBack() {
-    setDirection('back');
-    setStep(s => s - 1);
-  }
-
-  function handleComplete() {
-    setIsSubmitting(true);
-    setOnboardingError(null);
-
-    const userId = user?.uid || 'mock-user-001';
-    const email = user?.email || 'user@alphaforge.io';
-
-    api.user.register({
-      firebase_uid: userId,
-      email: email,
-      display_name: formData.name,
-    }).then(async () => {
-      // Persist the risk/GDPR/CCPA acknowledgments the user just checked —
-      // this is the auditable record PRD Decision 7 requires; without it,
-      // acceptance only ever existed as throwaway client-side UI state.
-      if (user?.uid) {
-        try {
-          await api.compliance.acceptAllDisclaimers(user.uid);
-        } catch (err) {
-          console.error('Failed to record disclaimer acceptance:', err);
-        }
-      }
-      router.push('/');
-    }).catch(err => {
-      setOnboardingError(err.message || 'Failed to complete onboarding');
-      setIsSubmitting(false);
-    });
-  }
-
-  if (isUserLoading || isProfileLoading) {
-    return (
-      <div className="h-screen w-full flex items-center justify-center bg-background">
-        <Loader2 className="animate-spin text-primary" size={32} />
-      </div>
-    );
-  }
-
-  const totalSteps = 7; // Including 5A (Paper Trade Gate)
+  const continueStep = () => setStep((current) => Math.min(current + 1, steps.length));
+  const previousStep = () => setStep((current) => Math.max(current - 1, 1));
 
   return (
-    <div className="h-screen w-full flex items-center justify-center bg-background p-6 overflow-hidden">
-      <div className="max-w-2xl w-full space-y-8 animate-page">
-        <div className="text-center space-y-2">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-primary mb-4 font-black text-primary-foreground shadow-[0_0_20px_rgba(96,165,250,0.4)]">
+    <main className="min-h-screen w-full bg-background px-4 py-8 text-text-primary sm:px-6 sm:py-12">
+      <div className="mx-auto w-full max-w-3xl space-y-8">
+        <header className="space-y-5 text-center">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-primary font-black text-primary-foreground">
             AF
           </div>
-          <h1 className="text-4xl font-black uppercase tracking-tighter">Terminal Initialization</h1>
-          <div className="pt-4 max-w-sm mx-auto">
-            <OnboardingStepper currentStep={step} totalSteps={totalSteps} />
+          <div className="space-y-2">
+            <h1 className="text-3xl font-black uppercase tracking-tight">Account setup</h1>
+            <p className="text-sm text-text-secondary">
+              A seven-step, local preview. Nothing is submitted or saved.
+            </p>
           </div>
-        </div>
+          <div className="mx-auto max-w-lg">
+            <OnboardingStepper currentStep={step} totalSteps={steps.length} />
+          </div>
+        </header>
 
-        <SpotlightCard className="p-10 shadow-2xl border-primary/10 bg-surface/50 backdrop-blur-xl">
-          <div className="min-h-[400px] flex flex-col justify-between gap-10">
-            <div className="flex-1">
-              {step === 1 && (
-                <StepAccount 
-                  name={formData.name} 
-                  onNameChange={(v) => setFormData(prev => ({ ...prev, name: v }))} 
-                />
-              )}
-              {step === 2 && <StepExchange />}
-              {step === 3 && (
-                <StepRisk 
-                  risk={formData.risk} 
-                  onRiskChange={(v) => setFormData(prev => ({ ...prev, risk: v }))} 
-                />
-              )}
-              {step === 4 && (
-                <StepNotifications 
-                  prefs={formData.notificationPrefs} 
-                  onChange={(k, v) => setFormData(prev => ({ ...prev, notificationPrefs: { ...prev.notificationPrefs, [k]: v } }))} 
-                />
-              )}
-              {step === 5 && <StepWalkthrough />}
-              {step === 6 && <StepPaperTradeGate />}
-              {step === 7 && (
-                <StepRegulatoryConsent 
-                  gdprAccepted={formData.gdpr}
-                  ccpaAccepted={formData.ccpa}
-                  disclaimerAccepted={formData.disclaimer}
-                  onGdprChange={(v) => setFormData(prev => ({ ...prev, gdpr: v }))}
-                  onCcpaChange={(v) => setFormData(prev => ({ ...prev, ccpa: v }))}
-                  onDisclaimerChange={(v) => setFormData(prev => ({ ...prev, disclaimer: v }))}
-                />
-              )}
+        <section className="space-y-6 rounded-2xl border border-border-subtle bg-surface/70 p-5 shadow-2xl sm:p-8" aria-labelledby="onboarding-step-title">
+          <div aria-live="polite">
+            <p className="text-xs font-bold uppercase tracking-widest text-primary">Step {step} of {steps.length}</p>
+            <h2 id="onboarding-step-title" className="mt-2 text-2xl font-black uppercase tracking-tight">
+              {steps[step - 1]}
+            </h2>
+          </div>
+
+          {step === 1 && (
+            <div className="space-y-3">
+              <label htmlFor="display-name" className="text-xs font-bold uppercase text-text-secondary">Display name (draft)</label>
+              <input
+                id="display-name"
+                autoComplete="name"
+                value={displayName}
+                onChange={(event) => setDisplayName(event.target.value)}
+                placeholder="Enter a display name"
+                className="min-h-12 w-full rounded-lg border border-border-subtle bg-elevated/30 px-4 text-sm text-text-primary"
+              />
+              <p className="text-xs text-text-muted">
+                Required profile fields are not defined by the approved identity contract. This entry remains in page memory only.
+              </p>
             </div>
+          )}
 
-            {onboardingError && (
-              <div className="p-4 rounded-xl bg-red/10 border border-red/20 flex items-center gap-3">
-                <AlertCircle size={16} className="text-red shrink-0" />
-                <span className="text-xs font-bold text-red">{onboardingError}</span>
+          {step === 2 && (
+            <div className="space-y-4">
+              <p className="text-sm text-text-secondary">Choose an exchange to preview the connection screen. This selection does not connect an account.</p>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {exchangeOptions.map((option) => (
+                  <label key={option} className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border p-4 ${
+                    exchange === option ? 'border-primary bg-primary/10' : 'border-border-subtle bg-elevated/20'
+                  }`}>
+                    <input
+                      type="radio"
+                      name="exchange-preview"
+                      value={option}
+                      checked={exchange === option}
+                      onChange={() => setExchange(option)}
+                    />
+                    <span className="text-sm font-bold">{option}</span>
+                  </label>
+                ))}
               </div>
-            )}
-
-            <div className="flex gap-4 pt-6 border-t border-border-subtle">
-              {step > 1 && (
-                <Button variant="ghost" onClick={handleBack} className="flex-1 h-14 font-black uppercase text-xs">
-                  <ArrowLeft size={16} className="mr-2" /> Back
-                </Button>
-              )}
-              
-              {step < totalSteps ? (
-                <Button 
-                  onClick={handleNext}
-                  disabled={step === 1 && !formData.name}
-                  className="flex-[2] h-14 bg-primary text-primary-foreground font-black uppercase text-xs gap-2 group"
-                >
-                  Continue Traversal <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-                </Button>
-              ) : (
-                <Button 
-                  onClick={handleComplete}
-                  disabled={!formData.gdpr || !formData.ccpa || !formData.disclaimer || isSubmitting}
-                  className="flex-[2] h-14 bg-primary text-primary-foreground font-black uppercase text-xs gap-2 shadow-[0_0_20px_rgba(96,165,250,0.4)]"
-                >
-                  {isSubmitting ? <Loader2 className="animate-spin" size={18} /> : "Initialize Node Cluster"}
-                </Button>
-              )}
+              <p className="text-xs text-amber-200" role="status">
+                Exchange selection and credential connection are separate. No credentials or exchange data are requested.
+              </p>
             </div>
-          </div>
-        </SpotlightCard>
+          )}
 
-        <p className="text-center text-[10px] text-text-muted uppercase font-black tracking-widest opacity-50">
-          Handshake Frequency: 14.2 GHz | AlphaForge Core v1.0.8
-        </p>
+          {step === 3 && (
+            <div className="space-y-4">
+              <p className="text-sm text-text-secondary">Choose a risk preference for this visual preview only.</p>
+              <div className="grid gap-3 sm:grid-cols-3">
+                {['Conservative', 'Balanced', 'Growth'].map((value) => (
+                  <label key={value} className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border p-4 ${
+                    riskPreference === value ? 'border-primary bg-primary/10' : 'border-border-subtle bg-elevated/20'
+                  }`}>
+                    <input
+                      type="radio"
+                      name="risk-preview"
+                      value={value}
+                      checked={riskPreference === value}
+                      onChange={() => setRiskPreference(value)}
+                    />
+                    <span className="text-sm font-bold">{value}</span>
+                  </label>
+                ))}
+              </div>
+              <p className="text-xs text-text-muted">No risk limits, position sizes, or trading preferences are persisted.</p>
+            </div>
+          )}
+
+          {step === 4 && (
+            <div className="space-y-4">
+              <p className="text-sm text-text-secondary">Select notification categories to preview local preferences.</p>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {notificationCategories.map(([id, label]) => (
+                  <label key={id} className="flex min-h-12 items-center gap-3 rounded-lg border border-border-subtle bg-elevated/20 p-3">
+                    <input
+                      type="checkbox"
+                      checked={notifications[id] ?? false}
+                      onChange={(event) => setNotifications((current) => ({ ...current, [id]: event.target.checked }))}
+                    />
+                    <span className="text-sm">{label}</span>
+                  </label>
+                ))}
+              </div>
+              <p className="text-xs text-text-muted">Delivery channels, read state, acknowledgement, and retention are not connected.</p>
+            </div>
+          )}
+
+          {step === 5 && (
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <BookOpen className="h-5 w-5 text-primary" aria-hidden="true" />
+                <p className="text-sm text-text-secondary">Tour the main Subscriber work areas.</p>
+              </div>
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {[
+                  ['Overview', 'A summary view with source and freshness labels.'],
+                  ['Marketplace', 'Browse strategy information and evidence.'],
+                  ['Portfolio', 'Review positions and exposure when verified data is available.'],
+                  ['Account', 'Manage profile, security, and preferences when connected.'],
+                ].map(([title, detail]) => (
+                  <li key={title} className="rounded-xl border border-border-subtle bg-elevated/20 p-4">
+                    <h3 className="text-sm font-bold">{title}</h3>
+                    <p className="mt-1 text-xs text-text-muted">{detail}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {step === 6 && (
+            <div className="space-y-4">
+              <p className="text-sm text-text-secondary">Select a participation model to preview its information panel. Selection is local only.</p>
+              <div className="grid gap-4 md:grid-cols-2">
+                {[
+                  ['MODEL_A', 'Exchange account', 'Model A contract, exchange controls, and ownership checks are not implemented.'],
+                  ['MODEL_B', 'Managed pool', 'Model B funding, custody, NAV, and redemption contracts are not implemented.'],
+                ].map(([value, title, detail]) => (
+                  <label key={value} className={`flex cursor-pointer gap-3 rounded-xl border p-5 ${
+                    participationModel === value ? 'border-primary bg-primary/10' : 'border-border-subtle bg-elevated/20'
+                  }`}>
+                    <input
+                      type="radio"
+                      name="participation-preview"
+                      value={value}
+                      checked={participationModel === value}
+                      onChange={() => setParticipationModel(value)}
+                    />
+                    <span className="space-y-1">
+                      <span className="block text-sm font-bold">{title}</span>
+                      <span className="block text-xs text-text-muted">{detail}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+              <p className="text-xs text-amber-200">Financial and exchange operations remain unavailable.</p>
+            </div>
+          )}
+
+          {step === 7 && (
+            <div className="space-y-4">
+              <div className="flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4">
+                <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" aria-hidden="true" />
+                <div className="space-y-1">
+                  <h3 className="text-sm font-bold">Setup cannot be completed in this preview.</h3>
+                  <p className="text-xs leading-relaxed text-amber-100">
+                    No versioned consent documents or authoritative completion service are available. No legal consent is requested or recorded here.
+                  </p>
+                </div>
+              </div>
+              <ul className="space-y-2 text-sm text-text-secondary">
+                <li className="flex items-start gap-2"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" /> Versioned privacy, risk, and mandate documents — D-14</li>
+                <li className="flex items-start gap-2"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" /> Authentication, MFA, and session prerequisites — D-13</li>
+                <li className="flex items-start gap-2"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" /> Financial source and participation eligibility — D-04 and D-10</li>
+              </ul>
+              <p className="text-xs text-text-muted">
+                Draft inputs will be discarded when this page closes. No profile, preference, consent, account, or participation state is saved.
+              </p>
+            </div>
+          )}
+
+          <div className="flex flex-col-reverse gap-3 border-t border-border-subtle pt-5 sm:flex-row">
+            {step > 1 && (
+              <button
+                type="button"
+                onClick={previousStep}
+                className="inline-flex min-h-12 flex-1 items-center justify-center rounded-lg border border-border-subtle px-4 text-xs font-bold uppercase text-text-secondary hover:bg-elevated/30"
+              >
+                <ArrowLeft className="mr-2 h-4 w-4" aria-hidden="true" /> Back
+              </button>
+            )}
+            {step < steps.length ? (
+              <button
+                type="button"
+                onClick={continueStep}
+                className="inline-flex min-h-12 flex-[2] items-center justify-center rounded-lg bg-primary px-4 text-xs font-black uppercase text-primary-foreground hover:opacity-90"
+              >
+                Continue <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+              </button>
+            ) : (
+              <button type="button" disabled className="min-h-12 flex-[2] rounded-lg bg-slate-700 px-4 text-xs font-black uppercase text-slate-300 disabled:opacity-60">
+                Setup completion unavailable
+              </button>
+            )}
+          </div>
+        </section>
       </div>
-    </div>
+    </main>
   );
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { MarketplaceStrategy } from '@/lib/types';
+import Link from 'next/link';
 import { SpotlightCard } from '@/components/shared/spotlight-card';
 import { VerificationBadge } from './verification-badge';
 import { ReputationScore } from '@/components/shared/reputation-score';
@@ -93,14 +94,22 @@ export function MarketplaceCard({ strategy, onSubscribe, isSubscribing }: Market
           <Badge variant="outline" className="text-[8px] font-black uppercase border-primary/20 text-primary">{strategy.pricingModel}</Badge>
         </div>
         
-        <Button 
-          onClick={() => onSubscribe(strategy)}
-          disabled={isSubscribing}
-          className="w-full sm:w-[180px] bg-primary text-primary-foreground font-black uppercase text-[10px] h-12 gap-2 rounded-xl group-hover:scale-[1.02] transition-transform"
-        >
-          {isSubscribing ? <Loader2 className="animate-spin" size={16} /> : <ShoppingBag size={16} />}
-          Establish Sync
-        </Button>
+        <div className="flex w-full flex-col gap-2 sm:w-[190px]">
+          <Link
+            href={`/marketplace/${strategy.id}`}
+            className="inline-flex h-10 items-center justify-center rounded-xl border border-border-subtle bg-surface px-3 text-[10px] font-black uppercase text-text-primary hover:bg-elevated"
+          >
+            View details
+          </Link>
+          <Button 
+            onClick={() => onSubscribe(strategy)}
+            disabled={isSubscribing}
+            className="w-full bg-primary text-primary-foreground font-black uppercase text-[10px] h-10 gap-2 rounded-xl"
+          >
+            {isSubscribing ? <Loader2 className="animate-spin" size={16} /> : <ShoppingBag size={16} />}
+            Review subscription
+          </Button>
+        </div>
       </div>
     </SpotlightCard>
   );

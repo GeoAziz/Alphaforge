@@ -7,6 +7,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Terminal, ArrowRight, AlertCircle } from 'lucide-react';
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { initializeFirebase } from '@/firebase';
 
 function LoginForm() {
   const router = useRouter();
@@ -25,17 +27,20 @@ function LoginForm() {
     setError(null);
 
     try {
+      const { auth } = initializeFirebase();
+      const credential = await signInWithEmailAndPassword(auth, email, password);
+      const token = await credential.user.getIdToken();
       const res = await fetch('/api/auth/session', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'X-Requested-With': 'AlphaForge-Client',
         },
-        body: JSON.stringify({ token: `demo-token-${Date.now()}` }),
+        body: JSON.stringify({ token }),
       });
 
       if (!res.ok) {
-        throw new Error('Failed to create authenticated session');
+        const result = await res.json().catch(() => null);
+        throw new Error(result?.error || 'Failed to create authenticated session');
       }
 
       const safeTarget = redirectTarget.startsWith('/') && !redirectTarget.startsWith('//')
@@ -43,8 +48,8 @@ function LoginForm() {
         : '/dashboard';
 
       router.push(safeTarget);
-    } catch (err: any) {
-      setError(err.message || 'Login failed. Please check credentials.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Login failed. Please check credentials.');
       setIsLoading(false);
     }
   };

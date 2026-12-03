@@ -21,12 +21,12 @@ export const mockTickers: MarketTicker[] = [
 
 export const mockSentiment: MarketSentiment = {
   id: 'latest',
-  score: 72,
-  label: 'Greed',
+  score: 35,
+  label: 'Bullish',
   factors: {
-    social: 84,
-    volatility: 42,
-    orderBook: 68
+    bullish: 60,
+    neutral: 15,
+    bearish: 25
   }
 };
 

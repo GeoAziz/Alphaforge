@@ -26,6 +26,7 @@ import {
   getIntervalConfig 
 } from '@/lib/charting/interval-config';
 import { cn } from '@/lib/utils';
+import { CustomIntervalDialog } from '@/components/supercharts/dialogs/custom-interval-dialog';
 
 interface TopToolbarProps {
   activeInstrument: ChartInstrument;
@@ -33,14 +34,22 @@ interface TopToolbarProps {
   activeStyle: ChartStyleType;
   showRSI: boolean;
   onSymbolClick: () => void;
+  onCompareClick: () => void;
   onIntervalChange: (interval: string) => void;
   onStyleChange: (style: ChartStyleType) => void;
   onToggleRSI: () => void;
   onOpenAlertModal: () => void;
   onToggleReplay: () => void;
+  onEvaluateSignal?: () => void;
+  signalOverlayStatus?: string;
   onOpenSettings: () => void;
   onFullscreen: () => void;
   onTakeScreenshot: () => void;
+  onSaveWorkspace?: () => void;
+  workspaceSaveStatus?: string;
+  layoutMode?: '1' | '2_split' | '4_grid';
+  onLayoutChange?: (mode: '1' | '2_split' | '4_grid') => void;
+  isComparing?: boolean;
 }
 
 const CATEGORIES = ['Minutes', 'Hours', 'Days', 'Weeks/Months'] as const;
@@ -51,18 +60,29 @@ export function TopToolbar({
   activeStyle,
   showRSI,
   onSymbolClick,
+  onCompareClick,
   onIntervalChange,
   onStyleChange,
   onToggleRSI,
   onOpenAlertModal,
   onToggleReplay,
+  onEvaluateSignal,
+  signalOverlayStatus,
   onOpenSettings,
   onFullscreen,
   onTakeScreenshot,
+  onSaveWorkspace,
+  workspaceSaveStatus,
+  isComparing = false,
+  layoutMode = '1',
+  onLayoutChange,
 }: TopToolbarProps) {
   const [styleDropdownOpen, setStyleDropdownOpen] = useState(false);
   const [intervalDropdownOpen, setIntervalDropdownOpen] = useState(false);
   const [favorites, setFavorites] = useState<string[]>(DEFAULT_FAVORITE_INTERVALS);
+  const [customIntervalOpen, setCustomIntervalOpen] = useState(false);
+  const [layoutDropdownOpen, setLayoutDropdownOpen] = useState(false);
+  const [layoutDropdownOpen, setLayoutDropdownOpen] = useState(false);
 
   const intervalDropdownRef = useRef<HTMLDivElement>(null);
   const styleDropdownRef = useRef<HTMLDivElement>(null);
@@ -120,11 +140,25 @@ export function TopToolbar({
           <span className="text-[10px] text-[#787b86] uppercase font-mono">{activeInstrument.exchange}</span>
           <ChevronDown className="w-3 h-3 text-[#787b86]" />
         </button>
+        <button
+          type="button"
+          onClick={onEvaluateSignal}
+          title={signalOverlayStatus || 'Evaluate and show a read-only signal overlay'}
+          className="flex items-center gap-1 rounded px-2 py-1 text-xs text-[#b39ddb] hover:bg-[#2a2e39] hover:text-white"
+        >
+          <Activity className="h-3.5 w-3.5" />
+          <span className="hidden md:inline">Signal</span>
+        </button>
 
         {/* Compare / Add Symbol Button */}
         <button 
+          onClick={onCompareClick}
           title="Compare or Add Symbol (+)"
-          className="p-1.5 rounded hover:bg-[#2a2e39] text-[#787b86] hover:text-white transition-colors"
+          aria-pressed={isComparing}
+          className={cn(
+            'p-1.5 rounded hover:bg-[#2a2e39] text-[#787b86] hover:text-white transition-colors',
+            isComparing && 'bg-[#2962ff]/20 text-[#8caeff]'
+          )}
         >
           <Plus className="w-4 h-4" />
         </button>
@@ -234,6 +268,16 @@ export function TopToolbar({
                   </div>
                 );
               })}
+              <button
+                type="button"
+                onClick={() => {
+                  setIntervalDropdownOpen(false);
+                  setCustomIntervalOpen(true);
+                }}
+                className="w-full border-t border-[#2a2e39] px-3 py-2 text-left text-xs text-[#8caeff] hover:bg-[#2a2e39]"
+              >
+                Custom interval…
+              </button>
             </div>
           )}
         </div>
@@ -325,17 +369,49 @@ export function TopToolbar({
         <div className="h-4 w-px bg-[#2a2e39] mx-1" />
 
         {/* Multi-Chart Grid Layout Preset */}
-        <button 
-          title="Select Layout (Single, 2-Pane, 4-Grid)"
-          className="p-1.5 rounded hover:bg-[#2a2e39] text-[#787b86] hover:text-white transition-colors flex items-center gap-1"
-        >
-          <Grid2X2 className="w-4 h-4" />
-          <ChevronDown className="w-3 h-3 text-[#787b86]" />
-        </button>
+        <div className="relative">
+          <button
+            type="button"
+            title="Select Layout (Single, 2-Pane, 4-Grid)"
+            aria-expanded={layoutDropdownOpen}
+            onClick={() => setLayoutDropdownOpen((open) => !open)}
+            className="flex items-center gap-1 rounded p-1.5 text-[#787b86] transition-colors hover:bg-[#2a2e39] hover:text-white"
+          >
+            <Grid2X2 className="h-4 w-4" />
+            <span className="text-[10px]">{layoutMode === '1' ? '1' : layoutMode === '2_split' ? '2' : '4'}</span>
+            <ChevronDown className="h-3 w-3 text-[#787b86]" />
+          </button>
+          {layoutDropdownOpen && (
+            <div className="absolute right-0 top-9 z-50 w-36 rounded border border-[#2a2e39] bg-[#1e222d] py-1 shadow-xl">
+              {([
+                ['1', '1 pane'],
+                ['2_split', '2 split'],
+                ['4_grid', '4 grid'],
+              ] as const).map(([mode, label]) => (
+                <button
+                  type="button"
+                  key={mode}
+                  onClick={() => {
+                    onLayoutChange?.(mode);
+                    setLayoutDropdownOpen(false);
+                  }}
+                  className={cn(
+                    'w-full px-3 py-2 text-left text-xs hover:bg-[#2a2e39]',
+                    layoutMode === mode ? 'text-[#8caeff]' : 'text-[#d1d4dc]'
+                  )}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
 
         {/* Cloud Workspace Sync */}
         <button 
-          title="Workspace Auto-Saved to Cloud"
+          onClick={onSaveWorkspace}
+          title={workspaceSaveStatus || 'Save chart workspace'}
+          aria-label="Save chart workspace"
           className="p-1.5 rounded hover:bg-[#2a2e39] text-[#2962ff] transition-colors"
         >
           <Cloud className="w-4 h-4" />
@@ -370,6 +446,11 @@ export function TopToolbar({
           <Maximize2 className="w-4 h-4" />
         </button>
       </div>
+      <CustomIntervalDialog
+        open={customIntervalOpen}
+        onClose={() => setCustomIntervalOpen(false)}
+        onApply={onIntervalChange}
+      />
     </div>
   );
 }
