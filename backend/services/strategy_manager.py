@@ -136,9 +136,16 @@ class StrategyManagementService:
         
         return strategy
     
-    async def get_strategy(self, strategy_id: str) -> Optional[TradingStrategy]:
-        """Retrieve strategy by ID"""
-        return self.strategies.get(strategy_id)
+    async def get_strategy(
+        self,
+        strategy_id: str,
+        user_id: str,
+    ) -> Optional[TradingStrategy]:
+        """Retrieve a strategy owned by the caller."""
+        strategy = self.strategies.get(strategy_id)
+        if strategy is None or strategy.created_by != user_id:
+            return None
+        return strategy
     
     async def list_strategies(
         self,
@@ -165,7 +172,7 @@ class StrategyManagementService:
     ) -> Optional[TradingStrategy]:
         """Update strategy configuration"""
         strategy = self.strategies.get(strategy_id)
-        if not strategy:
+        if not strategy or strategy.created_by != user_id:
             return None
         
         # Update allowed fields
@@ -201,7 +208,7 @@ class StrategyManagementService:
     ) -> Optional[TradingStrategy]:
         """Activate strategy for trading"""
         strategy = self.strategies.get(strategy_id)
-        if not strategy:
+        if not strategy or strategy.created_by != user_id:
             return None
         
         if strategy.status == StrategyStatus.BACKTEST_REQUIRED:
@@ -222,7 +229,7 @@ class StrategyManagementService:
     ) -> Optional[TradingStrategy]:
         """Pause strategy execution"""
         strategy = self.strategies.get(strategy_id)
-        if not strategy:
+        if not strategy or strategy.created_by != user_id:
             return None
         
         strategy.status = StrategyStatus.PAUSED
@@ -240,7 +247,7 @@ class StrategyManagementService:
     ) -> bool:
         """Archive strategy (soft delete)"""
         strategy = self.strategies.get(strategy_id)
-        if not strategy:
+        if not strategy or strategy.created_by != user_id:
             return False
         
         strategy.status = StrategyStatus.ARCHIVED

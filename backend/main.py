@@ -1446,7 +1446,7 @@ async def get_paper_trades(user_id: str = Query(...), firebase_uid: str = Depend
 @app.get("/api/portfolio/{user_id}", tags=["Portfolio"])
 async def get_portfolio(user_id: str, firebase_uid: str = Depends(verify_firebase_token)):
     """Get portfolio summary (requires Firebase authentication)."""
-    require_self_or_admin(user_id, firebase_uid)
+    require_self_or_admin(user_id, firebase_uid, db)
     try:
         summary = await portfolio_service.get_portfolio_summary(user_id)
 
@@ -1466,7 +1466,7 @@ async def get_portfolio(user_id: str, firebase_uid: str = Depends(verify_firebas
 @app.get("/api/portfolio/{user_id}/metrics", tags=["Portfolio"])
 async def get_portfolio_metrics(user_id: str, firebase_uid: str = Depends(verify_firebase_token)):
     """Get detailed portfolio metrics (performance stats) (requires Firebase authentication)."""
-    require_self_or_admin(user_id, firebase_uid)
+    require_self_or_admin(user_id, firebase_uid, db)
     try:
         metrics = await paper_trading.get_portfolio_metrics(user_id)
 
@@ -1490,7 +1490,7 @@ async def get_portfolio_benchmark(
     firebase_uid: str = Depends(verify_firebase_token),
 ):
     """Compare portfolio return against BTC/ETH or custom benchmarks over a period."""
-    require_self_or_admin(user_id, firebase_uid)
+    require_self_or_admin(user_id, firebase_uid, db)
     try:
         benchmark_list = [b.strip().upper() for b in benchmarks.split(",") if b.strip()]
         result = await portfolio_service.get_benchmark_comparison(
@@ -1512,7 +1512,7 @@ async def get_portfolio_benchmark(
 @app.get("/api/positions/{user_id}", tags=["Portfolio"])
 async def get_positions(user_id: str, firebase_uid: str = Depends(verify_firebase_token)):
     """Get all open positions."""
-    require_self_or_admin(user_id, firebase_uid)
+    require_self_or_admin(user_id, firebase_uid, db)
     try:
         positions = await portfolio_service.get_open_positions(user_id)
 
@@ -1560,11 +1560,15 @@ async def get_market_sentiment():
     """Get current market sentiment aggregated across sources."""
     try:
         sentiment = await market_data_service.fetch_market_sentiment()
+        if sentiment.get("available") is not True:
+            raise HTTPException(status_code=503, detail="Market sentiment is unavailable because no observations were received")
         
         logger.info(f"✅ Market sentiment fetched: {sentiment['market_status']}")
         
         return sentiment
     
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"❌ Market sentiment fetch failed: {e}")
         raise HTTPException(status_code=500, detail=str(e))
@@ -1799,8 +1803,12 @@ async def tradingview_webhook(
 # ============================================================================
 
 @app.get("/api/creator/verification", tags=["Creator"])
-async def get_creator_verification(user_id: str = Query(...)):
+async def get_creator_verification(
+    user_id: str = Query(...),
+    firebase_uid: str = Depends(verify_firebase_token),
+):
     """Get creator verification status and pipeline."""
+    require_self_or_admin(user_id, firebase_uid, db)
     try:
         result = await creator_service.get_verification_status(user_id)
 
@@ -1817,8 +1825,12 @@ async def get_creator_verification(user_id: str = Query(...)):
 
 
 @app.post("/api/creator/strategy-submit", tags=["Creator"])
-async def submit_strategy_for_verification(user_id: str = Query(...)):
+async def submit_strategy_for_verification(
+    user_id: str = Query(...),
+    firebase_uid: str = Depends(verify_firebase_token),
+):
     """Submit strategy for creator verification."""
+    require_self_or_admin(user_id, firebase_uid, db)
     try:
         from pydantic import BaseModel
         
@@ -1870,8 +1882,13 @@ async def get_creator_reputation(creator_id: str):
 
 
 @app.post("/api/creators", tags=["Creator"])
-async def create_creator_profile(user_id: str = Query(...), payload: Dict[str, Any] = None):
+async def create_creator_profile(
+    user_id: str = Query(...),
+    payload: Dict[str, Any] = None,
+    firebase_uid: str = Depends(verify_firebase_token),
+):
     """Create or update a creator profile (roadmap compatibility endpoint)."""
+    require_self_or_admin(user_id, firebase_uid, db)
     try:
         payload = payload or {}
         profile_data = {
@@ -1943,6 +1960,7 @@ async def get_creator_strategies(creator_id: str):
             db.supabase.table("creator_strategies")
             .select("*")
             .eq("user_id", resolved_user_id)
+            .eq("status", "APPROVED")
             .order("created_at", desc=True)
             .execute()
         )
@@ -1982,8 +2000,13 @@ async def get_creator_stats(creator_id: str):
 
 
 @app.post("/api/creators/{creator_id}/subscribe", tags=["Creator"])
-async def subscribe_to_creator(creator_id: str, user_id: str = Query(...)):
+async def subscribe_to_creator(
+    creator_id: str,
+    user_id: str = Query(...),
+    firebase_uid: str = Depends(verify_firebase_token),
+):
     """Subscribe to a creator (maps to strategy subscription model)."""
+    require_self_or_admin(user_id, firebase_uid, db)
     try:
         strategies = await get_creator_strategies(creator_id)
         strategy_items = strategies.get("strategies", []) if isinstance(strategies, dict) else []
@@ -2009,8 +2032,13 @@ async def subscribe_to_creator(creator_id: str, user_id: str = Query(...)):
 
 
 @app.post("/api/strategies/{strategy_id}/copy", tags=["Strategy"])
-async def copy_creator_strategy(strategy_id: str, user_id: str = Query(...)):
+async def copy_creator_strategy(
+    strategy_id: str,
+    user_id: str = Query(...),
+    firebase_uid: str = Depends(verify_firebase_token),
+):
     """Copy a creator strategy into the user's strategy library."""
+    require_self_or_admin(user_id, firebase_uid, db)
     try:
         source = db.supabase.table("creator_strategies").select("*").eq("id", strategy_id).execute()
         if not source.data:
@@ -2095,8 +2123,13 @@ async def submit_kyc(user_id: str = Query(...), firebase_uid: str = Depends(veri
 # ============================================================================
 
 @app.get("/api/audit/trail/{user_id}", tags=["Audit"])
-async def get_audit_trail(user_id: str, limit: int = Query(100, le=500)):
+async def get_audit_trail(
+    user_id: str,
+    limit: int = Query(100, le=500),
+    firebase_uid: str = Depends(verify_firebase_token),
+):
     """Get immutable audit trail for a user."""
+    require_self_or_admin(user_id, firebase_uid, db)
     try:
         result = await user_service.get_audit_trail(user_id, limit)
         
@@ -2114,8 +2147,12 @@ async def get_audit_trail(user_id: str, limit: int = Query(100, le=500)):
 
 
 @app.post("/api/audit/log", tags=["Audit"])
-async def create_audit_log(user_id: str = Query(...)):
+async def create_audit_log(
+    user_id: str = Query(...),
+    firebase_uid: str = Depends(verify_firebase_token),
+):
     """Create an audit log entry."""
+    require_self_or_admin(user_id, firebase_uid, db)
     try:
         # In production, parse from request body
         result = await user_service.log_audit_entry(
@@ -2143,8 +2180,13 @@ async def create_audit_log(user_id: str = Query(...)):
 # ============================================================================
 
 @app.get("/api/settings/risk", tags=["Settings"])
-async def get_risk_settings(user_id: str = Query(...)):
+async def get_risk_settings(
+    user_id: Optional[str] = Query(None),
+    firebase_uid: str = Depends(verify_firebase_token),
+):
     """Get user's risk management settings."""
+    user_id = user_id or firebase_uid
+    require_self_or_admin(user_id, firebase_uid, db)
     try:
         result = await user_service.get_risk_settings(user_id)
         
@@ -2162,8 +2204,13 @@ async def get_risk_settings(user_id: str = Query(...)):
 
 
 @app.put("/api/settings/risk", tags=["Settings"])
-async def update_risk_settings(user_id: str = Query(...)):
+async def update_risk_settings(
+    user_id: Optional[str] = Query(None),
+    firebase_uid: str = Depends(verify_firebase_token),
+):
     """Update user's risk management settings."""
+    user_id = user_id or firebase_uid
+    require_self_or_admin(user_id, firebase_uid, db)
     try:
         # In production, parse from request body
         settings = {
@@ -2283,8 +2330,14 @@ async def disconnect_exchange(
 # ============================================================================
 
 @app.get("/api/external-signals", tags=["External Signals"])
-async def get_external_signals(user_id: str = Query(None), limit: int = Query(50, le=100)):
+async def get_external_signals(
+    user_id: Optional[str] = Query(None),
+    limit: int = Query(50, le=100),
+    firebase_uid: str = Depends(verify_firebase_token),
+):
     """Get external signals received via webhooks."""
+    user_id = user_id or firebase_uid
+    require_self_or_admin(user_id, firebase_uid, db)
     try:
         result = await user_service.get_external_signals(user_id, limit)
         
@@ -2374,8 +2427,12 @@ async def get_signal_history(
 # ============================================================================
 
 @app.get("/api/strategies/user", tags=["Strategy"])
-async def get_user_strategies(user_id: str = Query(...)):
+async def get_user_strategies(
+    user_id: str = Query(...),
+    firebase_uid: str = Depends(verify_firebase_token),
+):
     """Get all strategies created by a specific user."""
+    require_self_or_admin(user_id, firebase_uid, db)
     try:
         result = await strategy_service.get_user_strategies(user_id)
         
@@ -2431,8 +2488,13 @@ async def get_strategy_performance(strategy_id: str):
 
 
 @app.post("/api/strategy/subscribe", tags=["Strategy"])
-async def subscribe_to_strategy(user_id: str = Query(...), strategy_id: str = Query(...)):
+async def subscribe_to_strategy(
+    user_id: str = Query(...),
+    strategy_id: str = Query(...),
+    firebase_uid: str = Depends(verify_firebase_token),
+):
     """Subscribe user to a marketplace strategy."""
+    require_self_or_admin(user_id, firebase_uid, db)
     try:
         result = await strategy_service.subscribe_to_strategy(user_id, strategy_id)
         
@@ -2450,8 +2512,12 @@ async def subscribe_to_strategy(user_id: str = Query(...), strategy_id: str = Qu
 
 
 @app.get("/api/strategy/subscriptions", tags=["Strategy"])
-async def get_user_subscriptions(user_id: str = Query(...)):
+async def get_user_subscriptions(
+    user_id: str = Query(...),
+    firebase_uid: str = Depends(verify_firebase_token),
+):
     """Get user's active strategy subscriptions."""
+    require_self_or_admin(user_id, firebase_uid, db)
     try:
         result = await strategy_service.get_user_subscriptions(user_id)
         
@@ -2469,8 +2535,13 @@ async def get_user_subscriptions(user_id: str = Query(...)):
 
 
 @app.post("/api/strategy/{strategy_id}/paper-trade", tags=["Strategy"])
-async def start_paper_trade_strategy(strategy_id: str, user_id: str = Query(...)):
+async def start_paper_trade_strategy(
+    strategy_id: str,
+    user_id: str = Query(...),
+    firebase_uid: str = Depends(verify_firebase_token),
+):
     """Start paper trading a marketplace strategy."""
+    require_self_or_admin(user_id, firebase_uid, db)
     try:
         result = await strategy_service.start_paper_trade_strategy(user_id, strategy_id)
         
@@ -2527,12 +2598,20 @@ async def run_backtest(
 
 
 @app.get("/api/backtest/{backtest_id}", tags=["Backtesting"])
-async def get_backtest_results(backtest_id: str):
+async def get_backtest_results(
+    backtest_id: str,
+    firebase_uid: str = Depends(verify_firebase_token),
+):
     """Get backtest results."""
     try:
         result = await backtest_service.get_backtest_results(backtest_id)
         
         if result.get("success"):
+            backtest = result.get("backtest") or {}
+            owner_id = backtest.get("user_id")
+            if not isinstance(owner_id, str) or not owner_id:
+                raise HTTPException(status_code=404, detail="Backtest not found")
+            require_self_or_admin(owner_id, firebase_uid, db)
             return result
         else:
             raise HTTPException(status_code=404, detail=result.get("error"))
@@ -2545,9 +2624,21 @@ async def get_backtest_results(backtest_id: str):
 
 
 @app.get("/api/backtest/{backtest_id}/equity-curve", tags=["Backtesting"])
-async def get_equity_curve(backtest_id: str):
+async def get_equity_curve(
+    backtest_id: str,
+    firebase_uid: str = Depends(verify_firebase_token),
+):
     """Get equity curve data for a backtest."""
     try:
+        backtest_result = await backtest_service.get_backtest_results(backtest_id)
+        if not backtest_result.get("success"):
+            raise HTTPException(status_code=404, detail=backtest_result.get("error"))
+        backtest = backtest_result.get("backtest") or {}
+        owner_id = backtest.get("user_id")
+        if not isinstance(owner_id, str) or not owner_id:
+            raise HTTPException(status_code=404, detail="Backtest not found")
+        require_self_or_admin(owner_id, firebase_uid, db)
+
         result = await backtest_service.get_equity_curve(backtest_id)
         
         if result.get("success"):
@@ -2666,6 +2757,8 @@ async def get_market_insights(query: str = Query(...)):
     try:
         # Get market data
         sentiment = await market_data_service.fetch_market_sentiment()
+        if sentiment.get("available") is not True:
+            raise HTTPException(status_code=503, detail="Market sentiment is unavailable")
         tickers = await market_data_service.fetch_market_tickers(["BTC", "ETH"])
         
         # Generate insight (in production, call LLM)
@@ -2686,6 +2779,8 @@ async def get_market_insights(query: str = Query(...)):
             "insight": insight
         }
     
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"❌ Failed to generate insights: {e}")
         raise HTTPException(status_code=500, detail=str(e))
@@ -3335,7 +3430,10 @@ async def list_strategies(
         if status:
             status_filter = StrategyStatus(status)
         
-        strategies = await strategy_manager.list_strategies(status=status_filter)
+        strategies = await strategy_manager.list_strategies(
+            status=status_filter,
+            user_id=current_user,
+        )
         
         return {
             "success": True,
@@ -3355,7 +3453,7 @@ async def get_strategy(
 ):
     """Get strategy details."""
     try:
-        strategy = await strategy_manager.get_strategy(strategy_id)
+        strategy = await strategy_manager.get_strategy(strategy_id, current_user)
         
         if not strategy:
             raise HTTPException(status_code=404, detail="Strategy not found")
@@ -3858,6 +3956,8 @@ async def frontend_market_tickers(symbols: str = Query("BTC,ETH,BNB,SOL,XRP")):
             "volume24h": float(item.get("volume_24h") or 0),
             "high24h": float(item.get("high_24h") or item.get("price") or 0),
             "low24h": float(item.get("low_24h") or item.get("price") or 0),
+            "source": item.get("source"),
+            "updatedAt": item.get("timestamp") or item.get("fetched_at"),
         }
         for item in tickers
     ]
@@ -3866,10 +3966,14 @@ async def frontend_market_tickers(symbols: str = Query("BTC,ETH,BNB,SOL,XRP")):
 @app.get("/api/frontend/market/sentiment", tags=["Frontend"])
 async def frontend_market_sentiment():
     sentiment = await market_data_service.fetch_market_sentiment()
+    if sentiment.get("available") is not True:
+        raise HTTPException(status_code=503, detail="Market sentiment is unavailable because no observations were received")
     return {
         "id": "market-sentiment-latest",
         "score": float(sentiment.get("composite_score") or 0),
         "label": sentiment.get("market_status", "NEUTRAL").title(),
+        "sources": sentiment.get("sources", []),
+        "updatedAt": sentiment.get("timestamp"),
         "factors": {
             "social": round(float(sentiment.get("bullish_pct", 0)), 2),
             "volatility": round(float(sentiment.get("bearish_pct", 0)), 2),
@@ -3913,8 +4017,9 @@ async def frontend_data_quality():
     return [
         {
             "asset": item.get("asset"),
-            "source": "aggregated",
-            "freshness": max(0, 100 - float(item.get("latency_ms") or 0) / 10),
+            "source": item.get("source", "unknown"),
+            "latencyMs": float(item["latency_ms"]) if item.get("latency_ms") is not None else None,
+            "checkedAt": item.get("checked_at"),
             "status": _map_market_data_quality_status(item.get("status")),
         }
         for item in quality
@@ -3926,11 +4031,11 @@ async def frontend_on_chain_activity(limit: int = Query(20, le=50)):
     """Real whale-movement feed via onchain_tracker_service (respects its
     honest mock/database toggle — see OnchainConfig.USE_MOCK_DATA)."""
     if not onchain_tracker_service:
-        return []
+        raise HTTPException(status_code=503, detail="On-chain activity feed is unavailable")
 
     result = await onchain_tracker_service.get_whale_movements(limit=limit)
     if not result.get("success"):
-        return []
+        raise HTTPException(status_code=503, detail="On-chain activity feed is unavailable")
 
     exchange_types = {"exchange_deposit", "exchange_withdrawal"}
     return [
@@ -3943,6 +4048,7 @@ async def frontend_on_chain_activity(limit: int = Query(20, le=50)):
             "from": m.get("from_address"),
             "to": m.get("to_address"),
             "timestamp": m.get("timestamp"),
+            "source": result.get("source", "unknown"),
         }
         for m in result.get("movements", [])
     ]
@@ -3954,23 +4060,54 @@ async def frontend_on_chain_metrics(assets: str = Query("BTC,ETH,SOL")):
     into one row per metric (via onchain_tracker_service — respects its
     honest mock/database toggle)."""
     if not onchain_tracker_service:
-        return []
+        raise HTTPException(status_code=503, detail="On-chain metrics feed is unavailable")
 
     rows = []
     for asset in [a.strip().upper() for a in assets.split(",") if a.strip()]:
         result = await onchain_tracker_service.get_asset_metrics(asset)
         if not result.get("success"):
-            continue
+            message = str(result.get("error") or "")
+            if message == "No metrics found" or message.startswith("Unsupported asset:"):
+                continue
+            raise HTTPException(status_code=503, detail="On-chain metrics feed is unavailable")
         m = result["metrics"]
-        rows.append({"asset": asset, "name": "MVRV", "value": str(m.get("mvrv")), "status": m.get("mvrv_label", "Neutral"), "change24h": 0})
-        rows.append({"asset": asset, "name": "SOPR", "value": str(m.get("sopr")), "status": m.get("sopr_label", "Neutral"), "change24h": 0})
-        rows.append({"asset": asset, "name": "NVT Ratio", "value": str(m.get("nvt_ratio")), "status": "Neutral", "change24h": 0})
+        source = result.get("source", "unknown")
+        updated_at = m.get("timestamp")
         rows.append({
             "asset": asset,
-            "name": "Exchange Balance",
-            "value": f"{m.get('exchange_balance_change_pct_24h')}%",
-            "status": "Undervalued" if (m.get("exchange_balance_change_pct_24h") or 0) < 0 else "Overvalued",
-            "change24h": m.get("exchange_balance_change_pct_24h", 0),
+            "name": "MVRV",
+            "value": str(m["mvrv"]) if m.get("mvrv") is not None else None,
+            "status": m.get("mvrv_label"),
+            "change24h": None,
+            "updatedAt": updated_at,
+            "source": source,
+        })
+        rows.append({
+            "asset": asset,
+            "name": "SOPR",
+            "value": str(m["sopr"]) if m.get("sopr") is not None else None,
+            "status": m.get("sopr_label"),
+            "change24h": None,
+            "updatedAt": updated_at,
+            "source": source,
+        })
+        rows.append({
+            "asset": asset,
+            "name": "NVT Ratio",
+            "value": str(m["nvt_ratio"]) if m.get("nvt_ratio") is not None else None,
+            "status": None,
+            "change24h": None,
+            "updatedAt": updated_at,
+            "source": source,
+        })
+        rows.append({
+            "asset": asset,
+            "name": "Exchange Balance Change (24H)",
+            "value": f"{m['exchange_balance_change_pct_24h']}%" if m.get("exchange_balance_change_pct_24h") is not None else None,
+            "status": None,
+            "change24h": None,
+            "updatedAt": updated_at,
+            "source": source,
         })
     return rows
 
@@ -3985,13 +4122,26 @@ async def frontend_liquidation_clusters():
     clusters = []
     for item in oi:
         value = float(item.get("open_interest_usd") or 0)
-        clusters.append({"asset": item.get("asset"), "value": round(value * 0.12, 2), "type": "long", "estimated": True})
-        clusters.append({"asset": item.get("asset"), "value": round(value * 0.08, 2), "type": "short", "estimated": True})
+        clusters.append({
+            "asset": item.get("asset"),
+            "value": round(value * 0.12, 2),
+            "type": "long",
+            "estimated": True,
+            "updatedAt": item.get("timestamp"),
+        })
+        clusters.append({
+            "asset": item.get("asset"),
+            "value": round(value * 0.08, 2),
+            "type": "short",
+            "estimated": True,
+            "updatedAt": item.get("timestamp"),
+        })
     return clusters
 
 
 @app.get("/api/frontend/portfolio/{user_id}/summary", tags=["Frontend"])
-async def frontend_portfolio_summary(user_id: str):
+async def frontend_portfolio_summary(user_id: str, firebase_uid: str = Depends(verify_firebase_token)):
+    require_self_or_admin(user_id, firebase_uid, db)
     summary = await portfolio_service.get_portfolio_summary(user_id)
     if not summary:
         raise HTTPException(status_code=404, detail="Portfolio not found")
@@ -4008,7 +4158,8 @@ async def frontend_portfolio_summary(user_id: str):
 
 
 @app.get("/api/frontend/portfolio/{user_id}/positions", tags=["Frontend"])
-async def frontend_portfolio_positions(user_id: str):
+async def frontend_portfolio_positions(user_id: str, firebase_uid: str = Depends(verify_firebase_token)):
+    require_self_or_admin(user_id, firebase_uid, db)
     positions = await portfolio_service.get_open_positions(user_id)
     mapped = []
     for position in positions:
@@ -4032,7 +4183,8 @@ async def frontend_portfolio_positions(user_id: str):
 
 
 @app.get("/api/frontend/portfolio/{user_id}/trades", tags=["Frontend"])
-async def frontend_portfolio_trades(user_id: str):
+async def frontend_portfolio_trades(user_id: str, firebase_uid: str = Depends(verify_firebase_token)):
+    require_self_or_admin(user_id, firebase_uid, db)
     response = db.supabase.table("paper_trades").select("*").eq("user_id", user_id).execute()
     trades = response.data or []
     mapped = []
@@ -4059,7 +4211,8 @@ async def frontend_portfolio_trades(user_id: str):
 
 
 @app.get("/api/frontend/portfolio/{user_id}/performance-points", tags=["Frontend"])
-async def frontend_portfolio_performance_points(user_id: str):
+async def frontend_portfolio_performance_points(user_id: str, firebase_uid: str = Depends(verify_firebase_token)):
+    require_self_or_admin(user_id, firebase_uid, db)
     trades_response = db.supabase.table("paper_trades").select("*").eq("user_id", user_id).eq("status", "CLOSED").execute()
     closed_trades = sorted(trades_response.data or [], key=lambda item: _iso(item.get("closed_at")))
     running = 100000.0
@@ -4095,7 +4248,8 @@ async def frontend_portfolio_performance_points(user_id: str):
 
 
 @app.get("/api/frontend/strategies/user/{user_id}", tags=["Frontend"])
-async def frontend_user_strategies(user_id: str):
+async def frontend_user_strategies(user_id: str, firebase_uid: str = Depends(verify_firebase_token)):
+    require_self_or_admin(user_id, firebase_uid, db)
     result = await strategy_service.get_user_strategies(user_id)
     strategies = result.get("strategies", []) if result.get("success") else []
     return [
@@ -4228,7 +4382,12 @@ async def frontend_signal_proof(signal_id: str):
 
 
 @app.get("/api/frontend/external/{user_id}/signals", tags=["Frontend"])
-async def frontend_external_signals(user_id: str, limit: int = Query(50, le=100)):
+async def frontend_external_signals(
+    user_id: str,
+    limit: int = Query(50, le=100),
+    firebase_uid: str = Depends(verify_firebase_token),
+):
+    require_self_or_admin(user_id, firebase_uid, db)
     result = await user_service.get_external_signals(user_id, limit)
     signals = result.get("signals", []) if result.get("success") else []
     mapped = []
@@ -4255,7 +4414,12 @@ async def frontend_external_signals(user_id: str, limit: int = Query(50, le=100)
 
 
 @app.get("/api/frontend/external/{user_id}/webhook-events", tags=["Frontend"])
-async def frontend_webhook_events(user_id: str, limit: int = Query(100, le=500)):
+async def frontend_webhook_events(
+    user_id: str,
+    limit: int = Query(100, le=500),
+    firebase_uid: str = Depends(verify_firebase_token),
+):
+    require_self_or_admin(user_id, firebase_uid, db)
     result = await user_service.get_external_signal_history(user_id, days=7)
     events = result.get("webhook_hits", []) if result.get("success") else []
     return [
@@ -4274,7 +4438,8 @@ async def frontend_webhook_events(user_id: str, limit: int = Query(100, le=500))
 
 
 @app.get("/api/frontend/external/{user_id}/ingestion-rule", tags=["Frontend"])
-async def frontend_ingestion_rule(user_id: str):
+async def frontend_ingestion_rule(user_id: str, firebase_uid: str = Depends(verify_firebase_token)):
+    require_self_or_admin(user_id, firebase_uid, db)
     response = db.supabase.table("external_signal_rules").select("*").eq("user_id", user_id).execute()
     rule = response.data[0] if response.data else {}
     rule_payload = rule.get("rules", {}) if isinstance(rule.get("rules"), dict) else {}
@@ -4292,7 +4457,8 @@ async def frontend_ingestion_rule(user_id: str):
 
 
 @app.get("/api/frontend/creator/{user_id}/verification-pipeline", tags=["Frontend"])
-async def frontend_creator_pipeline(user_id: str):
+async def frontend_creator_pipeline(user_id: str, firebase_uid: str = Depends(verify_firebase_token)):
+    require_self_or_admin(user_id, firebase_uid, db)
     result = await creator_service.get_verification_status(user_id)
     if not result.get("success"):
         raise HTTPException(status_code=404, detail=result.get("error", "Creator verification pipeline not found"))
@@ -4324,7 +4490,12 @@ async def frontend_creator_pipeline(user_id: str):
 
 
 @app.get("/api/frontend/system/{user_id}/audit-logs", tags=["Frontend"])
-async def frontend_audit_logs(user_id: str, limit: int = Query(200, le=500)):
+async def frontend_audit_logs(
+    user_id: str,
+    limit: int = Query(200, le=500),
+    firebase_uid: str = Depends(verify_firebase_token),
+):
+    require_self_or_admin(user_id, firebase_uid, db)
     result = await user_service.get_audit_trail(user_id, limit)
     logs = result.get("audit_logs", []) if result.get("success") else []
     return [
@@ -4366,8 +4537,7 @@ async def frontend_model_performance():
 
 @app.get("/api/frontend/system/{user_id}/notifications", tags=["Frontend"])
 async def frontend_notifications(user_id: str, firebase_uid: str = Depends(verify_firebase_token)):
-    if user_id != firebase_uid:
-        raise HTTPException(status_code=403, detail="Cannot access other users' notifications")
+    require_self_or_admin(user_id, firebase_uid, db)
     if not notification_svc:
         return []
     result = await notification_svc.get_notification_history(user_id, limit=50)
@@ -5917,8 +6087,12 @@ async def send_notification(
     firebase_uid: str = Depends(verify_firebase_token),
 ):
     """Send notification to user."""
+    target_user_id = request.get("user_id") or firebase_uid
+    if not isinstance(target_user_id, str):
+        raise HTTPException(status_code=400, detail="Invalid user ID")
+    require_self_or_admin(target_user_id, firebase_uid, db)
     result = await notification_svc.send_notification(
-        user_id=request.get("user_id", firebase_uid),
+        user_id=target_user_id,
         title=request.get("title", ""),
         message=request.get("message", ""),
         notification_type=request.get("type", "system"),
@@ -5991,7 +6165,10 @@ async def submit_strategy(
 
 
 @app.post("/api/marketplace/strategies/{strategy_id}/verify", tags=["Marketplace"])
-async def verify_strategy(strategy_id: str):
+async def verify_strategy(
+    strategy_id: str,
+    admin_uid: str = Depends(verify_admin_token),
+):
     """Verify strategy backtest claims."""
     return await strategy_marketplace_svc.verify_strategy(strategy_id)
 
@@ -6006,7 +6183,10 @@ async def get_marketplace_leaderboard(
 
 
 @app.post("/api/marketplace/strategies/{strategy_id}/revenue", tags=["Marketplace"])
-async def calculate_revenue(strategy_id: str):
+async def calculate_revenue(
+    strategy_id: str,
+    admin_uid: str = Depends(verify_admin_token),
+):
     """Calculate creator revenue share."""
     return await strategy_marketplace_svc.calculate_revenue_share(strategy_id)
 
@@ -6039,8 +6219,9 @@ async def acknowledge_disclaimer(
 
 
 @app.get("/api/compliance/disclaimers/status", tags=["Compliance"])
-async def get_disclaimer_status(user_id: str = Query(...)):
+async def get_disclaimer_status(user_id: str = Query(...), firebase_uid: str = Depends(verify_firebase_token)):
     """Get which disclaimers user has acknowledged."""
+    require_self_or_admin(user_id, firebase_uid, db)
     return await compliance_svc.get_user_disclaimer_status(user_id)
 
 
@@ -6060,28 +6241,34 @@ async def gdpr_delete(user_id: str = Query(...)):
 
 @app.get("/api/audit/events", tags=["Audit"])
 async def get_audit_events(
-    user_id: Optional[str] = Query(None),
+    user_id: str = Query(...),
     event_type: Optional[str] = Query(None),
     limit: int = Query(100, le=500),
+    firebase_uid: str = Depends(verify_firebase_token),
 ):
     """Get audit events with filters."""
+    require_self_or_admin(user_id, firebase_uid, db)
     return await audit_log_svc.get_audit_trail(user_id=user_id, event_type=event_type, limit=limit)
 
 
 @app.get("/api/audit/verify-integrity", tags=["Audit"])
-async def verify_audit_integrity():
+async def verify_audit_integrity(admin_uid: str = Depends(verify_admin_token)):
     """Verify hash chain integrity of audit logs."""
     return await audit_log_svc.verify_chain_integrity()
 
 
 @app.get("/api/audit/stats", tags=["Audit"])
-async def get_audit_stats(user_id: Optional[str] = Query(None)):
+async def get_audit_stats(
+    user_id: str = Query(...),
+    firebase_uid: str = Depends(verify_firebase_token),
+):
     """Get audit log statistics."""
+    require_self_or_admin(user_id, firebase_uid, db)
     return await audit_log_svc.get_audit_stats(user_id)
 
 
 @app.get("/api/audit/category/{category}", tags=["Audit"])
-async def get_audit_by_category(category: str):
+async def get_audit_by_category(category: str, admin_uid: str = Depends(verify_admin_token)):
     """Get audit events by category (auth, trading, account, admin)."""
     events = await audit_log_svc.get_events_by_category(category)
     return {"success": True, "events": events, "count": len(events)}

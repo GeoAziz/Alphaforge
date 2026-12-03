@@ -23,6 +23,12 @@ class MigrationManager:
         ("phase_1", "Phase 1: Core Schema", "supabase_phase1_init.sql"),
         ("phase_2", "Phase 2: Recommendations", "recommendations_migration.sql"),
     ]
+
+    PHASE_6_TABLES = [
+        "chart_workspaces",
+        "chart_workspace_drawings",
+        "chart_workspace_alerts",
+    ]
     
     # Core tables that must exist after Phase 1
     PHASE_1_TABLES = [
@@ -253,7 +259,12 @@ class MigrationManager:
             logger.info(f"📊 Final table count: {final_count} (+{tables_added})")
             
             # Verify expected tables
-            expected_tables = self.PHASE_1_TABLES if phase_name == "phase_1" else self.PHASE_2_TABLES
+            expected_tables = (
+                self.PHASE_1_TABLES if phase_name == "phase_1"
+                else self.PHASE_2_TABLES if phase_name == "phase_2"
+                else self.PHASE_6_TABLES if phase_name == "phase_6"
+                else []
+            )
             all_exist, missing = self.verify_tables(conn, expected_tables, phase_name)
             
             conn.close()

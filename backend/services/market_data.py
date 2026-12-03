@@ -150,6 +150,10 @@ class MarketDataService:
             
             # Step 3: Store in cache with adaptive TTL
             for ticker in fetched_tickers:
+                ticker = {
+                    **ticker,
+                    "fetched_at": ticker.get("fetched_at") or datetime.utcnow().isoformat(),
+                }
                 cache_key = self.cache.get_cache_key("ticker", ticker["symbol"])
                 # Calculate adaptive TTL based on volume and volatility
                 adaptive_ttl = self._calculate_adaptive_ttl(ticker["symbol"], ticker)
@@ -249,7 +253,20 @@ class MarketDataService:
             total = bullish + bearish + neutral
 
             if total == 0:
-                bullish, neutral, bearish, total = 0, 1, 0, 1
+                logger.warning("⚠️ Sentiment sources returned no observations")
+                return {
+                    "available": False,
+                    "sources": raw.get("sources", []),
+                    "bullish_count": 0,
+                    "neutral_count": 0,
+                    "bearish_count": 0,
+                    "bullish_pct": 0.0,
+                    "neutral_pct": 0.0,
+                    "bearish_pct": 0.0,
+                    "composite_score": 0.0,
+                    "market_status": "UNAVAILABLE",
+                    "timestamp": datetime.utcnow().isoformat(),
+                }
 
             bullish_pct = bullish / total * 100
             neutral_pct = neutral / total * 100
@@ -264,6 +281,8 @@ class MarketDataService:
                 market_status = "NEUTRAL"
 
             sentiment = {
+                "available": True,
+                "sources": raw.get("sources", []),
                 "bullish_count": bullish,
                 "neutral_count": neutral,
                 "bearish_count": bearish,
@@ -281,6 +300,8 @@ class MarketDataService:
         # Return default sentiment on failure
         logger.warning("⚠️ Failed to fetch sentiment, using default")
         return {
+            "available": False,
+            "sources": [],
             "bullish_count": 0,
             "neutral_count": 1,
             "bearish_count": 0,
@@ -345,6 +366,7 @@ class MarketDataService:
                     contracts = result["open_interest"]
                     values.append({
                         "asset": symbol,
+                        "exchange": result.get("exchange", "bybit"),
                         "open_interest_usd": contracts * price,
                         "open_interest_contracts": contracts,
                         "change_24h": 0.0,
@@ -367,12 +389,14 @@ class MarketDataService:
         for source_name, info in health.items():
             available = info.get("available", False)
             quality.append({
-                "asset": source_name,
+                "asset": "GLOBAL",
+                "source": source_name,
                 "status": "HEALTHY" if available else "CRITICAL",
-                "last_update": datetime.utcnow().isoformat(),
-                "data_points_24h": 0,
-                "uptime_pct": 100.0 if available else 0.0,
-                "latency_ms": 0.0,
+                "last_update": info.get("last_update"),
+                "data_points_24h": info.get("data_points_24h"),
+                "uptime_pct": info.get("uptime_pct"),
+                "latency_ms": info.get("latency_ms"),
+                "checked_at": datetime.utcnow().isoformat(),
             })
 
         return quality

@@ -203,10 +203,12 @@ class DataQualityStatus(str, Enum):
 class DataQuality(BaseModel):
     asset: str
     status: DataQualityStatus
-    last_update: datetime
-    data_points_24h: int
-    uptime_pct: float
-    latency_ms: float
+    last_update: Optional[datetime] = None
+    data_points_24h: Optional[int] = None
+    uptime_pct: Optional[float] = None
+    latency_ms: Optional[float] = None
+    source: Optional[str] = None
+    checked_at: Optional[datetime] = None
 
 
 class DataQualityResponse(BaseModel):

@@ -556,7 +556,7 @@ class OnchainConfig:
     """On-chain smart money tracker configuration."""
 
     ENABLED = os.getenv("FEATURE_ONCHAIN_TRACKER", "true").lower() == "true"
-    USE_MOCK_DATA = os.getenv("ONCHAIN_USE_MOCK", "true").lower() == "true"
+    USE_MOCK_DATA = os.getenv("ONCHAIN_USE_MOCK", "false").lower() == "true"
     WHALE_MOVEMENT_LIMIT = int(os.getenv("ONCHAIN_WHALE_LIMIT", 50))
     METRICS_REFRESH_SECONDS = int(os.getenv("ONCHAIN_METRICS_REFRESH", 300))
     SUPPORTED_ASSETS = os.getenv("ONCHAIN_SUPPORTED_ASSETS", "BTC,ETH,SOL,BNB,XRP").split(",")

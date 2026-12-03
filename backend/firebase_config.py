@@ -9,7 +9,7 @@ Security model:
 
 import os
 import json
-from typing import Optional
+from typing import Any, Optional
 import firebase_admin
 from firebase_admin import credentials, auth
 from fastapi import HTTPException, Header
@@ -186,10 +186,12 @@ async def verify_admin_token(authorization: Optional[str] = Header(None)) -> str
     return uid
 
 
-def require_self_or_admin(user_id: str, firebase_uid: str) -> None:
+def require_self_or_admin(user_id: str, firebase_uid: str, db: Optional[Any] = None) -> None:
     """
     Raise 403 unless the authenticated caller (firebase_uid) is the same
     person as the user_id whose data is being requested, or is an admin.
+    When the route uses a database UUID, pass db so ownership can be resolved
+    through the user's stored Firebase UID.
 
     Many endpoints take a `user_id` path/query param independently of the
     authenticated identity — without this check, any authenticated user can
@@ -205,6 +207,17 @@ def require_self_or_admin(user_id: str, firebase_uid: str) -> None:
         return
     if firebase_uid in _get_admin_uids():
         return
+    if db is not None:
+        response = (
+            db.supabase.table("users")
+            .select("id")
+            .eq("id", user_id)
+            .eq("firebase_uid", firebase_uid)
+            .limit(1)
+            .execute()
+        )
+        if response.data:
+            return
     raise HTTPException(status_code=403, detail="Cannot access other users' data")
 
 
