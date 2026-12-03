@@ -98,3 +98,7 @@ __pycache__/
 /test_*.py
 /update_colab_server.py
 /upload_adapter_to_colab.py
+
+# Large model/adapter artifacts
+labs/ail-001/inference/adapter_decision3_final.tar.gz
+labs/ail-001/kaggle_full_decision3_out/output/adapter_decision3_final/adapter_model.safetensors
